@@ -11,9 +11,9 @@
 ## 1. Right now
 
 - **Active phase:** Phase 1 — Wallet log-in + guide (PRD §27)
-- **Status:** Phase 0 done. Phase 1 in progress while MANUAL STOP 1 (keys) is with Adesope.
-- **Next step:** `/v1/auth/*`, `/v1/me*`, wallet adapter, first-visit guide
-- **Blocked by:** nothing (Manual Stop 1 keys are needed before real mode, not before Phase 1)
+- **Status:** Phase 0 done. Waiting on MANUAL STOP 1 (keys + Jupiter check by Adesope).
+- **Next step:** after Stop 1: confirm keys load, then `/v1/auth/*`, `/v1/me*`, wallet adapter, first-visit guide
+- **Blocked by:** MANUAL STOP 1
 
 ## 2. Phase tracker
 
@@ -89,5 +89,5 @@ See `REAL_VS_MOCKED.md`. Short version: DEMO MODE only so far (fixture markets r
 
 Newest first.
 
-- **2026-12-06 — Phase 0 done.** Files: root workspaces + `eslint.config.js`; `server/src/{config,env,errors,app,index}.js`, `server/src/core/*`, `server/src/jupiter/*`, `server/src/db/connectDatabase.js`, `server/fixtures/markets.json`; `client/src/*`. Tests: 54 passed (server 49, client 5). `npm run verify` exit 0. Screenshots at 390px and 1280px checked. Evidence: `api.jup.ag` is reachable from the cloud without a key; PRD §14 corrected (integer prices, unix-second times, outcome-label titles, pagination) and logged in §16. Limits: no keys, no DB. Commit: see git log `feat: phase 0`.
+- **2026-12-06 — Phase 0 done.** Files: root workspaces + `eslint.config.js`; `server/src/{config,env,errors,app,index}.js`, `server/src/core/*`, `server/src/jupiter/*`, `server/src/db/connectDatabase.js`, `server/fixtures/markets.json`; `client/src/*`. Tests: 54 passed (server 49, client 5). `npm run verify` exit 0. Screenshots at 390px and 1280px checked. Evidence: `api.jup.ag` is reachable from the cloud without a key; PRD §14 corrected (integer prices, unix-second times, outcome-label titles, pagination) and logged in §16. Limits: no keys, no DB. Commit: `06dc74d`.
 - **2026-12-06** — Docs created: PRD, CLAUDE, PROJECT_STATE, ROADMAP, README, REAL_VS_MOCKED.
