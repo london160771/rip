@@ -20,3 +20,5 @@ services:
         sync: false
       - key: CLIENT_ORIGIN
         sync: false
+      - key: TRUST_PROXY_HOPS
+        value: "1"

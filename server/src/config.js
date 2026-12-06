@@ -30,3 +30,4 @@ export const BLOCKED_COUNTRIES = ["US", "KR", "AU"];
 export const ORDER_UNKNOWN_AFTER_MS = 60 * 1000;
 export const SOLANA_RPC_TIMEOUT_MS = 10_000;
 export const JUPITER_POSITIONS_PAGE_END = 100;
+export const DEFAULT_TRUST_PROXY_HOPS = 1;
