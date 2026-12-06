@@ -22,3 +22,6 @@ export const NONCE_BYTES = 16;
 export const JWT_TTL = "7d";
 export const DEMO_JWT_SECRET_BYTES = 32;
 export const AUTH_RATE_LIMIT = { windowMs: 60 * 1000, limit: 30 };
+export const PACK_RATE_LIMIT = { windowMs: 60 * 1000, limit: 30 };
+export const JUDGE_OWNER_PREFIX = "judge:";
+export const COLLECTION_LIMIT = 50;

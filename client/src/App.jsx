@@ -1,21 +1,44 @@
+import { Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth/authContext.js";
 import { Header } from "./components/Header.jsx";
 import { ModeBanner } from "./components/ModeBanner.jsx";
 import { GuideModal } from "./guide/GuideModal.jsx";
 import { useGuide } from "./guide/useGuide.js";
-import { useServerMode } from "./hooks/useServerMode.js";
+import { JudgePage } from "./judge/JudgePage.jsx";
+import { PackPage } from "./packs/PackPage.jsx";
+import { loadPack } from "./packs/packStorage.js";
 import { HomePage } from "./pages/HomePage.jsx";
+import { NotFoundPage } from "./pages/NotFoundPage.jsx";
+import { bannerMode } from "./server/bannerMode.js";
+import { ServerModeContext } from "./server/serverModeContext.js";
+import { useServerMode } from "./server/useServerMode.js";
+
+const PACK_PATH = /^\/pack\/([^/]+)$/;
+
+function isPracticeView(pathname) {
+  if (pathname === "/judge") return true;
+  const packId = PACK_PATH.exec(pathname)?.[1];
+  return Boolean(packId) && loadPack(packId)?.pack.kind !== "real";
+}
 
 export function App() {
-  const { mode, error } = useServerMode();
+  const server = useServerMode();
+  const { pathname } = useLocation();
   const { user, markGuideDone } = useAuth();
   const guide = useGuide({ userGuideDone: Boolean(user?.guideDone), onDone: markGuideDone });
   return (
-    <div className="app">
-      <ModeBanner mode={mode} error={error} />
-      <Header onOpenGuide={guide.open} />
-      <HomePage />
-      {guide.isOpen && <GuideModal onClose={guide.close} />}
-    </div>
+    <ServerModeContext.Provider value={server}>
+      <div className="app">
+        <ModeBanner mode={bannerMode(server.mode, isPracticeView(pathname))} error={server.error} />
+        <Header onOpenGuide={guide.open} />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/pack/:id" element={<PackPage />} />
+          <Route path="/judge" element={<JudgePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+        {guide.isOpen && <GuideModal onClose={guide.close} />}
+      </div>
+    </ServerModeContext.Provider>
   );
 }

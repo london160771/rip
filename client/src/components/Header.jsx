@@ -1,13 +1,14 @@
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
+import { Link } from "react-router-dom";
 import { SignInButton } from "./SignInButton.jsx";
 
 export function Header({ onOpenGuide }) {
   return (
     <header className="site-header">
-      <a className="brand" href="/">
+      <Link className="brand" to="/">
         <span className="brand-mark" aria-hidden="true" />
         Rip
-      </a>
+      </Link>
       <nav className="header-actions">
         <button type="button" className="button-link" onClick={onOpenGuide}>
           How it works

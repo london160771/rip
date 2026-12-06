@@ -314,6 +314,8 @@ No extra MVP endpoints beyond this table.
 | 2026-12-06 | No Rip fees in this build. Fees go in the pitch as "later". | Jupiter builder-fee options not confirmed. |
 | 2026-12-06 | Market pool keeps only markets with YES between 2¢ and 98¢. | Live data: most markets inside multi-market events are near-certain; they make dull cards and absurd payouts. |
 | 2026-12-06 | A pack prefers 5 markets from 5 different events. | Live data: one event (e.g. BTC price levels) can hold 25+ markets; a pack of five BTC levels is not fun. |
+| 2026-12-06 | Judge Mode accepts an optional `seed` in DEMO MODE only; the judge session id is the pack id. | Repeatable demo recording (§19); no extra endpoint needed. |
+| 2026-12-06 | First pack is forced to practice even if `kind: "real"` is asked; practice packs never use the daily quota. | FR-PRAC-001. |
 | 2026-12-06 | §14 Jupiter facts corrected (integer prices, unix-second times, outcome-label titles, pagination). | Live responses recorded 2026-12-06. |
 | 2026-12-06 | Added error codes `invalid_request`, `not_found`, `internal_error`, `rate_limited`. | Needed for validation and unknown ids; every response stays `{ code, message, retryable, nextAction }`. |
 

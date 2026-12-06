@@ -1,4 +1,5 @@
 import { AccountStatus } from "../components/AccountStatus.jsx";
+import { OpenPackButtons } from "../components/OpenPackButtons.jsx";
 import { FLOW_STEPS } from "../config.js";
 
 export function HomePage() {
@@ -12,6 +13,7 @@ export function HomePage() {
           when you bet, and every bet is signed in your own wallet.
         </p>
         <AccountStatus />
+        <OpenPackButtons />
       </section>
       <ol className="flow" aria-label="How Rip works">
         {FLOW_STEPS.map((step, index) => (

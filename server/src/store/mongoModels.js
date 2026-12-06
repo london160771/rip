@@ -2,6 +2,8 @@ import mongoose from "mongoose";
 import { NONCE_TTL_MS, PRACTICE_START_BALANCE_MICRO } from "../config.js";
 
 const MS_PER_SECOND = 1000;
+const { Mixed } = mongoose.Schema.Types;
+const OPTIONS = { versionKey: false };
 
 const userSchema = new mongoose.Schema(
   {
@@ -13,7 +15,7 @@ const userSchema = new mongoose.Schema(
     practiceBalanceMicro: { type: Number, default: PRACTICE_START_BALANCE_MICRO },
     practiceDone: { type: Boolean, default: false },
   },
-  { versionKey: false },
+  OPTIONS,
 );
 
 const nonceSchema = new mongoose.Schema(
@@ -22,12 +24,51 @@ const nonceSchema = new mongoose.Schema(
     wallet: { type: String, required: true },
     createdAt: { type: Date, required: true, expires: NONCE_TTL_MS / MS_PER_SECOND },
   },
-  { versionKey: false },
+  OPTIONS,
 );
+
+const packSchema = new mongoose.Schema(
+  {
+    id: { type: String, required: true, unique: true },
+    owner: { type: String, required: true, index: true },
+    kind: { type: String, enum: ["real", "practice", "judge"], required: true },
+    seed: { type: Number, required: true },
+    cards: { type: [Mixed], required: true },
+    createdAt: { type: Date, required: true },
+  },
+  OPTIONS,
+);
+
+const practiceBetSchema = new mongoose.Schema(
+  {
+    id: { type: String, required: true, unique: true },
+    owner: { type: String, required: true, index: true },
+    packId: { type: String, required: true },
+    cardIndex: { type: Number, required: true },
+    marketId: { type: String, required: true },
+    title: { type: String, required: true },
+    rarity: { type: String, required: true },
+    side: { type: String, enum: ["yes", "no"], required: true },
+    amountMicro: { type: Number, required: true },
+    entryPriceMicro: { type: Number, required: true },
+    contractsMicro: { type: Number, required: true },
+    state: { type: String, required: true },
+    cashoutMicro: { type: Number, default: null },
+    createdAt: { type: Date, required: true },
+    settledAt: { type: Date, default: null },
+  },
+  OPTIONS,
+);
+
+function model(connection, name, schema) {
+  return connection.models[name] ?? connection.model(name, schema);
+}
 
 export function createModels(connection) {
   return {
-    User: connection.models.User ?? connection.model("User", userSchema),
-    Nonce: connection.models.Nonce ?? connection.model("Nonce", nonceSchema),
+    User: model(connection, "User", userSchema),
+    Nonce: model(connection, "Nonce", nonceSchema),
+    Pack: model(connection, "Pack", packSchema),
+    PracticeBet: model(connection, "PracticeBet", practiceBetSchema),
   };
 }

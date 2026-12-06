@@ -7,7 +7,7 @@ import { toMarketCard } from "./marketCard.js";
 
 const MS_PER_SECOND = 1000;
 
-function hasIntegerPricing(market) {
+export function hasIntegerPricing(market) {
   const pricing = market.pricing;
   return Boolean(pricing) && Number.isInteger(pricing.buyYesPriceUsd) && Number.isInteger(pricing.buyNoPriceUsd);
 }

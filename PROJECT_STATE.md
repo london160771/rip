@@ -10,9 +10,9 @@
 
 ## 1. Right now
 
-- **Active phase:** Phase 2 — Packs, rarity, practice, Judge Mode (PRD §27)
-- **Status:** Phases 0–1 done. Manual Stop 1 done (keys set as cloud env vars; a new session is needed to see them).
-- **Next step:** pack + practice + judge endpoints, Pack and Judge screens
+- **Active phase:** Phase 3 — Real bets, collection, cash out, claim (PRD §27)
+- **Status:** Phases 0–2 done. Manual Stop 1 done (keys set as cloud env vars; a new session is needed to see them).
+- **Next step:** `/v1/bets/*`, `/v1/positions/*`, geo block, Helius send/confirm, Collection screen
 - **Blocked by:** nothing
 
 ## 2. Phase tracker
@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | 0 — Foundation + DEMO MODE | Done | 2026-12-06 | see §10 | Stop 1 (keys + Gate 0) |
 | 1 — Wallet log-in + guide | Done | 2026-12-06 | see §10 | — |
-| 2 — Packs, rarity, practice, Judge Mode | Not started | | | — |
+| 2 — Packs, rarity, practice, Judge Mode | Done | 2026-12-06 | see §10 | — |
 | 3 — Real bets, collection, cash out, claim | Not started | | | Stop 2 (deploy + real bet) |
 | 4 — Docs page, polish, README | Not started | | | Stop 3 (video + submit) |
 | 5 — P1 extras | Not started | | | — |
@@ -31,12 +31,12 @@
 | Check | Command | Result | Date |
 |---|---|---|---|
 | Full gate | `npm run verify` | pass (exit 0) | 2026-12-06 |
-| Tests | `npm test` | 74 passed (server 63, client 11); 2 Mongo tests skipped (no `MONGODB_URI_TEST` in this session) | 2026-12-06 |
+| Tests | `npm test` | 107 passed (server 86, client 21); 5 Mongo tests skipped (no `MONGODB_URI_TEST` in this session) | 2026-12-06 |
 | Lint | `npm run lint` | 0 errors, 0 warnings | 2026-12-06 |
 | Build | `npm run build` | pass | 2026-12-06 |
-| UI at 390px | screenshot | `docs/screenshots/phase1-*.png` | 2026-12-06 |
+| UI at 390px | screenshot | `docs/screenshots/phase2-*.png` | 2026-12-06 |
 | Seed 42 (PRD §19) | `npm test` | pass | 2026-12-06 |
-| Safety lab (PRD §18) | `npm test` | 1 of 6 (#1 nonce reuse) | 2026-12-06 |
+| Safety lab (PRD §18) | `npm test` | 4 of 6 (#1, #2 incl. parallel, #3, #4); #6 covered for practice bets | 2026-12-06 |
 
 ## 4. What works (verified)
 
@@ -47,6 +47,10 @@
 - Fixture client for DEMO MODE: 29 events / 86 markets recorded from the live API on 2026-12-06.
 - Wallet log-in (Phase 1): Solflare listed first, Phantom second (wallet adapter). Nonce → wallet signs a free message → server checks the ed25519 signature → JWT (7 days). Nonce is single-use (atomic delete) and expires after 5 min. One user per wallet (upsert). `/v1/me` returns packs left today + practice balance. Auth routes rate-limited (30/min/IP).
 - First-visit guide: 4 screens, Skip on each, Escape closes, saved per browser (localStorage) and per user (`/v1/me/guide-done`), reopened from "How it works".
+- Packs (Phase 2): first pack ever is practice; real packs use 1 of 3 free packs per UTC day (atomic check-and-use); practice packs are unlimited. 5 different open markets, ≥1 Rare/Legendary, different events preferred. Burn with state check. Practice bets ($5–$50) at the live buy price, debit the $100 practice balance atomically, cash out at the live sell price, settle WON/LOST from the market result (`GET /v1/collection` returns practice cards with live values; real positions come in Phase 3). Market re-fetched before every bet (INV-8).
+- Judge Mode `/judge`: no wallet; practice pack + bets; seed 42 accepted in DEMO MODE only for a repeatable demo.
+- Pack screen: cards flip in one by one; Legendary glows; `prefers-reduced-motion` turns the animation off. Each card shows question, rarity, YES/NO price, chance, $5 payout for each side, close date, category, source, `PRACTICE` tag.
+- Banner: `DEMO MODE` whenever the server uses fixtures; in real mode `PRACTICE` on practice screens, `REAL · SOLANA MAINNET` elsewhere.
 - Verified in a real browser (Playwright) with an injected test wallet that signs with a generated keypair: connect → sign in → "3 free packs left today · practice balance $100.00" → reload keeps the session and the guide stays closed.
 
 ## 5. Real vs mocked right now
@@ -82,6 +86,8 @@ See `REAL_VS_MOCKED.md`. Short version: DEMO MODE only so far (fixture markets r
 - MongoDB code is written but not yet run against Atlas from here (this session started before the keys were added). The Mongo tests skip cleanly without `MONGODB_URI_TEST`. Real mode refuses to start without `MONGODB_URI` or `JWT_SECRET` (fail closed).
 - `npm audit`: 15 moderate advisories, all inside the wallet adapter packages (e.g. `uuid` via `@solflare-wallet/sdk`). No fix without changing wallet libraries; client-side only.
 - Vite warns the client bundle is over 500 kB (wallet libraries). Not a blocker.
+- No `GET /v1/packs/:id` (PRD §14 has none), so an opened pack lives in the browser tab (sessionStorage). Reloading keeps it; a new tab shows "Pack not found". Kept cards are also in Collection (Phase 3).
+- Mongo store not yet run against a real database from here (starting a local MongoDB was blocked in this environment). The 5 Mongo tests will run in a session that has `MONGODB_URI_TEST`.
 
 ## 9. Handoff notes
 
@@ -94,6 +100,7 @@ See `REAL_VS_MOCKED.md`. Short version: DEMO MODE only so far (fixture markets r
 
 Newest first.
 
+- **2026-12-06 — Phase 2 done.** Files: `server/src/{markets,packs,practice}/*`, `server/src/core/practiceBet.js`, `server/src/routes/{packRoutes,practiceRoutes,judgeRoutes,collectionRoutes}.js`, `server/src/http/{schemas,rateLimiter}.js`, store packs + practice bets (memory + Mongo); `client/src/{packs,judge,server}/*`, `OpenPackButtons`, `money.js`, `client/vercel.json` (SPA rewrite). Tests: 107 passed, 5 Mongo tests skipped (no test DB in this session). Safety lab #2, #3, #4 pass. Browser check (390px): judge pack → keep → payout; sign in → first pack is practice → keep $10 → cash out ($9.68) → burn → 3 real packs → 4th blocked with the plain reason. Desktop layout fixed (amount input overflow). Demo acts 2 and 4 (practice part) are recordable in DEMO MODE. Commit: see git log `feat: phase 2`.
 - **2026-12-06 — Phase 1 done.** Files: `server/src/auth/*`, `server/src/store/*`, `server/src/routes/{authRoutes,meRoutes}.js`, `server/src/users/publicUser.js`, `server/src/core/packQuota.js`, `server/src/http/validate.js`; `client/src/{wallet,auth,guide}/*`, `Header`, `SignInButton`, `AccountStatus`, `format.js`. Tests: 74 passed, 2 skipped (Mongo, no test DB here). Safety lab #1 passes. `npm run verify` exit 0. Browser check at 390px and 1280px with a test wallet. Gate 0 part 1 passed at Manual Stop 1 (407 open markets with Adesope's key). Commit: see git log `feat: phase 1`.
 - **2026-12-06 — Phase 0 done.** Files: root workspaces + `eslint.config.js`; `server/src/{config,env,errors,app,index}.js`, `server/src/core/*`, `server/src/jupiter/*`, `server/src/db/connectDatabase.js`, `server/fixtures/markets.json`; `client/src/*`. Tests: 54 passed (server 49, client 5). `npm run verify` exit 0. Screenshots at 390px and 1280px checked. Evidence: `api.jup.ag` is reachable from the cloud without a key; PRD §14 corrected (integer prices, unix-second times, outcome-label titles, pagination) and logged in §16. Limits: no keys, no DB. Commit: `06dc74d`.
 - **2026-12-06** — Docs created: PRD, CLAUDE, PROJECT_STATE, ROADMAP, README, REAL_VS_MOCKED.

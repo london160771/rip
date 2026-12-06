@@ -23,6 +23,9 @@ export function AuthProvider({ children }) {
     setSession(next);
   }, []);
 
+  const [refreshCount, setRefreshCount] = useState(0);
+  const refreshUser = useCallback(() => setRefreshCount((count) => count + 1), []);
+
   useEffect(() => {
     if (!token) return undefined;
     let active = true;
@@ -36,7 +39,7 @@ export function AuthProvider({ children }) {
     return () => {
       active = false;
     };
-  }, [token, replaceSession]);
+  }, [token, replaceSession, refreshCount]);
 
   const signIn = useCallback(async () => {
     if (!wallet || !signMessage) return;
@@ -70,8 +73,8 @@ export function AuthProvider({ children }) {
   }, [token]);
 
   const value = useMemo(
-    () => ({ wallet, token, user: currentUser, signingIn, error, signIn, markGuideDone, canSign: Boolean(signMessage) }),
-    [wallet, token, currentUser, signingIn, error, signIn, markGuideDone, signMessage],
+    () => ({ wallet, token, user: currentUser, signingIn, error, signIn, markGuideDone, refreshUser, canSign: Boolean(signMessage) }),
+    [wallet, token, currentUser, signingIn, error, signIn, markGuideDone, refreshUser, signMessage],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

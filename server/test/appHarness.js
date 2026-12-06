@@ -3,19 +3,21 @@ import request from "supertest";
 import nacl from "tweetnacl";
 import { createApp } from "../src/app.js";
 import { readEnv } from "../src/env.js";
+import { createFixtureClient } from "../src/jupiter/fixtureClient.js";
 import { createMemoryStore } from "../src/store/memoryStore.js";
 import { FIXTURE_NOW, silentLogger } from "./helpers.js";
 
-export function createHarness({ envSource = {}, store = createMemoryStore(), now = FIXTURE_NOW } = {}) {
+export function createHarness({ envSource = {}, store = createMemoryStore(), marketSource = createFixtureClient(), now = FIXTURE_NOW } = {}) {
   const clock = { now };
   const app = createApp({
     env: readEnv(envSource),
     store,
+    marketSource,
     jwtSecret: "test-secret",
     clock: () => clock.now,
     logger: silentLogger,
   });
-  return { app, store, clock, api: () => request(app) };
+  return { app, store, marketSource, clock, api: () => request(app) };
 }
 
 export function newWallet() {
@@ -33,4 +35,17 @@ export async function signIn(harness, wallet = newWallet()) {
     .post("/v1/auth/verify")
     .send({ wallet: wallet.address, nonce: body.nonce, signature: wallet.sign(body.message) });
   return { wallet, token: verified.body.token, user: verified.body.user };
+}
+
+export function overridableMarketSource(base = createFixtureClient()) {
+  const overrides = new Map();
+  return {
+    listEvents: () => base.listEvents(),
+    getMarket: async (marketId) => ({ ...(await base.getMarket(marketId)), ...overrides.get(marketId) }),
+    override: (marketId, changes) => overrides.set(marketId, changes),
+  };
+}
+
+export function bearer(token) {
+  return { authorization: `Bearer ${token}` };
 }

@@ -1,6 +1,7 @@
 import "./polyfills.js";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import { App } from "./App.jsx";
 import { AuthProvider } from "./auth/AuthProvider.jsx";
 import "./styles.css";
@@ -8,10 +9,12 @@ import { WalletProviders } from "./wallet/WalletProviders.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <WalletProviders>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
-    </WalletProviders>
+    <BrowserRouter>
+      <WalletProviders>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </WalletProviders>
+    </BrowserRouter>
   </StrictMode>,
 );
