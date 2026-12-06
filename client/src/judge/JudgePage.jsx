@@ -2,6 +2,7 @@ import { useState } from "react";
 import { apiRequest } from "../api/apiClient.js";
 import { ErrorNotice } from "../components/ErrorNotice.jsx";
 import { PackBoard } from "../packs/PackBoard.jsx";
+import { SharePull } from "../share/SharePull.jsx";
 
 const JUDGE_STEPS = [
   "Open a practice pack. No wallet, no signup.",
@@ -45,6 +46,7 @@ export function JudgePage() {
         {opening ? "Opening…" : view ? "Open another practice pack" : "Open practice pack"}
       </button>
       <ErrorNotice error={error} />
+      {view && <SharePull cards={view.pack.cards} />}
       {view && <PackBoard key={view.sessionId} view={view} onChange={setView} practice keepDisabledReason={null} actions={actions} />}
     </main>
   );

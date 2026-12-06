@@ -31,3 +31,5 @@ export const ORDER_UNKNOWN_AFTER_MS = 60 * 1000;
 export const SOLANA_RPC_TIMEOUT_MS = 10_000;
 export const JUPITER_POSITIONS_PAGE_END = 100;
 export const DEFAULT_TRUST_PROXY_HOPS = 1;
+export const LEADERBOARD_SIZE = 20;
+export const LEADERBOARD_SCAN_LIMIT = 5000;

@@ -13,6 +13,7 @@ import { authRoutes } from "./routes/authRoutes.js";
 import { betRoutes } from "./routes/betRoutes.js";
 import { collectionRoutes } from "./routes/collectionRoutes.js";
 import { judgeRoutes } from "./routes/judgeRoutes.js";
+import { leaderboardRoutes } from "./routes/leaderboardRoutes.js";
 import { meRoutes } from "./routes/meRoutes.js";
 import { packRoutes } from "./routes/packRoutes.js";
 import { positionRoutes } from "./routes/positionRoutes.js";
@@ -56,6 +57,7 @@ export function createApp({
   app.use("/v1/judge", judgeRoutes({ env, packService, practiceService }));
   app.use("/v1/bets", betRoutes({ betService, authenticate, region }));
   app.use("/v1/positions", positionRoutes({ betService, authenticate, region }));
+  app.use("/v1/leaderboard", leaderboardRoutes({ store, clock }));
   app.use("/v1/collection", collectionRoutes({ practiceService, betService, authenticate }));
 
   app.use(notFoundHandler);

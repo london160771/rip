@@ -1,0 +1,11 @@
+{
+  "_source": "Live GET /orders/status/{pubkey} answer for an unknown order, recorded 2026-12-06.",
+  "status": 404,
+  "body": {
+    "type": "invalid_request_error",
+    "message": "No order history found",
+    "code": "order_history_not_found",
+    "param": "orderPubkey",
+    "request_id": "56c1e323-0e58-419d-a08e-3a92e75c5c2e"
+  }
+}

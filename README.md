@@ -21,10 +21,15 @@ Beginners open a prediction market site, see hundreds of markets with prices lik
 - **Cash out or claim** from your collection.
 
 ## Judge path, 60 seconds
-1. Open `/judge` → **Open practice pack** (no wallet needed).
-2. Keep one card, YES or NO → see the payout.
-3. Watch the demo video at 0:50 for a real mainnet bet.
+1. Open `/judge` → **Open practice pack** (no wallet, no signup).
+2. Keep one card, YES or NO → see what it pays.
+3. Watch the demo video at 0:50 for a real mainnet bet: _video link added after recording_.
 4. Read [`REAL_VS_MOCKED.md`](REAL_VS_MOCKED.md).
+
+## Extras
+- **Share a pull:** download a PNG of your pack or post it to X (Pack and Judge pages).
+- **Leaderboard:** this week's practice profit at `/leaderboard`. Real bets stay private.
+- **Docs:** `/docs` explains rarity, practice vs real, settling, getting USDC, fees and risks.
 
 ## What's real
 Markets, prices, bets, cash-outs and claims are real on Solana mainnet. Practice and Judge Mode are simulated with real prices. Details: [`REAL_VS_MOCKED.md`](REAL_VS_MOCKED.md).
@@ -33,7 +38,7 @@ Markets, prices, bets, cash-outs and claims are real on Solana mainnet. Practice
 | Tool | What it does | File |
 |---|---|---|
 | Solflare | Log-in and signing every real bet | `client/src/wallet/` |
-| Helius RPC | Sends and confirms signed transactions | `client/src/wallet/send.js` |
+| Helius RPC | Sends and confirms signed transactions; reads USDC balance | `client/src/wallet/send.js`, `server/src/solana/usdcBalance.js` |
 | Jupiter Prediction API | Markets, prices, orders, positions | `server/src/jupiter/` |
 
 ## Architecture
@@ -50,7 +55,12 @@ npm run dev
 ```
 Add keys from `server/.env.example` and `client/.env.example` for real mode.
 
+## Tests
+`npm run verify` runs lint, tests and the client build. Last run: 152 tests passed (server 120, client 32); 5 MongoDB tests skip when the test database can't be reached.
+
 ## Known limits
+- No real mainnet bet recorded yet; it happens at deploy (Manual Stop 2). Order fixtures are partly docs-shaped.
+- Only Polymarket markets (Jupiter has turned off Kalshi buys).
 - Real betting is off for the US, South Korea and Australia (Jupiter's rule). Practice and Judge Mode work everywhere.
 - Min bet $5 (Jupiter), max $50 (Rip).
 

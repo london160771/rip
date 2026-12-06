@@ -72,12 +72,72 @@ a {
 }
 
 .site-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "brand links wallet";
+  align-items: center;
+  gap: 12px 20px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  grid-area: brand;
+}
+
+.header-wallet {
+  grid-area: wallet;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+
+.header-links {
+  grid-area: links;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow-x: auto;
+}
+
+.header-links a {
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-links a:hover,
+.header-links a.active {
+  color: var(--text);
+}
+
+.header-links .button-link {
+  padding: 0;
+  white-space: nowrap;
+}
+
+.header-wallet .wallet-adapter-button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  font-family: var(--font);
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "brand wallet"
+      "links links";
+  }
+
+  .header-wallet {
+    justify-content: flex-end;
+  }
 }
 
 .brand {
@@ -156,23 +216,6 @@ a {
   background: var(--surface-raised);
   color: var(--accent);
   font-size: 12px;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.header-actions .wallet-adapter-button {
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 10px;
-  background: var(--surface-raised);
-  font-family: var(--font);
-  font-size: 14px;
 }
 
 .button {
@@ -312,6 +355,11 @@ a:focus-visible {
 @media (max-width: 480px) {
   .site-header {
     padding: 12px 14px;
+  }
+
+  .header-wallet .wallet-adapter-button {
+    padding: 0 10px;
+    font-size: 13px;
   }
 
   .home {
@@ -622,10 +670,6 @@ a:focus-visible {
   font-weight: 700;
 }
 
-.header-actions a.button-link {
-  text-decoration: none;
-}
-
 .section-title {
   margin: 28px 0 12px;
   font-size: 18px;
@@ -696,4 +740,143 @@ a:focus-visible {
 
 .collection-card .rarity--legendary {
   --rarity-color: var(--legendary);
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: 24px 20px 32px;
+  border-top: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0 0 10px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.notice a {
+  color: var(--rare);
+  font-weight: 700;
+}
+
+.docs {
+  max-width: 760px;
+}
+
+.docs-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 8px;
+}
+
+.docs-toc a {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.docs-section {
+  scroll-margin-top: 16px;
+  padding-top: 20px;
+}
+
+.docs-section h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.docs-section p {
+  margin: 0 0 10px;
+  color: var(--text-dim);
+}
+
+.faq {
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.faq summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq p {
+  margin: 8px 0 0;
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.share a.button {
+  text-decoration: none;
+}
+
+.leaderboard {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 36px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.leaderboard-row--me {
+  border-color: var(--accent);
+}
+
+.leaderboard-rank {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.leaderboard-wallet {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+}
+
+.leaderboard-bets {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.profit--up {
+  color: var(--real);
+}
+
+.profit--down {
+  color: var(--danger);
 }

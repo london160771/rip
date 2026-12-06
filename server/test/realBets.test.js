@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { USDC_MINT } from "../src/config.js";
 import { bearer, createHarness, overridableMarketSource, signIn } from "./appHarness.js";
-import { createJupiterFake, upstreamFailure } from "./jupiterFake.js";
+import { createJupiterFake, recordedFailure, upstreamFailure } from "./jupiterFake.js";
 
 const NIGERIA_IP = "41.58.0.1";
 const US_IP = "8.8.8.8";
@@ -87,7 +87,7 @@ describe("POST /v1/bets/build (FR-BET-001)", () => {
   it("maps Jupiter's own rejections", async () => {
     const { build, jupiter } = await realSetup();
     jupiter.behaviour.createOrder = () => {
-      throw upstreamFailure(403, "unsupported_region", "Trading is not available in your region");
+      throw recordedFailure("error-unsupported-region");
     };
     expect((await build({})).body.code).toBe("region_blocked");
     jupiter.behaviour.createOrder = () => {
@@ -134,7 +134,7 @@ describe("order status (FR-BET-002, INV-5)", () => {
   it("treats 'no order history found' as pending, then order_unknown after 60 s", async () => {
     const { harness, jupiter, status } = await submitted();
     jupiter.behaviour.getOrderStatus = () => {
-      throw upstreamFailure(404, null, "no order history found");
+      throw recordedFailure("error-order-history-not-found");
     };
     expect((await status()).body).toEqual({ status: "pending" });
     harness.clock.now = new Date(harness.clock.now.getTime() + 61_000);
@@ -154,16 +154,16 @@ describe("collection, cash out and claim (FR-COL-001..003)", () => {
     const { harness, token } = await realSetup();
     const { body } = await call(harness, "get", "/v1/collection", token);
     expect(body.real).toHaveLength(2);
-    expect(body.real[0]).toMatchObject({ side: "yes", state: "live", valueMicro: 5_476_190, costMicro: 5_000_000, contractsMicro: 23_809_523 });
-    expect(body.real[1]).toMatchObject({ side: "no", state: "won", payoutMicro: 10_000_000 });
+    expect(body.real[0]).toMatchObject({ side: "yes", state: "live", valueMicro: 9_380_000, costMicro: 9_567_599, contractsMicro: 18_760_000, title: "Angers: Clara Burel vs Aliona Falei — Clara Burel" });
+    expect(body.real[1]).toMatchObject({ side: "no", state: "won", payoutMicro: 18_760_000 });
     expect(body.practice).toEqual([]);
   });
 
   it("builds a cash-out for a live position the wallet owns", async () => {
     const { harness, jupiter, token, wallet } = await realSetup();
-    const response = await call(harness, "post", "/v1/positions/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU/cashout", token);
+    const response = await call(harness, "post", "/v1/positions/Cf2ahczzPGDdQ6ZdyTJTKQUU5PhtiqmYTbPxsnbvndC4/cashout", token);
     expect(response.body).toMatchObject({ transaction: expect.any(String), txMeta: { blockhash: expect.any(String) } });
-    expect(jupiter.calls.find((c) => c.name === "closePosition").args).toEqual(["7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU", wallet.address]);
+    expect(jupiter.calls.find((c) => c.name === "closePosition").args).toEqual(["Cf2ahczzPGDdQ6ZdyTJTKQUU5PhtiqmYTbPxsnbvndC4", wallet.address]);
   });
 
   it("safety lab #6: another wallet's position is not found and nothing is built", async () => {
@@ -177,13 +177,13 @@ describe("collection, cash out and claim (FR-COL-001..003)", () => {
     const { harness, token } = await realSetup();
     const claim = await call(harness, "post", "/v1/positions/9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM/claim", token);
     expect(claim.body.transaction).toEqual(expect.any(String));
-    const notYet = await call(harness, "post", "/v1/positions/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU/claim", token);
+    const notYet = await call(harness, "post", "/v1/positions/Cf2ahczzPGDdQ6ZdyTJTKQUU5PhtiqmYTbPxsnbvndC4/claim", token);
     expect(notYet.body.code).toBe("illegal_transition");
   });
 
   it("blocks cash out and claim from a US IP", async () => {
     const { harness, token } = await realSetup();
-    const response = await call(harness, "post", "/v1/positions/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU/cashout", token, US_IP);
+    const response = await call(harness, "post", "/v1/positions/Cf2ahczzPGDdQ6ZdyTJTKQUU5PhtiqmYTbPxsnbvndC4/cashout", token, US_IP);
     expect(response.body.code).toBe("region_blocked");
   });
 

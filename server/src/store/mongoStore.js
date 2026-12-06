@@ -60,6 +60,7 @@ function createPracticeBetRepository(PracticeBet) {
     },
     get: (id) => PracticeBet.findOne({ id }, LEAN).lean(),
     listByOwner: (owner, limit) => PracticeBet.find({ owner }, LEAN).sort({ createdAt: -1 }).limit(limit).lean(),
+    listSettledSince: (since, limit) => PracticeBet.find({ settledAt: { $gte: since } }, LEAN).limit(limit).lean(),
     update: (id, fromState, changes) => PracticeBet.findOneAndUpdate({ id, state: fromState }, { $set: changes }, AFTER).lean(),
   };
 }

@@ -13,6 +13,11 @@ export function upstreamFailure(status, code, message) {
   return error;
 }
 
+export function recordedFailure(name) {
+  const { status, body } = recorded(name);
+  return upstreamFailure(status, body.code, body.message);
+}
+
 export function createJupiterFake(marketSource = createFixtureClient()) {
   const calls = [];
   const fake = { calls, owner: null, listEvents: marketSource.listEvents, getMarket: marketSource.getMarket };

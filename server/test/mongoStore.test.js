@@ -4,13 +4,26 @@ import { createMongoStore } from "../src/store/mongoStore.js";
 
 const uri = process.env.MONGODB_URI_TEST;
 const NOW = new Date("2026-12-06T12:00:00Z");
+const CONNECT_TIMEOUT_MS = 8000;
 
-describe.skipIf(!uri)("Mongo store (runs only when MONGODB_URI_TEST is set)", () => {
+async function connectOrExplain() {
+  if (!uri) return null;
+  try {
+    return await mongoose.createConnection(uri, { serverSelectionTimeoutMS: CONNECT_TIMEOUT_MS }).asPromise();
+  } catch (error) {
+    console.warn(`Mongo tests skipped: MONGODB_URI_TEST is set but the database can't be reached here (${error.message}).`);
+    return null;
+  }
+}
+
+const reachable = await connectOrExplain();
+
+describe.skipIf(!reachable)("Mongo store (runs only when MONGODB_URI_TEST is set and reachable)", () => {
   let connection;
   let store;
 
   beforeAll(async () => {
-    connection = await mongoose.createConnection(uri).asPromise();
+    connection = reachable;
     await connection.dropDatabase();
     store = await createMongoStore(connection);
   });

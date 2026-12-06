@@ -14,12 +14,19 @@ function positionState(position, side) {
   return "live";
 }
 
+function positionTitle(position) {
+  const eventTitle = position.eventMetadata?.title;
+  const marketTitle = position.marketMetadata?.title;
+  if (eventTitle && marketTitle && eventTitle !== marketTitle) return `${eventTitle} — ${marketTitle}`;
+  return eventTitle ?? marketTitle ?? position.marketId;
+}
+
 export function toRealCard(position) {
   const side = position.isYes ? "yes" : "no";
   return {
     pubkey: position.pubkey,
     marketId: position.marketId,
-    title: position.marketMetadata?.title ?? position.eventMetadata?.title ?? position.marketId,
+    title: positionTitle(position),
     marketStatus: position.marketMetadata?.status ?? null,
     side,
     contractsMicro: microFromString(position.contractsMicro),

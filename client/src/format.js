@@ -8,3 +8,7 @@ export function formatUsd(micro) {
   const rest = String(cents % CENTS_PER_USDC).padStart(2, "0");
   return `$${dollars.toLocaleString("en-US")}.${rest}`;
 }
+
+export function formatSignedUsd(micro) {
+  return micro < 0 ? `−${formatUsd(-micro)}` : `+${formatUsd(micro)}`;
+}

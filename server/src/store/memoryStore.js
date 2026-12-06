@@ -75,6 +75,12 @@ function createPracticeBetRepository(bets) {
         .slice(0, limit)
         .map(copy);
     },
+    async listSettledSince(since, limit) {
+      return [...bets.values()]
+        .filter((bet) => bet.settledAt && bet.settledAt >= since)
+        .slice(0, limit)
+        .map(copy);
+    },
     async update(id, fromState, changes) {
       const bet = bets.get(id);
       if (!bet || bet.state !== fromState) return null;

@@ -1,5 +1,5 @@
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { SignInButton } from "./SignInButton.jsx";
 
 export function Header({ onOpenGuide }) {
@@ -9,15 +9,17 @@ export function Header({ onOpenGuide }) {
         <span className="brand-mark" aria-hidden="true" />
         Rip
       </Link>
-      <nav className="header-actions">
-        <Link className="button-link" to="/collection">
-          Collection
-        </Link>
+      <div className="header-wallet">
+        <SignInButton />
+        <WalletMultiButton />
+      </div>
+      <nav className="header-links" aria-label="Main">
+        <NavLink to="/collection">Collection</NavLink>
+        <NavLink to="/leaderboard">Leaderboard</NavLink>
+        <NavLink to="/docs">Docs</NavLink>
         <button type="button" className="button-link" onClick={onOpenGuide}>
           How it works
         </button>
-        <SignInButton />
-        <WalletMultiButton />
       </nav>
     </header>
   );

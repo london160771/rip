@@ -1,0 +1,10 @@
+{
+  "_source": "Live POST /orders answer recorded 2026-12-06 from the cloud build environment (a US IP).",
+  "status": 400,
+  "body": {
+    "type": "invalid_request_error",
+    "message": "Trading is not available in your region",
+    "code": "unsupported_region",
+    "request_id": "f43767dc-2d35-4fa2-a6c0-0b85e42d0b5e"
+  }
+}

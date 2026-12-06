@@ -160,7 +160,7 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 | FR-JDG-001 | P0 | Judge Mode `/judge`: no wallet needed, opens a practice pack with live markets (or fixtures in DEMO MODE), and walks the full loop. | Works from a US IP, with no signup or payment. |
 | FR-UI-001 | P0 | Persistent banner: `REAL · SOLANA MAINNET`, `PRACTICE`, or `DEMO MODE`. | Banner always matches the data source. |
 | FR-SHARE-001 | P1 | Share a pull: download a PNG of the revealed pack + "Share on X" link with text. | Image shows the 5 cards and rarity. |
-| FR-LB-001 | P1 | Weekly leaderboard by practice + real profit. | Only after all P0 is deployed and recorded. |
+| FR-LB-001 | P1 | Weekly leaderboard by practice profit (Monday 00:00 UTC week). | Only settled or cashed-out practice cards count; judge sessions excluded. Real profit left out (§16). |
 
 ---
 
@@ -264,8 +264,9 @@ React client (Vercel) ──► Express API (Render, Frankfurt) ──► Jupite
 | POST | `/v1/positions/:pubkey/claim` | JWT | `{ transaction }` | `region_blocked`, `upstream_unavailable` |
 | POST | `/v1/judge/pack` | — | practice pack (session id) | `pool_empty` |
 | POST | `/v1/judge/bets` | `{ sessionId, cardIndex, side, amountMicro }` | practice bet | `bet_too_small`, `market_closed` |
+| GET | `/v1/leaderboard` | — | `{ weekStart, entries[] }` (P1, FR-LB-001) | `rate_limited` |
 
-No extra MVP endpoints beyond this table.
+No extra MVP endpoints beyond this table. `/v1/leaderboard` is the one P1 endpoint (§16).
 
 **Jupiter facts (from docs, 2026-12-06):** base `https://api.jup.ag/prediction/v1`, header `x-api-key`. `POST /orders` body: `ownerPubkey`, `marketId`, `isYes`, `isBuy`, `depositAmount` (micro-units string), `depositMint`. Min $5 (`5000000`). Response: base64 `transaction`, `txMeta` (`blockhash`, `lastValidBlockHeight`), `order.orderPubkey`, `order.positionPubkey`. Market `pricing`: `buyYesPriceUsd`, `sellYesPriceUsd`, `buyNoPriceUsd`, `sellNoPriceUsd` in micro-units. Market `status`: open / closed / cancelled; `result`: null / yes / no. USDC mint: `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`. API is in beta — verify against live responses at Gate 0 and fix this section if anything differs.
 
@@ -329,6 +330,9 @@ No extra MVP endpoints beyond this table.
 | 2026-12-06 | First pack is forced to practice even if `kind: "real"` is asked; practice packs never use the daily quota. | FR-PRAC-001. |
 | 2026-12-06 | §14 Jupiter facts corrected (integer prices, unix-second times, outcome-label titles, pagination). | Live responses recorded 2026-12-06. |
 | 2026-12-06 | Added error codes `invalid_request`, `not_found`, `internal_error`, `rate_limited`, `real_disabled`. | Needed for validation and unknown ids; every response stays `{ code, message, retryable, nextAction }`. |
+| 2026-12-06 | Phase 5 (share a pull, leaderboard) built before Manual Stop 2, ahead of deploy and recording. | Adesope asked for docs, polish and extras first, then a design check, then deploy. Overrides §26/§27 order. |
+| 2026-12-06 | Leaderboard ranks practice profit only; real profit is left out. Adds a 7th screen (`/leaderboard`) and one endpoint (`GET /v1/leaderboard`). | Real P&L would publish wallets' real money results and needs a Jupiter positions scan per user. Practice profit is fair and private. |
+| 2026-12-06 | Share a pull: PNG drawn in the browser (canvas) + X post intent linking to `/judge`. | No server, no storage, no image hosting. |
 
 ---
 
@@ -341,6 +345,8 @@ No extra MVP endpoints beyond this table.
 | Practice pack bets | Simulated with real prices | `PRACTICE` tag on cards + banner |
 | Judge Mode | Simulated bets with real prices | `PRACTICE` banner |
 | No API key (local/CI) | Fixture markets | `DEMO MODE` banner, real bets disabled |
+| Leaderboard (P1) | Real practice results, simulated money | Page says "practice profit" |
+| Share image (P1) | Drawn in the browser from the pack as opened | Caption on the image |
 
 Fixtures are never silently swapped in when the real API fails. If Jupiter is down in real mode, show `upstream_unavailable`. `REAL_VS_MOCKED.md` copies this table.
 
@@ -396,6 +402,7 @@ Each row has an automated test.
 4. **Docs `/docs`** — FR-DOCS-001 sections.
 5. **Judge `/judge`** — no wallet; practice pack with real prices; 3-step guide on screen.
 6. **Header + banner** on every page: wallet button, mode banner, links.
+7. **Leaderboard `/leaderboard`** (P1, FR-LB-001, added §16) — this week's practice profit ranking.
 
 ---
 
@@ -501,6 +508,7 @@ The agent builds phases in order without waiting for approval, **as long as each
 
 ### Phase 5 — P1 extras (only if Phases 0–4 are done and recorded, and before the internal cutoff)
 - FR-SHARE-001, then FR-LB-001.
+- Built early on 2026-12-06 at Adesope's request, before Manual Stop 2 (§16).
 
 ---
 

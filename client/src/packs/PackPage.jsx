@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { apiRequest } from "../api/apiClient.js";
 import { useAuth } from "../auth/authContext.js";
 import { useServerModeContext } from "../server/serverModeContext.js";
+import { SharePull } from "../share/SharePull.jsx";
 import { useRealBet } from "../wallet/useRealBet.js";
 import { PackBoard } from "./PackBoard.jsx";
 import { loadPack, savePack } from "./packStorage.js";
@@ -55,6 +56,7 @@ export function PackPage() {
           ? "Fake money, real prices. Keep a card by calling YES or NO, or burn it."
           : "Real markets. Keep a card to bet real USDC from your wallet, or burn it."}
       </p>
+      <SharePull cards={view.pack.cards} />
       <PackBoard
         view={view}
         onChange={update}

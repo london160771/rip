@@ -55,7 +55,7 @@ const practiceBetSchema = new mongoose.Schema(
     state: { type: String, required: true },
     cashoutMicro: { type: Number, default: null },
     createdAt: { type: Date, required: true },
-    settledAt: { type: Date, default: null },
+    settledAt: { type: Date, default: null, index: true },
   },
   OPTIONS,
 );
