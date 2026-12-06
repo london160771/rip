@@ -1,0 +1,218 @@
+:root {
+  --sunken: #09090b;
+  --bg: #0d0e11;
+  --surface: #141519;
+  --raised: #1c1d22;
+  --raised-2: #24262c;
+  --line: rgb(236 238 243 / 0.08);
+  --line-strong: rgb(236 238 243 / 0.14);
+  --text: #eceef3;
+  --text-2: #a4a8b3;
+  --text-3: #80848f;
+  --accent: #ff5a36;
+  --accent-hover: #ff7352;
+  --accent-ink: #1b0904;
+  --yes: #4cc38a;
+  --no: #e5484d;
+  --common: #a3abbb;
+  --rare: #4ea8f0;
+  --legendary: #f2b544;
+  --demo: #f2b544;
+  --practice: #4ea8f0;
+  --real: #4cc38a;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --page-max: 1240px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  transition:
+    background-color 150ms var(--ease),
+    border-color 150ms var(--ease),
+    color 150ms var(--ease),
+    transform 120ms var(--ease);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button--ghost {
+  border-color: var(--line-strong);
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+.button--ghost:hover:not(:disabled) {
+  background: var(--raised-2);
+}
+
+.button--small {
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.button--big {
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+.button-link,
+.quiet-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.button-link:hover,
+.quiet-button:hover {
+  color: var(--text);
+  background: var(--raised);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.notice {
+  margin: 24px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.notice--ok {
+  color: var(--text);
+}
+
+.notice--error {
+  border-color: color-mix(in srgb, var(--no) 45%, transparent);
+  background: color-mix(in srgb, var(--no) 8%, var(--surface));
+  color: var(--text);
+}
+
+.notice a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.tear {
+  height: 0;
+  border: 0;
+  border-top: 2px dashed var(--line-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+.notice--action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notice--action p {
+  margin: 0;
+}

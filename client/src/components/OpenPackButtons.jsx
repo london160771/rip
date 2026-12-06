@@ -5,7 +5,7 @@ import { useAuth } from "../auth/authContext.js";
 import { savePack } from "../packs/packStorage.js";
 import { ErrorNotice } from "./ErrorNotice.jsx";
 
-export function OpenPackButtons() {
+export function OpenPackButtons({ onOpeningChange }) {
   const { token, user, refreshUser } = useAuth();
   const navigate = useNavigate();
   const [opening, setOpening] = useState(null);
@@ -13,6 +13,7 @@ export function OpenPackButtons() {
 
   async function open(kind) {
     setOpening(kind);
+    onOpeningChange?.(kind);
     setError(null);
     try {
       const pack = await apiRequest("/v1/packs/open", { method: "POST", token, body: { kind } });
@@ -22,6 +23,7 @@ export function OpenPackButtons() {
     } catch (failure) {
       setError(failure);
       setOpening(null);
+      onOpeningChange?.(null);
     }
   }
 

@@ -14,6 +14,8 @@ export const EXAMPLE_BET_MICRO = 5_000_000;
 
 export const RARITY_LABELS = { common: "Common", rare: "Rare", legendary: "Legendary" };
 export const RARITY_HINTS = { common: "Likely", rare: "Could go either way", legendary: "Long shot, big win" };
+export const RARITY_PRICE_RANGES = { common: "YES 70¢ and up", rare: "YES 30–69¢", legendary: "YES under 30¢" };
+export const RARITIES = ["common", "rare", "legendary"];
 export const PROVIDER_LABELS = { polymarket: "Polymarket", kalshi: "Kalshi" };
 
 export const MODE_LABELS = {

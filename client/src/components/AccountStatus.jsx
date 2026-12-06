@@ -1,5 +1,6 @@
 import { useAuth } from "../auth/authContext.js";
 import { formatUsd } from "../format.js";
+import { SignInButton } from "./SignInButton.jsx";
 
 export function AccountStatus() {
   const { wallet, user, error } = useAuth();
@@ -11,11 +12,24 @@ export function AccountStatus() {
     );
   }
   if (!wallet) return <p className="notice">Connect Solflare or Phantom to get 3 free packs a day.</p>;
-  if (!user) return <p className="notice">Sign in with your wallet. It's free and sends no transaction.</p>;
+  if (!user) {
+    return (
+      <div className="notice notice--action">
+        <p>Sign in with your wallet. It's free and sends no transaction.</p>
+        <SignInButton />
+      </div>
+    );
+  }
   return (
-    <p className="notice notice--ok">
-      Signed in. <strong>{user.packsLeftToday} free packs</strong> left today · practice balance{" "}
-      {formatUsd(user.practiceBalanceMicro)}
-    </p>
+    <dl className="account-stats">
+      <div>
+        <dt>Free packs today</dt>
+        <dd>{user.packsLeftToday} left</dd>
+      </div>
+      <div>
+        <dt>Practice balance</dt>
+        <dd>{formatUsd(user.practiceBalanceMicro)}</dd>
+      </div>
+    </dl>
   );
 }

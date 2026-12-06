@@ -2,7 +2,7 @@ import { ExplorerLink } from "../components/ExplorerLink.jsx";
 import { formatUsd } from "../format.js";
 
 const STATUS_TEXT = {
-  filled: "Bet placed ✓",
+  filled: "Bet placed",
   failed: "Order failed. Your USDC stays in your wallet.",
   unknown: "Still processing — check Collection.",
 };

@@ -3,9 +3,9 @@ import { Link, useParams } from "react-router-dom";
 import { apiRequest } from "../api/apiClient.js";
 import { useAuth } from "../auth/authContext.js";
 import { useServerModeContext } from "../server/serverModeContext.js";
-import { SharePull } from "../share/SharePull.jsx";
 import { useRealBet } from "../wallet/useRealBet.js";
 import { PackBoard } from "./PackBoard.jsx";
+import { PackHeader } from "./PackHeader.jsx";
 import { loadPack, savePack } from "./packStorage.js";
 
 function realKeepReason(mode) {
@@ -50,13 +50,15 @@ export function PackPage() {
 
   return (
     <main className="page">
-      <h1>{practice ? "Practice pack" : "Your pack"}</h1>
-      <p className="page-lede">
-        {practice
-          ? "Fake money, real prices. Keep a card by calling YES or NO, or burn it."
-          : "Real markets. Keep a card to bet real USDC from your wallet, or burn it."}
-      </p>
-      <SharePull cards={view.pack.cards} />
+      <PackHeader
+        title={practice ? "Practice pack" : "Your pack"}
+        lede={
+          practice
+            ? "Fake money, real prices. Keep a card by calling YES or NO, or burn it."
+            : "Real markets. Keep a card to bet real USDC from your wallet, or burn it."
+        }
+        cards={view.pack.cards}
+      />
       <PackBoard
         view={view}
         onChange={update}

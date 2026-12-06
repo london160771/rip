@@ -5,6 +5,7 @@ import { useAuth } from "../auth/authContext.js";
 import { ErrorNotice } from "../components/ErrorNotice.jsx";
 import { useSignedSend } from "../wallet/useRealBet.js";
 import { CollectionCard } from "./CollectionCard.jsx";
+import { CollectionSummary } from "./CollectionSummary.jsx";
 import { useCollection } from "./useCollection.js";
 
 export function CollectionPage() {
@@ -48,7 +49,8 @@ export function CollectionPage() {
   return (
     <main className="page">
       <h1>Collection</h1>
-      <p className="page-lede">Values refresh every 15 seconds.</p>
+      <p className="page-lede">Every card you kept. Values refresh every 15 seconds.</p>
+      {data && <CollectionSummary real={real} practice={practice} />}
       <ErrorNotice error={error} />
       {!data && !error && <p className="notice">Loading your cards…</p>}
       {data && real.length === 0 && practice.length === 0 && (
@@ -59,7 +61,7 @@ export function CollectionPage() {
       {real.length > 0 && (
         <section>
           <h2 className="section-title">Real cards</h2>
-          <ul className="collection-grid">
+          <ul className="positions">
             {real.map((item) => (
               <CollectionCard
                 key={item.pubkey}
@@ -78,7 +80,7 @@ export function CollectionPage() {
       {practice.length > 0 && (
         <section>
           <h2 className="section-title">Practice cards</h2>
-          <ul className="collection-grid">
+          <ul className="positions">
             {practice.map((item) => (
               <CollectionCard
                 key={item.id}

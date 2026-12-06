@@ -1,0 +1,380 @@
+.pack-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pack-header-copy {
+  max-width: 640px;
+}
+
+.pull-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pull-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--rarity-color);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  perspective: 1400px;
+}
+
+.pack-card,
+.pull-chip,
+.position,
+.rarity {
+  --rarity-color: var(--common);
+}
+
+.pack-card--rare,
+.pull-chip--rare,
+.rarity--rare {
+  --rarity-color: var(--rare);
+}
+
+.pack-card--legendary,
+.pull-chip--legendary,
+.rarity--legendary {
+  --rarity-color: var(--legendary);
+}
+
+.pack-card {
+  position: relative;
+  padding: 1px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rarity-color) 70%, transparent), var(--line) 40%);
+  animation: card-reveal 600ms var(--ease) both;
+  animation-delay: calc(var(--reveal-index) * 160ms);
+}
+
+.pack-card--legendary {
+  background:
+    linear-gradient(125deg, transparent 20%, rgb(255 244 214 / 0.9) 32%, transparent 44%, transparent 62%, rgb(255 236 190 / 0.6) 72%, transparent 82%),
+    linear-gradient(180deg, var(--legendary), color-mix(in srgb, var(--legendary) 30%, var(--line)) 60%);
+}
+
+.pack-card-inner {
+  height: 100%;
+  padding: 20px;
+  border-radius: 15px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--rarity-color) 9%, var(--surface)), var(--surface) 160px);
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: rotateY(70deg) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0) translateY(0);
+  }
+}
+
+.card-face {
+  display: grid;
+  gap: 16px;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rarity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--rarity-color);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rarity-gem {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--rarity-color);
+  transform: rotate(45deg);
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.tag--practice {
+  border: 1px dashed color-mix(in srgb, var(--practice) 60%, transparent);
+  color: var(--practice);
+}
+
+.card-question {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.chance {
+  display: grid;
+  gap: 8px;
+}
+
+.card-chance {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.card-chance strong {
+  color: var(--text);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.chance-track {
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--no) 35%, var(--raised));
+  overflow: hidden;
+}
+
+.chance-fill {
+  display: block;
+  height: 100%;
+  background: var(--yes);
+}
+
+.card-prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.price {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--side-color) 22%, transparent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--side-color) 7%, var(--raised));
+}
+
+.price--yes {
+  --side-color: var(--yes);
+}
+
+.price--no {
+  --side-color: var(--no);
+}
+
+.price-side {
+  color: var(--side-color);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.price-value {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.price-payout {
+  color: var(--text-2);
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.card-meta {
+  margin: 0;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.keep-form,
+.kept {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line-strong);
+}
+
+.side-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.side {
+  min-height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.side:hover {
+  color: var(--text);
+}
+
+.side--yes.side--on {
+  border-color: var(--yes);
+  background: color-mix(in srgb, var(--yes) 16%, transparent);
+  color: var(--text);
+}
+
+.side--no.side--on {
+  border-color: var(--no);
+  background: color-mix(in srgb, var(--no) 16%, transparent);
+  color: var(--text);
+}
+
+.amount {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.amount-field {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--sunken);
+  transition: border-color 150ms var(--ease);
+}
+
+.amount-field:focus-within {
+  border-color: var(--accent);
+}
+
+.amount-prefix {
+  padding: 0 4px 0 12px;
+  color: var(--text-3);
+  font-family: var(--mono);
+}
+
+.amount input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 16px;
+  outline: none;
+}
+
+.keep-hint {
+  margin: 8px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.keep-hint--error {
+  color: var(--no);
+}
+
+.keep-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.kept {
+  font-size: 14px;
+}
+
+.kept p {
+  margin: 0 0 8px;
+  color: var(--text-2);
+}
+
+.kept strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.burned {
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line);
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.pack-card:has(.burned) .card-face {
+  opacity: 0.4;
+}
+
+.pack-card .notice {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.progress {
+  margin: 12px 0 0;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.explorer-link {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+}

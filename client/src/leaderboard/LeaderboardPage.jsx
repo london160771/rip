@@ -38,6 +38,12 @@ export function LeaderboardPage() {
       {data && data.entries.length === 0 && <p className="notice">No settled practice cards yet this week. Be the first.</p>}
       {data && data.entries.length > 0 && (
         <ol className="leaderboard">
+          <li className="leaderboard-row leaderboard-row--head" aria-hidden="true">
+            <span>#</span>
+            <span>Wallet</span>
+            <span>Settled</span>
+            <span>Profit</span>
+          </li>
           {data.entries.map((entry) => (
             <li key={entry.wallet} className={entry.wallet === wallet ? "leaderboard-row leaderboard-row--me" : "leaderboard-row"}>
               <span className="leaderboard-rank">{entry.rank}</span>

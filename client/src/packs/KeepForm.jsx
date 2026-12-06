@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { DEFAULT_BET_TEXT, MAX_BET_MICRO, MIN_BET_MICRO } from "../config.js";
 import { formatUsd } from "../format.js";
 import { payoutMicro, usdTextToMicro } from "../money.js";
@@ -11,6 +11,7 @@ function amountProblem(amountMicro) {
 }
 
 export function KeepForm({ card, busy, onKeep, onBurn, keepDisabledReason }) {
+  const amountId = useId();
   const [side, setSide] = useState("yes");
   const [amountText, setAmountText] = useState(DEFAULT_BET_TEXT);
   const amountMicro = usdTextToMicro(amountText);
@@ -32,10 +33,20 @@ export function KeepForm({ card, busy, onKeep, onBurn, keepDisabledReason }) {
           </button>
         ))}
       </div>
-      <label className="amount">
-        <span>Amount (USD)</span>
-        <input inputMode="decimal" value={amountText} onChange={(event) => setAmountText(event.target.value)} />
-      </label>
+      <div className="amount">
+        <label htmlFor={amountId}>Amount (USD)</label>
+        <span className="amount-field">
+          <span className="amount-prefix" aria-hidden="true">
+            $
+          </span>
+          <input
+            id={amountId}
+            inputMode="decimal"
+            value={amountText}
+            onChange={(event) => setAmountText(event.target.value)}
+          />
+        </span>
+      </div>
       <p className={problem ? "keep-hint keep-hint--error" : "keep-hint"}>
         {problem ?? `If ${side.toUpperCase()} wins you get ${formatUsd(payoutMicro(amountMicro, price))}.`}
       </p>
