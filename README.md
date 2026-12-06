@@ -4,7 +4,7 @@
 
 Rip is a pack-opening game on Solana mainnet. Open free packs of live prediction markets, see each card's rarity from its odds, bet YES or NO with USDC from your own wallet, then cash out early or claim when it settles.
 
-[Live demo](#) · [Judge Mode](#) · [Demo video](#) · Tests: 107 passing
+[Live demo](#) · [Judge Mode](#) · [Demo video](#) · Tests: 144 passing
 
 > 🚧 In progress for the Solana Foundation **Perps and Prediction Markets** hackathon. Requirements: [`PRD.md`](PRD.md). Progress: [`PROJECT_STATE.md`](PROJECT_STATE.md).
 
@@ -51,7 +51,7 @@ npm run dev
 Add keys from `server/.env.example` and `client/.env.example` for real mode.
 
 ## Known limits
-- Real betting is off for US and South Korea (Jupiter's rule). Practice and Judge Mode work everywhere.
+- Real betting is off for the US, South Korea and Australia (Jupiter's rule). Practice and Judge Mode work everywhere.
 - Min bet $5 (Jupiter), max $50 (Rip).
 
 ## Roadmap

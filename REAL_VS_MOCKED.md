@@ -16,4 +16,4 @@ Stated plainly. The banner always shows the mode: **`REAL · SOLANA MAINNET`**, 
 
 **Not built yet:** see `ROADMAP.md`.
 
-This file, the UI banners, PRD §17 and the code agree. Status: **Phase 2 — packs, practice bets and Judge Mode work. DEMO MODE uses fixture markets recorded from the live Jupiter API on 2026-12-06; with `JUPITER_API_KEY` set, markets and prices are live. Wallet sign-in is real (a free signed message). Real bets not wired yet (Phase 3).**
+This file, the UI banners, PRD §17 and the code agree. Status: **Phase 3 — real bets, cash out and claim are wired and tested against Jupiter's documented response shapes. No real mainnet bet has been placed yet (Manual Stop 2). DEMO MODE uses fixture markets recorded from the live Jupiter API on 2026-12-06 and turns real bets off.**

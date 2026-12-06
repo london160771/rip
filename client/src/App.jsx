@@ -1,5 +1,6 @@
 import { Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth/authContext.js";
+import { CollectionPage } from "./collection/CollectionPage.jsx";
 import { Header } from "./components/Header.jsx";
 import { ModeBanner } from "./components/ModeBanner.jsx";
 import { GuideModal } from "./guide/GuideModal.jsx";
@@ -34,6 +35,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/pack/:id" element={<PackPage />} />
+          <Route path="/collection" element={<CollectionPage />} />
           <Route path="/judge" element={<JudgePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

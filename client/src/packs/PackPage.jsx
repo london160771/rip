@@ -3,11 +3,12 @@ import { Link, useParams } from "react-router-dom";
 import { apiRequest } from "../api/apiClient.js";
 import { useAuth } from "../auth/authContext.js";
 import { useServerModeContext } from "../server/serverModeContext.js";
+import { useRealBet } from "../wallet/useRealBet.js";
 import { PackBoard } from "./PackBoard.jsx";
 import { loadPack, savePack } from "./packStorage.js";
 
 function realKeepReason(mode) {
-  return mode === "demo" ? "Real bets are off in DEMO MODE." : "Real betting opens in the next build step.";
+  return mode === "real" ? null : "Real bets are off in DEMO MODE.";
 }
 
 export function PackPage() {
@@ -15,6 +16,7 @@ export function PackPage() {
   const { token, refreshUser } = useAuth();
   const { mode } = useServerModeContext();
   const [view, setView] = useState(() => loadPack(id));
+  const placeRealBet = useRealBet(token);
 
   if (!view) {
     return (
@@ -37,8 +39,10 @@ export function PackPage() {
   }
 
   const actions = {
-    keep: (cardIndex, side, amountMicro) =>
-      apiRequest("/v1/practice/bets", { method: "POST", token, body: { packId: view.pack.id, cardIndex, side, amountMicro } }),
+    keep: (cardIndex, side, amountMicro, onProgress) =>
+      practice
+        ? apiRequest("/v1/practice/bets", { method: "POST", token, body: { packId: view.pack.id, cardIndex, side, amountMicro } })
+        : placeRealBet({ packId: view.pack.id, cardIndex, side, amountMicro, onProgress }),
     burn: (cardIndex) => apiRequest(`/v1/packs/${view.pack.id}/cards/${cardIndex}/burn`, { method: "POST", token }),
     cashOut: (bet) => apiRequest(`/v1/practice/bets/${bet.id}/cashout`, { method: "POST", token }),
   };

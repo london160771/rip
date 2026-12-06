@@ -1,11 +1,15 @@
 import { Router } from "express";
 
-export function collectionRoutes({ practiceService, authenticate }) {
+export function collectionRoutes({ practiceService, betService, authenticate }) {
   const router = Router();
   router.use(authenticate);
 
   router.get("/", async (request, response) => {
-    response.json({ practice: await practiceService.listWithValues(request.wallet) });
+    const [real, practice] = await Promise.all([
+      betService.realCards(request.wallet),
+      practiceService.listWithValues(request.wallet),
+    ]);
+    response.json({ real, practice });
   });
 
   return router;

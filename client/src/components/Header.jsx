@@ -10,6 +10,9 @@ export function Header({ onOpenGuide }) {
         Rip
       </Link>
       <nav className="header-actions">
+        <Link className="button-link" to="/collection">
+          Collection
+        </Link>
         <button type="button" className="button-link" onClick={onOpenGuide}>
           How it works
         </button>

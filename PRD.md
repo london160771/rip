@@ -155,7 +155,7 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 | FR-COL-001 | P0 | Collection page: real cards from Jupiter `GET /positions?ownerPubkey=`, practice cards from our DB. Refresh every 15 s. | Shows value, status (Live / Won / Lost / Cashed out / Claimed). |
 | FR-COL-002 | P0 | Cash out: Jupiter `DELETE /positions/{positionPubkey}` → sign → send. | Position disappears from open positions after confirmation. |
 | FR-COL-003 | P0 | Claim: Jupiter `POST /positions/{positionPubkey}/claim` → sign → send. | Claimed card shows "Claimed $X". Markets that auto-settle show "Paid out". |
-| FR-GEO-001 | P0 | Real betting is disabled for US and South Korea IPs (mirrors Jupiter's rule). Practice and Judge Mode stay available. | Request from a US IP to any real-bet endpoint → `region_blocked`. |
+| FR-GEO-001 | P0 | Real betting is disabled for US, South Korea and Australia IPs (mirrors Jupiter's rule). Practice and Judge Mode stay available. | Request from a US IP to any real-bet endpoint → `region_blocked`. |
 | FR-DOCS-001 | P0 | `/docs` page: How Rip works, Rarity, Practice vs real, How cards settle, Getting USDC + SOL, Fees (Rip charges none; Jupiter's pricing applies), Risks, FAQ. | Linked from header and footer. Plain words. |
 | FR-JDG-001 | P0 | Judge Mode `/judge`: no wallet needed, opens a practice pack with live markets (or fixtures in DEMO MODE), and walks the full loop. | Works from a US IP, with no signup or payment. |
 | FR-UI-001 | P0 | Persistent banner: `REAL · SOLANA MAINNET`, `PRACTICE`, or `DEMO MODE`. | Banner always matches the data source. |
@@ -171,7 +171,7 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 - **INV-3 (pack quota):** "Check free packs left and use one" is one atomic MongoDB update (`findOneAndUpdate` with `packsUsedToday < 3` in the filter). Two parallel opens can never both use the 3rd pack.
 - **INV-4 (one-time nonce):** A sign-in nonce is used once and expires after 5 minutes. Atomic delete-on-use.
 - **INV-5 (fail closed on status):** An order is "filled" only when Jupiter returns `filled`. Anything else (`pending`, error, timeout) is never shown as filled.
-- **INV-6 (region):** Real-bet endpoints (`/v1/bets/*`, cash out, claim) reject US and KR IPs with `region_blocked`. Unknown country → allowed only if the IP lookup fails closed to "unknown"; treat unknown as allowed (Jupiter still enforces its own rule on its side). Log it.
+- **INV-6 (region):** Real-bet endpoints (`/v1/bets/*`, cash out, claim) reject US, KR and AU IPs with `region_blocked`. Unknown country → allowed only if the IP lookup fails closed to "unknown"; treat unknown as allowed (Jupiter still enforces its own rule on its side). Log it.
 - **INV-7 (only Jupiter endpoints we list):** The Jupiter client may call only: `GET /events`, `GET /markets/{id}`, `POST /orders`, `GET /orders/status/{id}`, `GET /positions`, `DELETE /positions/{id}`, `POST /positions/{id}/claim`.
 - **INV-8 (market freshness):** Never build an order for a market that is not `open` or closes in under 1 hour. Re-fetch the market right before building the order.
 
@@ -189,12 +189,13 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 | `bet_too_large` | Amount > $50 | no | Lower to $50 |
 | `insufficient_usdc` | Wallet USDC < amount | no | Add USDC (docs link) |
 | `market_closed` | Market not open or closes in < 1 h | no | Pick another card |
-| `region_blocked` | US or KR IP on a real-bet endpoint | no | Use practice mode |
+| `region_blocked` | US, KR or AU IP on a real-bet endpoint | no | Use practice mode |
 | `order_failed` | Jupiter returned `failed` | yes | Try again |
 | `order_unknown` | Status unknown after 60 s | yes | Check Collection later |
 | `upstream_unavailable` | Jupiter or Helius down / timed out | yes | Try again |
 | `illegal_transition` | Card state change not allowed | no | Refresh |
 | `rate_limited` | Too many auth or pack requests from one IP | yes | Wait a minute |
+| `real_disabled` | Real bet, cash out or claim asked in DEMO MODE | no | Open a practice pack |
 | `invalid_request` | Input fails validation | no | Check the input |
 | `not_found` | Unknown route, pack, card or market | no | Go back |
 | `internal_error` | Unexpected server error (logged) | yes | Try again |
@@ -276,6 +277,13 @@ No extra MVP endpoints beyond this table.
 - `GET /events` pages with `start` / `end` (default 10 events) and returns `pagination.hasNext`. `includeMarkets=true` is needed for markets. `filter=trending` and `provider=kalshi` and `category=` work. The trending feed was all Polymarket; Kalshi markets appear with `provider=kalshi`.
 - One event can hold many markets (up to ~50), most of them near-certain (YES under 2¢ or over 98¢).
 
+**From Jupiter's docs (read 2026-12-06; evidence: `docs/evidence/jupiter-docs-2026-12-06.md`), not yet seen live because orders need a key and a wallet:**
+- `POST /orders` → `transaction` (base64, may be null), `txMeta { blockhash, lastValidBlockHeight }`, `order { orderPubkey, positionPubkey, contractsMicro, orderCostUsd, ... }`, `executionModel` (`null` for keeper-filled markets). The signed transaction may go to our own RPC (we use Helius) or to `POST /execute`.
+- `GET /orders/status/{orderPubkey}` → `{ status, latestEventType, latestSignature, history[] }`. Status is `created`, `partiallyfilled`, `filled` or `failed`. Right after sending it can answer `404 no order history found` — treat as still pending.
+- `GET /positions?ownerPubkey=` → `{ data: Position[], pagination }`. Position money fields are **strings** in micro-USD: `contractsMicro`, `totalCostUsd`, `valueUsd` (null once closed), `sellPriceUsd`, `payoutUsd`, `claimedUsd`; plus `pubkey`, `marketId`, `isYes`, `claimable`, `claimed`, `openOrders`, `marketMetadata { title, status, result, closeTime }`.
+- `DELETE /positions/{pubkey}` (body `{ ownerPubkey }`) → same shape as `POST /orders` (a sell). `POST /positions/{pubkey}/claim` (body `{ ownerPubkey }`) → `{ transaction, txMeta, position }`. Some markets settle automatically; unclaimed winners are auto-claimed after 24 h.
+- Kalshi markets are legacy: buys are rejected with `kalshi_buys_disabled`. Buys from US, KR and AU IPs are rejected with `unsupported_region`. Fees apply to executed buys and sells, not claims.
+
 ---
 
 ## 15. Sponsor integration and necessity
@@ -314,10 +322,13 @@ No extra MVP endpoints beyond this table.
 | 2026-12-06 | No Rip fees in this build. Fees go in the pitch as "later". | Jupiter builder-fee options not confirmed. |
 | 2026-12-06 | Market pool keeps only markets with YES between 2¢ and 98¢. | Live data: most markets inside multi-market events are near-certain; they make dull cards and absurd payouts. |
 | 2026-12-06 | A pack prefers 5 markets from 5 different events. | Live data: one event (e.g. BTC price levels) can hold 25+ markets; a pack of five BTC levels is not fun. |
+| 2026-12-06 | Pool uses Polymarket markets only; Kalshi markets are left out. Seed 42 IDs re-recorded. | Jupiter docs (2026-12-06): "Kalshi markets are legacy: new buys are rejected with `kalshi_buys_disabled`". A card you can't bet on breaks the core loop. |
+| 2026-12-06 | Real betting blocked for US, KR **and AU** IPs. | Jupiter docs (2026-12-06): buy orders from United States, South Korea and Australia are rejected with `unsupported_region`. |
+| 2026-12-06 | Signed transactions are sent through Helius (our own RPC), not Jupiter `POST /execute`. | Jupiter docs allow either for keeper-filled orders (`executionModel: null`); Helius is a sponsor and §15 needs it in the core path. |
 | 2026-12-06 | Judge Mode accepts an optional `seed` in DEMO MODE only; the judge session id is the pack id. | Repeatable demo recording (§19); no extra endpoint needed. |
 | 2026-12-06 | First pack is forced to practice even if `kind: "real"` is asked; practice packs never use the daily quota. | FR-PRAC-001. |
 | 2026-12-06 | §14 Jupiter facts corrected (integer prices, unix-second times, outcome-label titles, pagination). | Live responses recorded 2026-12-06. |
-| 2026-12-06 | Added error codes `invalid_request`, `not_found`, `internal_error`, `rate_limited`. | Needed for validation and unknown ids; every response stays `{ code, message, retryable, nextAction }`. |
+| 2026-12-06 | Added error codes `invalid_request`, `not_found`, `internal_error`, `rate_limited`, `real_disabled`. | Needed for validation and unknown ids; every response stays `{ code, message, retryable, nextAction }`. |
 
 ---
 
@@ -354,7 +365,7 @@ Each row has an automated test.
 
 ## 19. Seeded scenario and success measures
 
-**Seed 42 on `server/fixtures/markets.json` must always produce:** the same 5 market IDs in the same order, with at least 1 Rare or Legendary. The exact IDs are written into the test when fixtures are created and must never change after that. The pool is built at the fixed test time `2026-12-06T12:00:00Z`. Seed 42 gives: `POLY-3215012`, `KXTRUMPPARDONS-29JAN21-JKUS`, `POLY-679030`, `POLY-5203096`, `KXINSURRECTION-29-28` (Rare, Common, Legendary, Common, Legendary).
+**Seed 42 on `server/fixtures/markets.json` must always produce:** the same 5 market IDs in the same order, with at least 1 Rare or Legendary. The exact IDs are written into the test when fixtures are created and must never change after that. The pool is built at the fixed test time `2026-12-06T12:00:00Z`. Seed 42 gives: `POLY-561975`, `POLY-559652`, `POLY-7475983`, `POLY-5998481`, `POLY-1818696` (Legendary ×4, Common). (Changed once on 2026-12-06 when Kalshi markets were removed from the pool, §16.)
 
 | Measure | Target |
 |---|---|

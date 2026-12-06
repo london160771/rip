@@ -23,3 +23,8 @@ export const MODE_LABELS = {
 };
 
 export const FLOW_STEPS = ["Open pack", "See rarity", "Call YES / NO", "Cash out or wait", "Claim"];
+
+export const EXPLORER_TX_URL = "https://solscan.io/tx/";
+export const ORDER_POLL_INTERVAL_MS = 2000;
+export const ORDER_POLL_LIMIT_MS = 60_000;
+export const COLLECTION_REFRESH_MS = 15_000;

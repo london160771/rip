@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createHarness } from "./appHarness.js";
 
-const SEED_42_MARKET_IDS = ["POLY-3215012", "KXTRUMPPARDONS-29JAN21-JKUS", "POLY-679030", "POLY-5203096", "KXINSURRECTION-29-28"];
+const SEED_42_MARKET_IDS = ["POLY-561975", "POLY-559652", "POLY-7475983", "POLY-5998481", "POLY-1818696"];
 
 describe("Judge Mode (FR-JDG-001)", () => {
   it("opens a practice pack with no wallet", async () => {

@@ -10,10 +10,10 @@
 
 ## 1. Right now
 
-- **Active phase:** Phase 3 — Real bets, collection, cash out, claim (PRD §27)
-- **Status:** Phases 0–2 done. Manual Stop 1 done (keys set as cloud env vars; a new session is needed to see them).
-- **Next step:** `/v1/bets/*`, `/v1/positions/*`, geo block, Helius send/confirm, Collection screen
-- **Blocked by:** nothing
+- **Active phase:** MANUAL STOP 2 — deploy + one real $5 bet + cash out (PRD §27)
+- **Status:** Phases 0–3 done in code and tests. Real orders are tested against docs-shaped Jupiter responses only; the live check is Manual Stop 2.
+- **Next step:** Adesope deploys (Render Frankfurt + Vercel), places a $5 bet and cashes out; then Phase 4
+- **Blocked by:** MANUAL STOP 2
 
 ## 2. Phase tracker
 
@@ -22,7 +22,7 @@
 | 0 — Foundation + DEMO MODE | Done | 2026-12-06 | see §10 | Stop 1 (keys + Gate 0) |
 | 1 — Wallet log-in + guide | Done | 2026-12-06 | see §10 | — |
 | 2 — Packs, rarity, practice, Judge Mode | Done | 2026-12-06 | see §10 | — |
-| 3 — Real bets, collection, cash out, claim | Not started | | | Stop 2 (deploy + real bet) |
+| 3 — Real bets, collection, cash out, claim | Done (code + tests); live check at Stop 2 | 2026-12-06 | see §10 | Stop 2 (deploy + real bet) |
 | 4 — Docs page, polish, README | Not started | | | Stop 3 (video + submit) |
 | 5 — P1 extras | Not started | | | — |
 
@@ -31,12 +31,12 @@
 | Check | Command | Result | Date |
 |---|---|---|---|
 | Full gate | `npm run verify` | pass (exit 0) | 2026-12-06 |
-| Tests | `npm test` | 107 passed (server 86, client 21); 5 Mongo tests skipped (no `MONGODB_URI_TEST` in this session) | 2026-12-06 |
+| Tests | `npm test` | 144 passed (server 116, client 28); 5 Mongo tests skipped (no `MONGODB_URI_TEST` in this session) | 2026-12-06 |
 | Lint | `npm run lint` | 0 errors, 0 warnings | 2026-12-06 |
 | Build | `npm run build` | pass | 2026-12-06 |
-| UI at 390px | screenshot | `docs/screenshots/phase2-*.png` | 2026-12-06 |
+| UI at 390px | screenshot | `docs/screenshots/phase3-*.png` | 2026-12-06 |
 | Seed 42 (PRD §19) | `npm test` | pass | 2026-12-06 |
-| Safety lab (PRD §18) | `npm test` | 4 of 6 (#1, #2 incl. parallel, #3, #4); #6 covered for practice bets | 2026-12-06 |
+| Safety lab (PRD §18) | `npm test` | 6 of 6 (#1–#6; #5 for US, KR and AU; #6 for real positions and practice bets) | 2026-12-06 |
 
 ## 4. What works (verified)
 
@@ -51,6 +51,8 @@
 - Judge Mode `/judge`: no wallet; practice pack + bets; seed 42 accepted in DEMO MODE only for a repeatable demo.
 - Pack screen: cards flip in one by one; Legendary glows; `prefers-reduced-motion` turns the animation off. Each card shows question, rarity, YES/NO price, chance, $5 payout for each side, close date, category, source, `PRACTICE` tag.
 - Banner: `DEMO MODE` whenever the server uses fixtures; in real mode `PRACTICE` on practice screens, `REAL · SOLANA MAINNET` elsewhere.
+- Real bets (Phase 3, real mode only): region check (US/KR/AU blocked) → amount check → card must be revealed → market re-fetched (INV-8) → USDC balance via Helius RPC → Jupiter `POST /orders` (USDC, user's wallet as owner) → card `bet_pending` → browser signs → sent through Helius with `skipPreflight: true, maxRetries: 0`, confirmed with Jupiter's `blockhash` + `lastValidBlockHeight` → `submitted` → status polled every 2 s for up to 60 s. Only Jupiter `filled` shows "Bet placed ✓"; `failed` shows failed; anything else shows "Still processing — check Collection". Explorer link (Solscan) shown after sending.
+- Collection `/collection`: real positions from Jupiter (Live / Won / Lost / Claimed / Paid out) + practice cards, refreshed every 15 s. Cash out (`DELETE /positions/{pubkey}`) and Claim (`POST /positions/{pubkey}/claim`) are built only for a position owned by the signed-in wallet, then signed and sent the same way. In DEMO MODE real bets answer `real_disabled` and the card says "Real bets are off in DEMO MODE."
 - Verified in a real browser (Playwright) with an injected test wallet that signs with a generated keypair: connect → sign in → "3 free packs left today · practice balance $100.00" → reload keeps the session and the guide stays closed.
 
 ## 5. Real vs mocked right now
@@ -87,6 +89,8 @@ See `REAL_VS_MOCKED.md`. Short version: DEMO MODE only so far (fixture markets r
 - `npm audit`: 15 moderate advisories, all inside the wallet adapter packages (e.g. `uuid` via `@solflare-wallet/sdk`). No fix without changing wallet libraries; client-side only.
 - Vite warns the client bundle is over 500 kB (wallet libraries). Not a blocker.
 - No `GET /v1/packs/:id` (PRD §14 has none), so an opened pack lives in the browser tab (sessionStorage). Reloading keeps it; a new tab shows "Pack not found". Kept cards are also in Collection (Phase 3).
+- Real-order fixtures in `server/fixtures/jupiter/` are built from Jupiter's documented schemas, not recorded live (marked `_source: docs-shape`). Replace with live recordings after Manual Stop 2.
+- Helius key: the client and server share `HELIUS_RPC_URL`. If the key is locked to the Vercel domain, server-side balance reads may be refused; use a second, server-only key for the server (Manual Stop 2 guide).
 - Mongo store not yet run against a real database from here (starting a local MongoDB was blocked in this environment). The 5 Mongo tests will run in a session that has `MONGODB_URI_TEST`.
 
 ## 9. Handoff notes
@@ -100,6 +104,7 @@ See `REAL_VS_MOCKED.md`. Short version: DEMO MODE only so far (fixture markets r
 
 Newest first.
 
+- **2026-12-06 — Phase 3 done (code + tests).** Files: `server/src/bets/*`, `server/src/geo/regionGuard.js`, `server/src/solana/usdcBalance.js`, `server/src/core/realPosition.js`, `server/src/routes/{betRoutes,positionRoutes}.js`, real bets store, `server/fixtures/jupiter/*` (docs-shaped); `client/src/wallet/{send,pollOrder,useRealBet}.js`, `client/src/collection/*`, `RealBetSummary`, `ExplorerLink`; `render.yaml`. Tests: 144 passed, 5 Mongo skipped. Safety lab 6 of 6. Evidence from Jupiter docs changed the PRD: Kalshi buys disabled (pool is Polymarket only, seed 42 re-recorded), AU added to the region block, Helius path confirmed allowed. Browser check: practice keep → Collection → cash out ($4.69); real pack in DEMO MODE shows the block reason. Not checked live: a real order (needs deploy + wallet; Manual Stop 2). Commit: see git log `feat: phase 3`.
 - **2026-12-06 — Phase 2 done.** Files: `server/src/{markets,packs,practice}/*`, `server/src/core/practiceBet.js`, `server/src/routes/{packRoutes,practiceRoutes,judgeRoutes,collectionRoutes}.js`, `server/src/http/{schemas,rateLimiter}.js`, store packs + practice bets (memory + Mongo); `client/src/{packs,judge,server}/*`, `OpenPackButtons`, `money.js`, `client/vercel.json` (SPA rewrite). Tests: 107 passed, 5 Mongo tests skipped (no test DB in this session). Safety lab #2, #3, #4 pass. Browser check (390px): judge pack → keep → payout; sign in → first pack is practice → keep $10 → cash out ($9.68) → burn → 3 real packs → 4th blocked with the plain reason. Desktop layout fixed (amount input overflow). Demo acts 2 and 4 (practice part) are recordable in DEMO MODE. Commit: see git log `feat: phase 2`.
 - **2026-12-06 — Phase 1 done.** Files: `server/src/auth/*`, `server/src/store/*`, `server/src/routes/{authRoutes,meRoutes}.js`, `server/src/users/publicUser.js`, `server/src/core/packQuota.js`, `server/src/http/validate.js`; `client/src/{wallet,auth,guide}/*`, `Header`, `SignInButton`, `AccountStatus`, `format.js`. Tests: 74 passed, 2 skipped (Mongo, no test DB here). Safety lab #1 passes. `npm run verify` exit 0. Browser check at 390px and 1280px with a test wallet. Gate 0 part 1 passed at Manual Stop 1 (407 open markets with Adesope's key). Commit: see git log `feat: phase 1`.
 - **2026-12-06 — Phase 0 done.** Files: root workspaces + `eslint.config.js`; `server/src/{config,env,errors,app,index}.js`, `server/src/core/*`, `server/src/jupiter/*`, `server/src/db/connectDatabase.js`, `server/fixtures/markets.json`; `client/src/*`. Tests: 54 passed (server 49, client 5). `npm run verify` exit 0. Screenshots at 390px and 1280px checked. Evidence: `api.jup.ag` is reachable from the cloud without a key; PRD §14 corrected (integer prices, unix-second times, outcome-label titles, pagination) and logged in §16. Limits: no keys, no DB. Commit: `06dc74d`.

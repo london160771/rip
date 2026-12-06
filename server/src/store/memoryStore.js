@@ -84,6 +84,24 @@ function createPracticeBetRepository(bets) {
   };
 }
 
+function createRealBetRepository(bets) {
+  return {
+    async create(bet) {
+      bets.set(bet.orderPubkey, copy(bet));
+      return copy(bet);
+    },
+    async getByOrder(orderPubkey) {
+      return copy(bets.get(orderPubkey));
+    },
+    async update(orderPubkey, changes) {
+      const bet = bets.get(orderPubkey);
+      if (!bet) return null;
+      Object.assign(bet, copy(changes));
+      return copy(bet);
+    },
+  };
+}
+
 function createNonceRepository(nonces) {
   return {
     async create(record) {
@@ -105,5 +123,6 @@ export function createMemoryStore() {
     nonces: createNonceRepository(new Map()),
     packs: createPackRepository(new Map()),
     practiceBets: createPracticeBetRepository(new Map()),
+    realBets: createRealBetRepository(new Map()),
   };
 }

@@ -1,8 +1,22 @@
-import { JUPITER_BASE_URL, JUPITER_POOL_EVENT_COUNT, JUPITER_TIMEOUT_MS } from "../config.js";
+import { JUPITER_BASE_URL, JUPITER_POOL_EVENT_COUNT, JUPITER_POSITIONS_PAGE_END, JUPITER_TIMEOUT_MS } from "../config.js";
 import { AppError } from "../errors.js";
 import { isAllowedRoute } from "./endpoints.js";
 
 const RETRYABLE_METHODS = new Set(["GET"]);
+
+async function readBody(response) {
+  try {
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+function upstreamError(status, body) {
+  const error = new AppError("upstream_unavailable", `Jupiter answered ${status}.`);
+  error.upstream = { status, code: body?.code ?? body?.error?.code ?? null, message: body?.message ?? body?.error ?? null };
+  return error;
+}
 
 export function createJupiterClient({
   apiKey,
@@ -22,7 +36,7 @@ export function createJupiterClient({
       body: body ? JSON.stringify(body) : undefined,
       signal: AbortSignal.timeout(timeoutMs),
     });
-    if (!response.ok) throw new AppError("upstream_unavailable", `Jupiter answered ${response.status}.`);
+    if (!response.ok) throw upstreamError(response.status, await readBody(response));
     return response.json();
   }
 
@@ -49,8 +63,11 @@ export function createJupiterClient({
     getMarket: (marketId) => request("GET", `/markets/${encodeURIComponent(marketId)}`),
     createOrder: (order) => request("POST", "/orders", { body: order }),
     getOrderStatus: (orderPubkey) => request("GET", `/orders/status/${encodeURIComponent(orderPubkey)}`),
-    getPositions: (ownerPubkey) => request("GET", "/positions", { query: { ownerPubkey } }),
-    closePosition: (positionPubkey) => request("DELETE", `/positions/${encodeURIComponent(positionPubkey)}`),
-    claimPosition: (positionPubkey) => request("POST", `/positions/${encodeURIComponent(positionPubkey)}/claim`),
+    getPositions: (ownerPubkey) =>
+      request("GET", "/positions", { query: { ownerPubkey, start: 0, end: JUPITER_POSITIONS_PAGE_END } }),
+    closePosition: (positionPubkey, ownerPubkey) =>
+      request("DELETE", `/positions/${encodeURIComponent(positionPubkey)}`, { body: { ownerPubkey } }),
+    claimPosition: (positionPubkey, ownerPubkey) =>
+      request("POST", `/positions/${encodeURIComponent(positionPubkey)}/claim`, { body: { ownerPubkey } }),
   };
 }

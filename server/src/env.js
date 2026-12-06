@@ -7,6 +7,7 @@ export function readEnv(source = process.env) {
     jupiterApiKey,
     mongodbUri: source.MONGODB_URI || "",
     jwtSecret: source.JWT_SECRET || "",
+    heliusRpcUrl: source.HELIUS_RPC_URL || "",
     port: Number(source.PORT) || DEFAULT_PORT,
     clientOrigin: source.CLIENT_ORIGIN || DEFAULT_CLIENT_ORIGIN,
   };

@@ -1,0 +1,22 @@
+{
+  "_source": "docs-shape: built from the POST /orders schema in Jupiter's docs (2026-12-06). Not a live response. Replace at Manual Stop 2.",
+  "transaction": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "txMeta": { "blockhash": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin", "lastValidBlockHeight": 345678901 },
+  "externalOrderId": null,
+  "requiredSigners": ["OWNER"],
+  "execution": null,
+  "executionModel": null,
+  "settlement": null,
+  "jupiterSwapRequestId": null,
+  "order": {
+    "orderPubkey": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+    "orderAtaPubkey": "8HoQnePLqPj4M7PUDzfw8e3Ymdwgc7NLGnaTUapubyvu",
+    "userPubkey": "OWNER",
+    "marketId": "POLY-561975",
+    "positionPubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+    "isBuy": true,
+    "isYes": true,
+    "contractsMicro": "23809523",
+    "orderCostUsd": "5000000"
+  }
+}

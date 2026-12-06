@@ -1,0 +1,6 @@
+{
+  "_source": "docs-shape: built from the POST /positions/{pubkey}/claim schema in Jupiter's docs (2026-12-06). Not a live response.",
+  "transaction": "AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "txMeta": { "blockhash": "5Tx8F3ZyQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9P", "lastValidBlockHeight": 345678999 },
+  "position": { "pubkey": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM" }
+}

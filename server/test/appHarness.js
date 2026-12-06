@@ -7,12 +7,21 @@ import { createFixtureClient } from "../src/jupiter/fixtureClient.js";
 import { createMemoryStore } from "../src/store/memoryStore.js";
 import { FIXTURE_NOW, silentLogger } from "./helpers.js";
 
-export function createHarness({ envSource = {}, store = createMemoryStore(), marketSource = createFixtureClient(), now = FIXTURE_NOW } = {}) {
+export function createHarness({
+  envSource = {},
+  store = createMemoryStore(),
+  marketSource = createFixtureClient(),
+  jupiter = null,
+  usdcBalanceMicro = null,
+  now = FIXTURE_NOW,
+} = {}) {
   const clock = { now };
   const app = createApp({
     env: readEnv(envSource),
     store,
     marketSource,
+    jupiter,
+    usdcBalanceMicro,
     jwtSecret: "test-secret",
     clock: () => clock.now,
     logger: silentLogger,

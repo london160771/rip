@@ -1,4 +1,5 @@
 import {
+  BETTABLE_PROVIDERS,
   MIN_TIME_TO_CLOSE_MS,
   POOL_MAX_YES_PRICE_MICRO,
   POOL_MIN_YES_PRICE_MICRO,
@@ -14,6 +15,7 @@ export function hasIntegerPricing(market) {
 
 export function isBettable(market, now) {
   return (
+    BETTABLE_PROVIDERS.includes(market.provider) &&
     market.status === "open" &&
     Number.isFinite(market.closeTime) &&
     market.closeTime * MS_PER_SECOND - now.getTime() > MIN_TIME_TO_CLOSE_MS &&

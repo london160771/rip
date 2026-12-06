@@ -64,9 +64,20 @@ function createPracticeBetRepository(PracticeBet) {
   };
 }
 
+function createRealBetRepository(RealBet) {
+  return {
+    async create(bet) {
+      await RealBet.create(bet);
+      return bet;
+    },
+    getByOrder: (orderPubkey) => RealBet.findOne({ orderPubkey }, LEAN).lean(),
+    update: (orderPubkey, changes) => RealBet.findOneAndUpdate({ orderPubkey }, { $set: changes }, AFTER).lean(),
+  };
+}
+
 export async function createMongoStore(connection) {
-  const { User, Nonce, Pack, PracticeBet } = createModels(connection);
-  await Promise.all([User.init(), Nonce.init(), Pack.init(), PracticeBet.init()]);
+  const { User, Nonce, Pack, PracticeBet, RealBet } = createModels(connection);
+  await Promise.all([User.init(), Nonce.init(), Pack.init(), PracticeBet.init(), RealBet.init()]);
 
   return {
     kind: "mongo",
@@ -79,5 +90,6 @@ export async function createMongoStore(connection) {
     },
     packs: createPackRepository(Pack),
     practiceBets: createPracticeBetRepository(PracticeBet),
+    realBets: createRealBetRepository(RealBet),
   };
 }

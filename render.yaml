@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: rip-api
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start -w server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JUPITER_API_KEY
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: HELIUS_RPC_URL
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false

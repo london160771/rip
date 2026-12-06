@@ -60,6 +60,24 @@ const practiceBetSchema = new mongoose.Schema(
   OPTIONS,
 );
 
+const realBetSchema = new mongoose.Schema(
+  {
+    wallet: { type: String, required: true, index: true },
+    packId: { type: String, required: true },
+    cardIndex: { type: Number, required: true },
+    marketId: { type: String, required: true },
+    side: { type: String, enum: ["yes", "no"], required: true },
+    amountMicro: { type: Number, required: true },
+    orderPubkey: { type: String, required: true, unique: true },
+    positionPubkey: { type: String, default: null },
+    txSignature: { type: String, default: null },
+    status: { type: String, required: true },
+    createdAt: { type: Date, required: true },
+    submittedAt: { type: Date, default: null },
+  },
+  OPTIONS,
+);
+
 function model(connection, name, schema) {
   return connection.models[name] ?? connection.model(name, schema);
 }
@@ -70,5 +88,6 @@ export function createModels(connection) {
     Nonce: model(connection, "Nonce", nonceSchema),
     Pack: model(connection, "Pack", packSchema),
     PracticeBet: model(connection, "PracticeBet", practiceBetSchema),
+    RealBet: model(connection, "RealBet", realBetSchema),
   };
 }

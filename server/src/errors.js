@@ -13,6 +13,7 @@ const ERROR_TABLE = {
   upstream_unavailable: { status: 503, retryable: true, message: "The market service is not responding.", nextAction: "Try again." },
   illegal_transition: { status: 409, retryable: false, message: "That card can't do that right now.", nextAction: "Refresh." },
   rate_limited: { status: 429, retryable: true, message: "Too many requests.", nextAction: "Wait a minute and try again." },
+  real_disabled: { status: 409, retryable: false, message: "Real bets are off in DEMO MODE.", nextAction: "Open a practice pack." },
   invalid_request: { status: 400, retryable: false, message: "The request is not valid.", nextAction: "Check the input and try again." },
   not_found: { status: 404, retryable: false, message: "Not found.", nextAction: "Go back." },
   internal_error: { status: 500, retryable: true, message: "Something went wrong.", nextAction: "Try again." },
