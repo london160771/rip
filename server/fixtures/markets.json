@@ -1,0 +1,1733 @@
+{
+  "data": [
+    {
+      "eventId": "POLY-30829",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "politics",
+      "metadata": {
+        "title": "Democratic Presidential Nominee 2028",
+        "closeTime": "2028-11-07T00:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-559661",
+          "status": "open",
+          "result": null,
+          "title": "Jon Ossoff",
+          "openTime": 1752258966,
+          "closeTime": 1857272340,
+          "pricing": {
+            "buyYesPriceUsd": 212000,
+            "sellYesPriceUsd": 193000,
+            "sellNoPriceUsd": 788000,
+            "buyNoPriceUsd": 807000,
+            "volume": 15448380
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-559653",
+          "status": "open",
+          "result": null,
+          "title": "Alexandria Ocasio-Cortez",
+          "openTime": 1752258959,
+          "closeTime": 1857272340,
+          "pricing": {
+            "buyYesPriceUsd": 171000,
+            "sellYesPriceUsd": 169000,
+            "sellNoPriceUsd": 829000,
+            "buyNoPriceUsd": 831000,
+            "volume": 16347417
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-559652",
+          "status": "open",
+          "result": null,
+          "title": "Gavin Newsom",
+          "openTime": 1752258956,
+          "closeTime": 1857272340,
+          "pricing": {
+            "buyYesPriceUsd": 100000,
+            "sellYesPriceUsd": 99000,
+            "sellNoPriceUsd": 900000,
+            "buyNoPriceUsd": 901000,
+            "volume": 29306268
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-79987",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "election",
+      "metadata": {
+        "title": "Next French Presidential Election",
+        "closeTime": "2027-04-30T00:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-679018",
+          "status": "open",
+          "result": null,
+          "title": "Marine Le Pen",
+          "openTime": 1763075375,
+          "closeTime": 1808107140,
+          "pricing": {
+            "buyYesPriceUsd": 411000,
+            "sellYesPriceUsd": 410000,
+            "sellNoPriceUsd": 589000,
+            "buyNoPriceUsd": 590000,
+            "volume": 7203265
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-679022",
+          "status": "open",
+          "result": null,
+          "title": "David Lisnard",
+          "openTime": 1763075378,
+          "closeTime": 1808107140,
+          "pricing": {
+            "buyYesPriceUsd": 327000,
+            "sellYesPriceUsd": 325000,
+            "sellNoPriceUsd": 673000,
+            "buyNoPriceUsd": 675000,
+            "volume": 10476812
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-679030",
+          "status": "open",
+          "result": null,
+          "title": "Jean-Luc Mélenchon",
+          "openTime": 1763075382,
+          "closeTime": 1808107140,
+          "pricing": {
+            "buyYesPriceUsd": 150000,
+            "sellYesPriceUsd": 140000,
+            "sellNoPriceUsd": 850000,
+            "buyNoPriceUsd": 860000,
+            "volume": 4930222
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-31875",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "politics",
+      "metadata": {
+        "title": "Republican Presidential Nominee 2028",
+        "closeTime": "2028-11-07T00:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-561974",
+          "status": "open",
+          "result": null,
+          "title": "J.D. Vance",
+          "openTime": 1752262922,
+          "closeTime": 1857272340,
+          "pricing": {
+            "buyYesPriceUsd": 312000,
+            "sellYesPriceUsd": 303000,
+            "sellNoPriceUsd": 688000,
+            "buyNoPriceUsd": 697000,
+            "volume": 17777264
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-561975",
+          "status": "open",
+          "result": null,
+          "title": "Marco Rubio",
+          "openTime": 1752262924,
+          "closeTime": 1857272340,
+          "pricing": {
+            "buyYesPriceUsd": 205000,
+            "sellYesPriceUsd": 204000,
+            "sellNoPriceUsd": 795000,
+            "buyNoPriceUsd": 796000,
+            "volume": 12518772
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-561979",
+          "status": "open",
+          "result": null,
+          "title": "Ron DeSantis",
+          "openTime": 1752262930,
+          "closeTime": 1857272340,
+          "pricing": {
+            "buyYesPriceUsd": 163000,
+            "sellYesPriceUsd": 162000,
+            "sellNoPriceUsd": 837000,
+            "buyNoPriceUsd": 838000,
+            "volume": 17249505
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-153719",
+      "isActive": true,
+      "category": "crypto",
+      "subcategory": "btc",
+      "metadata": {
+        "title": "Will Satoshi move any Bitcoin in 2026?",
+        "closeTime": "2027-01-01T05:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-7559110",
+          "status": "open",
+          "result": null,
+          "title": "December 31, 2027",
+          "openTime": 1796305301,
+          "closeTime": 1830315540,
+          "pricing": {
+            "buyYesPriceUsd": 240000,
+            "sellYesPriceUsd": 220000,
+            "sellNoPriceUsd": 760000,
+            "buyNoPriceUsd": 780000,
+            "volume": 221229
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-7559111",
+          "status": "open",
+          "result": null,
+          "title": "June 30, 2027",
+          "openTime": 1796305303,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 190000,
+            "sellYesPriceUsd": 180000,
+            "sellNoPriceUsd": 810000,
+            "buyNoPriceUsd": 820000,
+            "volume": 325429
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-31552",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "election",
+      "metadata": {
+        "title": "Presidential Election Winner 2028",
+        "closeTime": "2028-11-07T00:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-561261",
+          "status": "open",
+          "result": null,
+          "title": "Jon Ossoff",
+          "openTime": 1752260780,
+          "closeTime": 1857272340,
+          "pricing": {
+            "buyYesPriceUsd": 159000,
+            "sellYesPriceUsd": 158000,
+            "sellNoPriceUsd": 841000,
+            "buyNoPriceUsd": 842000,
+            "volume": 7262993
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-561231",
+          "status": "open",
+          "result": null,
+          "title": "Alexandria Ocasio-Cortez",
+          "openTime": 1752260748,
+          "closeTime": 1857272340,
+          "pricing": {
+            "buyYesPriceUsd": 106000,
+            "sellYesPriceUsd": 105000,
+            "sellNoPriceUsd": 894000,
+            "buyNoPriceUsd": 895000,
+            "volume": 14903713
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-561229",
+          "status": "open",
+          "result": null,
+          "title": "JD Vance",
+          "openTime": 1752260746,
+          "closeTime": 1857272340,
+          "pricing": {
+            "buyYesPriceUsd": 94000,
+            "sellYesPriceUsd": 92000,
+            "sellNoPriceUsd": 906000,
+            "buyNoPriceUsd": 908000,
+            "volume": 20041140
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-486199",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Russia x Ukraine Ceasefire by...?",
+        "closeTime": "2026-12-31T00:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-5998480",
+          "status": "open",
+          "result": null,
+          "title": "December 31, 2027",
+          "openTime": 1792539250,
+          "closeTime": 1830315540,
+          "pricing": {
+            "buyYesPriceUsd": 330000,
+            "sellYesPriceUsd": 320000,
+            "sellNoPriceUsd": 670000,
+            "buyNoPriceUsd": 680000,
+            "volume": 207925
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-7506891",
+          "status": "open",
+          "result": null,
+          "title": "June 30, 2027",
+          "openTime": 1796144859,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 140000,
+            "sellYesPriceUsd": 130000,
+            "sellNoPriceUsd": 860000,
+            "buyNoPriceUsd": 870000,
+            "volume": 7722
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-5998481",
+          "status": "open",
+          "result": null,
+          "title": "March 31, 2027",
+          "openTime": 1792539250,
+          "closeTime": 1806551940,
+          "pricing": {
+            "buyYesPriceUsd": 120000,
+            "sellYesPriceUsd": 110000,
+            "sellNoPriceUsd": 880000,
+            "buyNoPriceUsd": 890000,
+            "volume": 406461
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-2264327",
+          "status": "closed",
+          "result": "no",
+          "title": "October 31",
+          "openTime": 1778894850,
+          "closeTime": 1793483940,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 1377298
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-1045598",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Russia military action against EU country by...?",
+        "closeTime": "2027-01-01T04:59:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-5203096",
+          "status": "open",
+          "result": null,
+          "title": "December 31, 2027",
+          "openTime": 1790943244,
+          "closeTime": 1830315540,
+          "pricing": {
+            "buyYesPriceUsd": 700000,
+            "sellYesPriceUsd": 680000,
+            "sellNoPriceUsd": 300000,
+            "buyNoPriceUsd": 320000,
+            "volume": 69008
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-4713961",
+          "status": "closed",
+          "result": "no",
+          "title": "September 30",
+          "openTime": 1789778255,
+          "closeTime": 1790827140,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 42963
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-333162",
+      "isActive": true,
+      "category": "culture",
+      "subcategory": "",
+      "metadata": {
+        "title": "Which characters will appear in Avengers: Doomsday?",
+        "closeTime": "2026-12-18T00:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-1818698",
+          "status": "open",
+          "result": null,
+          "title": "Hugh Jackman as Wolverine",
+          "openTime": 1775078993,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 952000,
+            "sellYesPriceUsd": 913000,
+            "sellNoPriceUsd": 48000,
+            "buyNoPriceUsd": 87000,
+            "volume": 18265
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-1818696",
+          "status": "open",
+          "result": null,
+          "title": "Benedict Cumberbatch as Doctor Strange",
+          "openTime": 1775079001,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 947000,
+            "sellYesPriceUsd": 871000,
+            "sellNoPriceUsd": 53000,
+            "buyNoPriceUsd": 129000,
+            "volume": 13486
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-1818690",
+          "status": "open",
+          "result": null,
+          "title": "Ryan Reynolds as Deadpool",
+          "openTime": 1775079008,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 946000,
+            "sellYesPriceUsd": 934000,
+            "sellNoPriceUsd": 54000,
+            "buyNoPriceUsd": 66000,
+            "volume": 16123
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-1818692",
+          "status": "closed",
+          "result": "yes",
+          "title": "Hailee Steinfeld as Kate Bishop",
+          "openTime": 1775078989,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 8887
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-1448088",
+      "isActive": true,
+      "category": "tech",
+      "subcategory": "",
+      "metadata": {
+        "title": "Jensen Huang out as NVIDIA CEO again by...?",
+        "closeTime": ""
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-7287079",
+          "status": "open",
+          "result": null,
+          "title": "December 31, 2027",
+          "openTime": 1795446146,
+          "closeTime": 1830315540,
+          "pricing": {
+            "buyYesPriceUsd": 540000,
+            "sellYesPriceUsd": 520000,
+            "sellNoPriceUsd": 460000,
+            "buyNoPriceUsd": 480000,
+            "volume": 702807
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-7390308",
+          "status": "open",
+          "result": null,
+          "title": "June 30, 2027",
+          "openTime": 1795777325,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 440000,
+            "sellYesPriceUsd": 430000,
+            "sellNoPriceUsd": 560000,
+            "buyNoPriceUsd": 570000,
+            "volume": 52298
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-7287078",
+          "status": "open",
+          "result": null,
+          "title": "March 31, 2027",
+          "openTime": 1795446146,
+          "closeTime": 1806551940,
+          "pricing": {
+            "buyYesPriceUsd": 370000,
+            "sellYesPriceUsd": 360000,
+            "sellNoPriceUsd": 630000,
+            "buyNoPriceUsd": 640000,
+            "volume": 949463
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-264031",
+      "isActive": true,
+      "category": "crypto",
+      "subcategory": "",
+      "metadata": {
+        "title": "Will Predict.fun launch a token by ___?",
+        "closeTime": "2028-01-01T05:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-1571988",
+          "status": "open",
+          "result": null,
+          "title": "September 30, 2027",
+          "openTime": 1773353789,
+          "closeTime": 1822363140,
+          "pricing": {
+            "buyYesPriceUsd": 959000,
+            "sellYesPriceUsd": 898000,
+            "sellNoPriceUsd": 41000,
+            "buyNoPriceUsd": 102000,
+            "volume": 42586
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-1571989",
+          "status": "open",
+          "result": null,
+          "title": "December 31, 2027",
+          "openTime": 1773353787,
+          "closeTime": 1830315600,
+          "pricing": {
+            "buyYesPriceUsd": 958000,
+            "sellYesPriceUsd": 928000,
+            "sellNoPriceUsd": 42000,
+            "buyNoPriceUsd": 72000,
+            "volume": 93824
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-1571987",
+          "status": "open",
+          "result": null,
+          "title": "June 30, 2027",
+          "openTime": 1773353859,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 908000,
+            "sellYesPriceUsd": 853000,
+            "sellNoPriceUsd": 92000,
+            "buyNoPriceUsd": 147000,
+            "volume": 87668
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-5407575",
+          "status": "closed",
+          "result": "no",
+          "title": "November 30, 2026",
+          "openTime": 1791389916,
+          "closeTime": 1796101140,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 675595
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-659671",
+      "isActive": true,
+      "category": "sports",
+      "subcategory": "ucl",
+      "metadata": {
+        "title": "UEFA Champions League: 2027 Champion",
+        "closeTime": "2027-05-30T23:59:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-2772176",
+          "status": "open",
+          "result": null,
+          "title": "Barcelona",
+          "openTime": 1783019044,
+          "closeTime": 1811721540,
+          "pricing": {
+            "buyYesPriceUsd": 200000,
+            "sellYesPriceUsd": 190000,
+            "sellNoPriceUsd": 800000,
+            "buyNoPriceUsd": 810000,
+            "volume": 2202138
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-2772166",
+          "status": "open",
+          "result": null,
+          "title": "Paris Saint-Germain",
+          "openTime": 1783018982,
+          "closeTime": 1811721540,
+          "pricing": {
+            "buyYesPriceUsd": 170000,
+            "sellYesPriceUsd": 160000,
+            "sellNoPriceUsd": 830000,
+            "buyNoPriceUsd": 840000,
+            "volume": 2159695
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-2772177",
+          "status": "open",
+          "result": null,
+          "title": "Real Madrid",
+          "openTime": 1783019057,
+          "closeTime": 1811721540,
+          "pricing": {
+            "buyYesPriceUsd": 170000,
+            "sellYesPriceUsd": 160000,
+            "sellNoPriceUsd": 830000,
+            "buyNoPriceUsd": 840000,
+            "volume": 1597416
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-904907",
+      "isActive": true,
+      "category": "sports",
+      "subcategory": "epl",
+      "metadata": {
+        "title": "Premier League: Teams relegated (2026-27)",
+        "closeTime": "2027-07-01T03:59:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-3848382",
+          "status": "open",
+          "result": null,
+          "title": "Ipswich Town",
+          "openTime": 1787589319,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 590000,
+            "sellYesPriceUsd": 550000,
+            "sellNoPriceUsd": 410000,
+            "buyNoPriceUsd": 450000,
+            "volume": 16778
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-3848373",
+          "status": "open",
+          "result": null,
+          "title": "Crystal Palace",
+          "openTime": 1787589312,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 560000,
+            "sellYesPriceUsd": 550000,
+            "sellNoPriceUsd": 440000,
+            "buyNoPriceUsd": 450000,
+            "volume": 22020
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-3848389",
+          "status": "open",
+          "result": null,
+          "title": "Manchester City",
+          "openTime": 1787589315,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 486000,
+            "sellYesPriceUsd": 441000,
+            "sellNoPriceUsd": 514000,
+            "buyNoPriceUsd": 559000,
+            "volume": 159788
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-770451",
+      "isActive": true,
+      "category": "economics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Fed Decision in January?",
+        "closeTime": "2027-01-27T23:59:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-3215013",
+          "status": "open",
+          "result": null,
+          "title": "25 bps increase",
+          "openTime": 1785372580,
+          "closeTime": 1801112340,
+          "pricing": {
+            "buyYesPriceUsd": 540000,
+            "sellYesPriceUsd": 530000,
+            "sellNoPriceUsd": 460000,
+            "buyNoPriceUsd": 470000,
+            "volume": 1949441
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-3215012",
+          "status": "open",
+          "result": null,
+          "title": "No change",
+          "openTime": 1785372706,
+          "closeTime": 1801112340,
+          "pricing": {
+            "buyYesPriceUsd": 410000,
+            "sellYesPriceUsd": 400000,
+            "sellNoPriceUsd": 590000,
+            "buyNoPriceUsd": 600000,
+            "volume": 1336082
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "POLY-1482030",
+      "isActive": true,
+      "category": "tech",
+      "subcategory": "",
+      "metadata": {
+        "title": "Will RSA-2048 be factored by...?",
+        "closeTime": "2028-01-01T04:59:00Z"
+      },
+      "markets": [
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-7475983",
+          "status": "open",
+          "result": null,
+          "title": "December 31, 2028",
+          "openTime": 1796048399,
+          "closeTime": 1861937940,
+          "pricing": {
+            "buyYesPriceUsd": 240000,
+            "sellYesPriceUsd": 230000,
+            "sellNoPriceUsd": 760000,
+            "buyNoPriceUsd": 770000,
+            "volume": 181026
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-7468166",
+          "status": "open",
+          "result": null,
+          "title": "December 31, 2027",
+          "openTime": 1796008992,
+          "closeTime": 1830315540,
+          "pricing": {
+            "buyYesPriceUsd": 160000,
+            "sellYesPriceUsd": 150000,
+            "sellNoPriceUsd": 840000,
+            "buyNoPriceUsd": 850000,
+            "volume": 318775
+          }
+        },
+        {
+          "provider": "polymarket",
+          "marketId": "POLY-7560526",
+          "status": "open",
+          "result": null,
+          "title": "June 30, 2027",
+          "openTime": 1796310979,
+          "closeTime": 1814414340,
+          "pricing": {
+            "buyYesPriceUsd": 140000,
+            "sellYesPriceUsd": 130000,
+            "sellNoPriceUsd": 860000,
+            "buyNoPriceUsd": 870000,
+            "volume": 1151
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "OAIAGI",
+      "isActive": true,
+      "category": "tech",
+      "subcategory": "",
+      "metadata": {
+        "title": "When will OpenAI achieve AGI?",
+        "closeTime": "2027-01-01T04:59:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "OAIAGI-29",
+          "status": "open",
+          "result": null,
+          "title": "Before 2030",
+          "openTime": 1712232000,
+          "closeTime": 1893473940,
+          "pricing": {
+            "buyYesPriceUsd": 680000,
+            "sellYesPriceUsd": 613000,
+            "sellNoPriceUsd": 320000,
+            "buyNoPriceUsd": 387000,
+            "volume": 212692
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "OAIAGI-27",
+          "status": "open",
+          "result": null,
+          "title": "Before 2028",
+          "openTime": 1752252320,
+          "closeTime": 1830315540,
+          "pricing": {
+            "buyYesPriceUsd": 409000,
+            "sellYesPriceUsd": 390000,
+            "sellNoPriceUsd": 591000,
+            "buyNoPriceUsd": 610000,
+            "volume": 314801
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "OAIAGI-25",
+          "status": "closed",
+          "result": "no",
+          "title": "Before 2026",
+          "openTime": 1712232000,
+          "closeTime": 1767243540,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 210516
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXTRUMPPARDONS-29JAN21",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Who will Trump pardon?",
+        "closeTime": "2029-01-21T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXTRUMPPARDONS-29JAN21-JKUS",
+          "status": "open",
+          "result": null,
+          "title": "Jared Kushner",
+          "openTime": 1763478000,
+          "closeTime": 1863702000,
+          "pricing": {
+            "buyYesPriceUsd": 740000,
+            "sellYesPriceUsd": 710000,
+            "sellNoPriceUsd": 260000,
+            "buyNoPriceUsd": 290000,
+            "volume": 12881
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXTRUMPPARDONS-29JAN21-DJTR",
+          "status": "open",
+          "result": null,
+          "title": "Donald Trump Jr.",
+          "openTime": 1763478000,
+          "closeTime": 1863702000,
+          "pricing": {
+            "buyYesPriceUsd": 730000,
+            "sellYesPriceUsd": 720000,
+            "sellNoPriceUsd": 270000,
+            "buyNoPriceUsd": 280000,
+            "volume": 23086
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXTRUMPPARDONS-29JAN21-ETRU",
+          "status": "open",
+          "result": null,
+          "title": "Eric Trump",
+          "openTime": 1780952400,
+          "closeTime": 1863702000,
+          "pricing": {
+            "buyYesPriceUsd": 730000,
+            "sellYesPriceUsd": 690000,
+            "sellNoPriceUsd": 270000,
+            "buyNoPriceUsd": 310000,
+            "volume": 13990
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXTRUMPPARDONS-29JAN21-PROS",
+          "status": "closed",
+          "result": "yes",
+          "title": "Pete Rose",
+          "openTime": 1763478000,
+          "closeTime": 1795123324,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 24695
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXTRUMPOUT27-27",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Donald Trump out as President? (Excluding death)",
+        "closeTime": "2027-01-01T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXTRUMPOUT27-27-JAN2029",
+          "status": "open",
+          "result": null,
+          "title": "Before January 20, 2029",
+          "openTime": 1768255200,
+          "closeTime": 1863615600,
+          "pricing": {
+            "buyYesPriceUsd": 310000,
+            "sellYesPriceUsd": 300000,
+            "sellNoPriceUsd": 690000,
+            "buyNoPriceUsd": 700000,
+            "volume": 691560
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXTRUMPOUT27-27-28",
+          "status": "open",
+          "result": null,
+          "title": "Before 2028",
+          "openTime": 1768255200,
+          "closeTime": 1830351600,
+          "pricing": {
+            "buyYesPriceUsd": 210000,
+            "sellYesPriceUsd": 190000,
+            "sellNoPriceUsd": 790000,
+            "buyNoPriceUsd": 810000,
+            "volume": 1045233
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXTRUMPOUT27-27-26AUG01",
+          "status": "closed",
+          "result": "no",
+          "title": "Before August 1, 2026",
+          "openTime": 1770858000,
+          "closeTime": 1785592800,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 3761100
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXPRESPERSON-28",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "2028 U.S. Presidential Election winner?",
+        "closeTime": "2029-11-07T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXPRESPERSON-28-JOSS",
+          "status": "open",
+          "result": null,
+          "title": "Jon Ossoff",
+          "openTime": 1766872800,
+          "closeTime": 1888758000,
+          "pricing": {
+            "buyYesPriceUsd": 160000,
+            "sellYesPriceUsd": 150000,
+            "sellNoPriceUsd": 840000,
+            "buyNoPriceUsd": 850000,
+            "volume": 7118307
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXPRESPERSON-28-AOCA",
+          "status": "open",
+          "result": null,
+          "title": "Alexandria Ocasio-Cortez",
+          "openTime": 1746885600,
+          "closeTime": 1888758000,
+          "pricing": {
+            "buyYesPriceUsd": 120000,
+            "sellYesPriceUsd": 110000,
+            "sellNoPriceUsd": 880000,
+            "buyNoPriceUsd": 890000,
+            "volume": 5939678
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXPRESPERSON-28-MRUB",
+          "status": "open",
+          "result": null,
+          "title": "Marco Rubio",
+          "openTime": 1746885600,
+          "closeTime": 1888758000,
+          "pricing": {
+            "buyYesPriceUsd": 97000,
+            "sellYesPriceUsd": 96000,
+            "sellNoPriceUsd": 903000,
+            "buyNoPriceUsd": 904000,
+            "volume": 6828914
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXPRESNOMR-28",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "2028 Republican presidential nominee",
+        "closeTime": "2028-11-07T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXPRESNOMR-28-JDV",
+          "status": "open",
+          "result": null,
+          "title": "J.D. Vance",
+          "openTime": 1730905200,
+          "closeTime": 1857222000,
+          "pricing": {
+            "buyYesPriceUsd": 320000,
+            "sellYesPriceUsd": 310000,
+            "sellNoPriceUsd": 680000,
+            "buyNoPriceUsd": 690000,
+            "volume": 7746683
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXPRESNOMR-28-MR",
+          "status": "open",
+          "result": null,
+          "title": "Marco Rubio",
+          "openTime": 1731418236,
+          "closeTime": 1857222000,
+          "pricing": {
+            "buyYesPriceUsd": 210000,
+            "sellYesPriceUsd": 200000,
+            "sellNoPriceUsd": 790000,
+            "buyNoPriceUsd": 800000,
+            "volume": 8052550
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXPRESNOMR-28-RDS",
+          "status": "open",
+          "result": null,
+          "title": "Ron DeSantis",
+          "openTime": 1730905200,
+          "closeTime": 1857222000,
+          "pricing": {
+            "buyYesPriceUsd": 160000,
+            "sellYesPriceUsd": 150000,
+            "sellNoPriceUsd": 840000,
+            "buyNoPriceUsd": 850000,
+            "volume": 5431421
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXPRESNOMD-28",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "2028 Democratic presidential nominee",
+        "closeTime": "2028-11-07T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXPRESNOMD-28-JOSS",
+          "status": "open",
+          "result": null,
+          "title": "Jon Ossoff",
+          "openTime": 1748019675,
+          "closeTime": 1857222000,
+          "pricing": {
+            "buyYesPriceUsd": 220000,
+            "sellYesPriceUsd": 210000,
+            "sellNoPriceUsd": 780000,
+            "buyNoPriceUsd": 790000,
+            "volume": 13357969
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXPRESNOMD-28-AOC",
+          "status": "open",
+          "result": null,
+          "title": "Alexandria Ocasio-Cortez",
+          "openTime": 1730905200,
+          "closeTime": 1857222000,
+          "pricing": {
+            "buyYesPriceUsd": 180000,
+            "sellYesPriceUsd": 170000,
+            "sellNoPriceUsd": 820000,
+            "buyNoPriceUsd": 830000,
+            "volume": 12203765
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXPRESNOMD-28-GN",
+          "status": "open",
+          "result": null,
+          "title": "Gavin Newsom",
+          "openTime": 1730905200,
+          "closeTime": 1857222000,
+          "pricing": {
+            "buyYesPriceUsd": 120000,
+            "sellYesPriceUsd": 110000,
+            "sellNoPriceUsd": 880000,
+            "buyNoPriceUsd": 890000,
+            "volume": 13547731
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXMJSCHEDULE",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Will marijuana be rescheduled?",
+        "closeTime": "2027-01-01T04:59:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXMJSCHEDULE-29",
+          "status": "open",
+          "result": null,
+          "title": "Before Jan 20, 2029",
+          "openTime": 1765501200,
+          "closeTime": 1863579540,
+          "pricing": {
+            "buyYesPriceUsd": 830000,
+            "sellYesPriceUsd": 780000,
+            "sellNoPriceUsd": 170000,
+            "buyNoPriceUsd": 220000,
+            "volume": 89305
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXMJSCHEDULE-28",
+          "status": "open",
+          "result": null,
+          "title": "Before Jan 1, 2028",
+          "openTime": 1765501200,
+          "closeTime": 1830315540,
+          "pricing": {
+            "buyYesPriceUsd": 720000,
+            "sellYesPriceUsd": 700000,
+            "sellNoPriceUsd": 280000,
+            "buyNoPriceUsd": 300000,
+            "volume": 145693
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXMJSCHEDULE-27OCT",
+          "status": "open",
+          "result": null,
+          "title": "Before Oct 1, 2027",
+          "openTime": 1791488848,
+          "closeTime": 1822363140,
+          "pricing": {
+            "buyYesPriceUsd": 670000,
+            "sellYesPriceUsd": 610000,
+            "sellNoPriceUsd": 330000,
+            "buyNoPriceUsd": 390000,
+            "volume": 3386
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXMJSCHEDULE-26",
+          "status": "closed",
+          "result": "no",
+          "title": "Before 2026",
+          "openTime": 1749650400,
+          "closeTime": 1767243540,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 4749491
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXLEAVELISACOOK-26JAN",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Lisa Cook out as Fed Governor?",
+        "closeTime": "2027-01-01T15:00:07Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXLEAVELISACOOK-26JAN-29JAN01",
+          "status": "open",
+          "result": null,
+          "title": "Before Jan 2029",
+          "openTime": 1792167796,
+          "closeTime": 1861974007,
+          "pricing": {
+            "buyYesPriceUsd": 230000,
+            "sellYesPriceUsd": 160000,
+            "sellNoPriceUsd": 770000,
+            "buyNoPriceUsd": 840000,
+            "volume": 0
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXLEAVELISACOOK-26JAN-28JUL01",
+          "status": "open",
+          "result": null,
+          "title": "Before Jul 2028",
+          "openTime": 1792167779,
+          "closeTime": 1846072807,
+          "pricing": {
+            "buyYesPriceUsd": 150000,
+            "sellYesPriceUsd": 100000,
+            "sellNoPriceUsd": 850000,
+            "buyNoPriceUsd": 900000,
+            "volume": 1440
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXLEAVELISACOOK-26JAN-28JAN01",
+          "status": "open",
+          "result": null,
+          "title": "Before Jan 2028",
+          "openTime": 1792167762,
+          "closeTime": 1830351607,
+          "pricing": {
+            "buyYesPriceUsd": 110000,
+            "sellYesPriceUsd": 70000,
+            "sellNoPriceUsd": 890000,
+            "buyNoPriceUsd": 930000,
+            "volume": 5
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXLEAVELISACOOK-26JAN",
+          "status": "closed",
+          "result": "no",
+          "title": "Before Jan 2026",
+          "openTime": 1755809100,
+          "closeTime": 1767243540,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 2343368
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXINSURRECTION-29",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Will Trump invoke the Insurrection Act?",
+        "closeTime": "2026-12-01T06:28:13Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXINSURRECTION-29",
+          "status": "open",
+          "result": null,
+          "title": "Before Jan 20, 2029",
+          "openTime": 1742652000,
+          "closeTime": 1863615600,
+          "pricing": {
+            "buyYesPriceUsd": 310000,
+            "sellYesPriceUsd": 280000,
+            "sellNoPriceUsd": 690000,
+            "buyNoPriceUsd": 720000,
+            "volume": 234316
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXINSURRECTION-29-28",
+          "status": "open",
+          "result": null,
+          "title": "Before Jan 1, 2028",
+          "openTime": 1791487898,
+          "closeTime": 1830351600,
+          "pricing": {
+            "buyYesPriceUsd": 180000,
+            "sellYesPriceUsd": 130000,
+            "sellNoPriceUsd": 820000,
+            "buyNoPriceUsd": 870000,
+            "volume": 2773
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXINSURRECTION-29-26MAR",
+          "status": "closed",
+          "result": "no",
+          "title": "Before March 2026",
+          "openTime": 1768496400,
+          "closeTime": 1772377200,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 459552
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXIMPEACH-29",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Will Trump be impeached during his term?",
+        "closeTime": "2029-01-20T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXIMPEACH-29-JAN20",
+          "status": "open",
+          "result": null,
+          "title": "Before Jan 20, 2029",
+          "openTime": 1731078000,
+          "closeTime": 1863615600,
+          "pricing": {
+            "buyYesPriceUsd": 690000,
+            "sellYesPriceUsd": 680000,
+            "sellNoPriceUsd": 310000,
+            "buyNoPriceUsd": 320000,
+            "volume": 1192633
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXIMPEACH",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Will the House impeach Trump?",
+        "closeTime": "2027-01-01T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXIMPEACH-28-JAN01",
+          "status": "open",
+          "result": null,
+          "title": "Before Jan 1, 2028",
+          "openTime": 1762995600,
+          "closeTime": 1830351600,
+          "pricing": {
+            "buyYesPriceUsd": 610000,
+            "sellYesPriceUsd": 590000,
+            "sellNoPriceUsd": 390000,
+            "buyNoPriceUsd": 410000,
+            "volume": 1575625
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXIMPEACH-27-OCT01",
+          "status": "open",
+          "result": null,
+          "title": "Before Oct 1, 2027",
+          "openTime": 1791244998,
+          "closeTime": 1822399200,
+          "pricing": {
+            "buyYesPriceUsd": 490000,
+            "sellYesPriceUsd": 480000,
+            "sellNoPriceUsd": 510000,
+            "buyNoPriceUsd": 520000,
+            "volume": 99930
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXIMPEACH-27-AUG01",
+          "status": "open",
+          "result": null,
+          "title": "Before Aug 1, 2027",
+          "openTime": 1791925089,
+          "closeTime": 1817128800,
+          "pricing": {
+            "buyYesPriceUsd": 440000,
+            "sellYesPriceUsd": 420000,
+            "sellNoPriceUsd": 560000,
+            "buyNoPriceUsd": 580000,
+            "volume": 130132
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXIMPEACH-26-JUN01",
+          "status": "closed",
+          "result": "no",
+          "title": "Before Jun 1, 2026",
+          "openTime": 1762995600,
+          "closeTime": 1780322400,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 1543707
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXGREENTERRITORY-29",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Will the US take control of any part of Greenland?",
+        "closeTime": "2027-01-01T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXGREENTERRITORY-29",
+          "status": "open",
+          "result": null,
+          "title": "Before January 21, 2029",
+          "openTime": 1736445600,
+          "closeTime": 1863702000,
+          "pricing": {
+            "buyYesPriceUsd": 110000,
+            "sellYesPriceUsd": 94000,
+            "sellNoPriceUsd": 890000,
+            "buyNoPriceUsd": 906000,
+            "volume": 3039251
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXGREENTERRITORY-29-26APR",
+          "status": "closed",
+          "result": "no",
+          "title": "Before April 2026",
+          "openTime": 1769036400,
+          "closeTime": 1775052000,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 951670
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXGREENLAND-29",
+      "isActive": true,
+      "category": "politics",
+      "subcategory": "",
+      "metadata": {
+        "title": "Will Trump buy at least part of Greenland?",
+        "closeTime": "2027-01-01T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXGREENLAND-29",
+          "status": "open",
+          "result": null,
+          "title": "Before January 20, 2029",
+          "openTime": 1734793200,
+          "closeTime": 1863615600,
+          "pricing": {
+            "buyYesPriceUsd": 120000,
+            "sellYesPriceUsd": 110000,
+            "sellNoPriceUsd": 880000,
+            "buyNoPriceUsd": 890000,
+            "volume": 3599603
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXGREENLAND-29-26MAY",
+          "status": "closed",
+          "result": "no",
+          "title": "Before May 1, 2026",
+          "openTime": 1768003200,
+          "closeTime": 1777644000,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 2382272
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXDOGEMAX1",
+      "isActive": true,
+      "category": "crypto",
+      "subcategory": "doge",
+      "metadata": {
+        "title": "When will Dogecoin hit $1?",
+        "closeTime": "2027-01-01T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXDOGEMAX1-27-JUN01-0.99999999",
+          "status": "open",
+          "result": null,
+          "title": "Before Jun 1, 2027",
+          "openTime": 1757340040,
+          "closeTime": 1811858400,
+          "pricing": {
+            "buyYesPriceUsd": 50000,
+            "sellYesPriceUsd": 30000,
+            "sellNoPriceUsd": 950000,
+            "buyNoPriceUsd": 970000,
+            "volume": 271087
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXDOGEMAX1-26-JUN01-0.99999999",
+          "status": "closed",
+          "result": "no",
+          "title": "Before Jun 1, 2026",
+          "openTime": 1757340024,
+          "closeTime": 1780322400,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 295967
+          }
+        }
+      ]
+    },
+    {
+      "eventId": "KXCHESSWORLDCHAMPION-CHESS26",
+      "isActive": true,
+      "category": "sports",
+      "subcategory": "",
+      "metadata": {
+        "title": "2026 FIDE World Chess Championship Winner",
+        "closeTime": "2028-12-30T15:00:00Z"
+      },
+      "markets": [
+        {
+          "provider": "kalshi",
+          "marketId": "KXCHESSWORLDCHAMPION-CHESS26-JSIN",
+          "status": "open",
+          "result": null,
+          "title": "Javokhir Sindarov",
+          "openTime": 1769526000,
+          "closeTime": 1861801200,
+          "pricing": {
+            "buyYesPriceUsd": 970000,
+            "sellYesPriceUsd": 960000,
+            "sellNoPriceUsd": 30000,
+            "buyNoPriceUsd": 40000,
+            "volume": 696157
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXCHESSWORLDCHAMPION-CHESS26-GDOM",
+          "status": "open",
+          "result": null,
+          "title": "Gukesh Dommaraju",
+          "openTime": 1752933600,
+          "closeTime": 1861801200,
+          "pricing": {
+            "buyYesPriceUsd": 40000,
+            "sellYesPriceUsd": 30000,
+            "sellNoPriceUsd": 960000,
+            "buyNoPriceUsd": 970000,
+            "volume": 854080
+          }
+        },
+        {
+          "provider": "kalshi",
+          "marketId": "KXCHESSWORLDCHAMPION-CHESS26-HNAK",
+          "status": "closed",
+          "result": "no",
+          "title": "Hikaru Nakamura",
+          "openTime": 1752933600,
+          "closeTime": 1795534120,
+          "pricing": {
+            "buyYesPriceUsd": 0,
+            "sellYesPriceUsd": 0,
+            "sellNoPriceUsd": 0,
+            "buyNoPriceUsd": 0,
+            "volume": 859144
+          }
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "start": 0,
+    "end": 29,
+    "hasNext": false
+  }
+}

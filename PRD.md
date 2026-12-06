@@ -194,6 +194,9 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 | `order_unknown` | Status unknown after 60 s | yes | Check Collection later |
 | `upstream_unavailable` | Jupiter or Helius down / timed out | yes | Try again |
 | `illegal_transition` | Card state change not allowed | no | Refresh |
+| `invalid_request` | Input fails validation | no | Check the input |
+| `not_found` | Unknown route, pack, card or market | no | Go back |
+| `internal_error` | Unexpected server error (logged) | yes | Try again |
 
 ---
 
@@ -264,6 +267,14 @@ No extra MVP endpoints beyond this table.
 
 **Jupiter facts (from docs, 2026-12-06):** base `https://api.jup.ag/prediction/v1`, header `x-api-key`. `POST /orders` body: `ownerPubkey`, `marketId`, `isYes`, `isBuy`, `depositAmount` (micro-units string), `depositMint`. Min $5 (`5000000`). Response: base64 `transaction`, `txMeta` (`blockhash`, `lastValidBlockHeight`), `order.orderPubkey`, `order.positionPubkey`. Market `pricing`: `buyYesPriceUsd`, `sellYesPriceUsd`, `buyNoPriceUsd`, `sellNoPriceUsd` in micro-units. Market `status`: open / closed / cancelled; `result`: null / yes / no. USDC mint: `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`. API is in beta — verify against live responses at Gate 0 and fix this section if anything differs.
 
+**Verified against live responses (2026-12-06, from the cloud build environment, no API key; evidence: `docs/evidence/jupiter-2026-12-06.md`):**
+- `GET /events` and `GET /markets/{id}` answered `200` without an API key. `GET /positions?ownerPubkey=` also answered (empty list). Order endpoints not tested yet (need a key + wallet).
+- Prices in `pricing` are JSON **integers** in micro-units (e.g. `"buyYesPriceUsd": 542000`), not strings. Closed markets show `0` prices and a `result`.
+- `openTime` / `closeTime` on a market are **unix seconds**. `event.metadata.closeTime` is an ISO string.
+- A market's `title` is only the outcome label (e.g. `↓ 40,000`, `Jon Ossoff`). The card question is `event.metadata.title` + ` — ` + market `title` (event title alone when the event has one market).
+- `GET /events` pages with `start` / `end` (default 10 events) and returns `pagination.hasNext`. `includeMarkets=true` is needed for markets. `filter=trending` and `provider=kalshi` and `category=` work. The trending feed was all Polymarket; Kalshi markets appear with `provider=kalshi`.
+- One event can hold many markets (up to ~50), most of them near-certain (YES under 2¢ or over 98¢).
+
 ---
 
 ## 15. Sponsor integration and necessity
@@ -287,7 +298,7 @@ No extra MVP endpoints beyond this table.
 - Option A (ideal): works from Render Frankfurt with Adesope's API key.
 - Option B (fallback): if orders fail, ship with real live market data + practice bets only, labelled honestly in §17.
 - Acceptance: `GET /events?includeMarkets=true&filter=trending` returns at least 15 open markets with `pricing`; a $5 order builds and fills from Adesope's wallet.
-- **Result:** [ ] (Adesope runs the check at Manual Stop 1 and Stop 2.)
+- **Result:** Part 1 partly checked 2026-12-06 from the cloud build environment without a key: 10 trending events returned 297 markets, 247 open with `pricing` and closing more than 1 hour away. Still to check: the same with Adesope's key from outside the US (Manual Stop 1), and a $5 order that fills (Manual Stop 2).
 
 **Resolved decisions — do not re-litigate:**
 
@@ -300,6 +311,10 @@ No extra MVP endpoints beyond this table.
 | 2026-12-06 | Min bet $5 (Jupiter rule), max $50 (our cap). | Jupiter docs: "Minimum order is $5". |
 | 2026-12-06 | API server hosted in Frankfurt; real betting blocked for US/KR IPs. | Jupiter blocks US and South Korea; we respect it, not route around it. |
 | 2026-12-06 | No Rip fees in this build. Fees go in the pitch as "later". | Jupiter builder-fee options not confirmed. |
+| 2026-12-06 | Market pool keeps only markets with YES between 2¢ and 98¢. | Live data: most markets inside multi-market events are near-certain; they make dull cards and absurd payouts. |
+| 2026-12-06 | A pack prefers 5 markets from 5 different events. | Live data: one event (e.g. BTC price levels) can hold 25+ markets; a pack of five BTC levels is not fun. |
+| 2026-12-06 | §14 Jupiter facts corrected (integer prices, unix-second times, outcome-label titles, pagination). | Live responses recorded 2026-12-06. |
+| 2026-12-06 | Added error codes `invalid_request`, `not_found`, `internal_error`. | Needed for validation and unknown ids; every response stays `{ code, message, retryable, nextAction }`. |
 
 ---
 
@@ -336,7 +351,7 @@ Each row has an automated test.
 
 ## 19. Seeded scenario and success measures
 
-**Seed 42 on `server/fixtures/markets.json` must always produce:** the same 5 market IDs in the same order, with at least 1 Rare or Legendary. The exact IDs are written into the test when fixtures are created and must never change after that.
+**Seed 42 on `server/fixtures/markets.json` must always produce:** the same 5 market IDs in the same order, with at least 1 Rare or Legendary. The exact IDs are written into the test when fixtures are created and must never change after that. The pool is built at the fixed test time `2026-12-06T12:00:00Z`. Seed 42 gives: `POLY-3215012`, `KXTRUMPPARDONS-29JAN21-JKUS`, `POLY-679030`, `POLY-5203096`, `KXINSURRECTION-29-28` (Rare, Common, Legendary, Common, Legendary).
 
 | Measure | Target |
 |---|---|
