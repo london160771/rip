@@ -1,3 +1,4 @@
+import { AccountStatus } from "../components/AccountStatus.jsx";
 import { FLOW_STEPS } from "../config.js";
 
 export function HomePage() {
@@ -10,6 +11,7 @@ export function HomePage() {
           Each pack picks five real yes/no questions for you. Rarity tells you the odds in plain words. You only pay
           when you bet, and every bet is signed in your own wallet.
         </p>
+        <AccountStatus />
       </section>
       <ol className="flow" aria-label="How Rip works">
         {FLOW_STEPS.map((step, index) => (

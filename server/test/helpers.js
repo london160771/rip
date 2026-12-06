@@ -18,3 +18,5 @@ export function market(overrides = {}) {
 export function event(markets, overrides = {}) {
   return { eventId: "E-1", category: "crypto", metadata: { title: "Will it happen?" }, markets, ...overrides };
 }
+
+export const silentLogger = { error() {}, info() {}, warn() {} };

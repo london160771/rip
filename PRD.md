@@ -194,6 +194,7 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 | `order_unknown` | Status unknown after 60 s | yes | Check Collection later |
 | `upstream_unavailable` | Jupiter or Helius down / timed out | yes | Try again |
 | `illegal_transition` | Card state change not allowed | no | Refresh |
+| `rate_limited` | Too many auth or pack requests from one IP | yes | Wait a minute |
 | `invalid_request` | Input fails validation | no | Check the input |
 | `not_found` | Unknown route, pack, card or market | no | Go back |
 | `internal_error` | Unexpected server error (logged) | yes | Try again |
@@ -298,7 +299,7 @@ No extra MVP endpoints beyond this table.
 - Option A (ideal): works from Render Frankfurt with Adesope's API key.
 - Option B (fallback): if orders fail, ship with real live market data + practice bets only, labelled honestly in §17.
 - Acceptance: `GET /events?includeMarkets=true&filter=trending` returns at least 15 open markets with `pricing`; a $5 order builds and fills from Adesope's wallet.
-- **Result:** Part 1 partly checked 2026-12-06 from the cloud build environment without a key: 10 trending events returned 297 markets, 247 open with `pricing` and closing more than 1 hour away. Still to check: the same with Adesope's key from outside the US (Manual Stop 1), and a $5 order that fills (Manual Stop 2).
+- **Result:** Part 1 partly checked 2026-12-06 from the cloud build environment without a key: 10 trending events returned 297 markets, 247 open with `pricing` and closing more than 1 hour away. Manual Stop 1 (2026-12-06, 12:46 UTC): Adesope ran the check with his key from Nigeria: 20 trending events → **407 open markets with `pricing`** (≥ 15 required) → part 1 **passes**. Still to check: a $5 order that fills (Manual Stop 2).
 
 **Resolved decisions — do not re-litigate:**
 
@@ -314,7 +315,7 @@ No extra MVP endpoints beyond this table.
 | 2026-12-06 | Market pool keeps only markets with YES between 2¢ and 98¢. | Live data: most markets inside multi-market events are near-certain; they make dull cards and absurd payouts. |
 | 2026-12-06 | A pack prefers 5 markets from 5 different events. | Live data: one event (e.g. BTC price levels) can hold 25+ markets; a pack of five BTC levels is not fun. |
 | 2026-12-06 | §14 Jupiter facts corrected (integer prices, unix-second times, outcome-label titles, pagination). | Live responses recorded 2026-12-06. |
-| 2026-12-06 | Added error codes `invalid_request`, `not_found`, `internal_error`. | Needed for validation and unknown ids; every response stays `{ code, message, retryable, nextAction }`. |
+| 2026-12-06 | Added error codes `invalid_request`, `not_found`, `internal_error`, `rate_limited`. | Needed for validation and unknown ids; every response stays `{ code, message, retryable, nextAction }`. |
 
 ---
 

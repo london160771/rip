@@ -16,4 +16,4 @@ Stated plainly. The banner always shows the mode: **`REAL · SOLANA MAINNET`**, 
 
 **Not built yet:** see `ROADMAP.md`.
 
-This file, the UI banners, PRD §17 and the code agree. Status: **Phase 0 — DEMO MODE works (fixture markets recorded from the live Jupiter API on 2026-12-06). Real mode not wired yet.**
+This file, the UI banners, PRD §17 and the code agree. Status: **Phase 1 — DEMO MODE works (fixture markets recorded from the live Jupiter API on 2026-12-06). Wallet sign-in is real (your wallet signs a free message). Packs, bets and real mode not wired yet.**

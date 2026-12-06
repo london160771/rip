@@ -4,7 +4,7 @@
 
 Rip is a pack-opening game on Solana mainnet. Open free packs of live prediction markets, see each card's rarity from its odds, bet YES or NO with USDC from your own wallet, then cash out early or claim when it settles.
 
-[Live demo](#) · [Judge Mode](#) · [Demo video](#) · Tests: 54 passing
+[Live demo](#) · [Judge Mode](#) · [Demo video](#) · Tests: 74 passing
 
 > 🚧 In progress for the Solana Foundation **Perps and Prediction Markets** hackathon. Requirements: [`PRD.md`](PRD.md). Progress: [`PROJECT_STATE.md`](PROJECT_STATE.md).
 

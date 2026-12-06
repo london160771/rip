@@ -6,6 +6,7 @@ export function readEnv(source = process.env) {
     mode: jupiterApiKey ? "real" : "demo",
     jupiterApiKey,
     mongodbUri: source.MONGODB_URI || "",
+    jwtSecret: source.JWT_SECRET || "",
     port: Number(source.PORT) || DEFAULT_PORT,
     clientOrigin: source.CLIENT_ORIGIN || DEFAULT_CLIENT_ORIGIN,
   };
