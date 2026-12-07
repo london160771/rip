@@ -1,8 +1,8 @@
 import {
   BETTABLE_PROVIDERS,
   MIN_TIME_TO_CLOSE_MS,
-  POOL_MAX_YES_PRICE_MICRO,
-  POOL_MIN_YES_PRICE_MICRO,
+  POOL_MAX_PRICE_MICRO,
+  POOL_MIN_PRICE_MICRO,
 } from "../config.js";
 import { toMarketCard } from "./marketCard.js";
 
@@ -23,9 +23,12 @@ export function isBettable(market, now) {
   );
 }
 
+function isPriceInRange(priceMicro) {
+  return priceMicro >= POOL_MIN_PRICE_MICRO && priceMicro <= POOL_MAX_PRICE_MICRO;
+}
+
 function isInPoolPriceRange(market) {
-  const yes = market.pricing.buyYesPriceUsd;
-  return yes >= POOL_MIN_YES_PRICE_MICRO && yes <= POOL_MAX_YES_PRICE_MICRO;
+  return isPriceInRange(market.pricing.buyYesPriceUsd) && isPriceInRange(market.pricing.buyNoPriceUsd);
 }
 
 export function buildMarketPool(events, now) {

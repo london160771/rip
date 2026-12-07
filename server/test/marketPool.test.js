@@ -22,6 +22,14 @@ describe("market pool", () => {
     );
     expect(pool.map((card) => card.marketId)).toEqual(["A", "B"]);
   });
+
+  it("drops markets where one side has no seller (live: NO price 0)", () => {
+    const pool = buildMarketPool(
+      [event([market({ marketId: "A" }), market({ marketId: "D", pricing: { buyYesPriceUsd: 400_000, buyNoPriceUsd: 0 } }), market({ marketId: "E", pricing: { buyYesPriceUsd: 69_000, buyNoPriceUsd: 1_000_000 } })])],
+      FIXTURE_NOW,
+    );
+    expect(pool.map((card) => card.marketId)).toEqual(["A"]);
+  });
 });
 
 describe("toMarketCard", () => {
