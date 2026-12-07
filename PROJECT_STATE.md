@@ -31,7 +31,7 @@
 | Check | Command | Result | Date |
 |---|---|---|---|
 | Full gate | `npm run verify` | pass (exit 0) | 2026-12-06 |
-| Tests | `npm test` | 157 passed (server 124, client 33); 5 Mongo tests skipped (`MONGODB_URI_TEST` is set but Atlas SRV can't be resolved from the cloud container) | 2026-12-06 |
+| Tests | `npm test` | 158 passed (server 124, client 34); 5 Mongo tests skipped (`MONGODB_URI_TEST` is set but Atlas SRV can't be resolved from the cloud container) | 2026-12-06 |
 | Lint | `npm run lint` | 0 errors, 0 warnings | 2026-12-06 |
 | Build | `npm run build` | pass | 2026-12-06 |
 | UI at 390px + 1280px | screenshot | `docs/screenshots/design-*.png` | 2026-12-06 |

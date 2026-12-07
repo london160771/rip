@@ -4,7 +4,7 @@
 
 Rip is a pack-opening game on Solana mainnet. Open free packs of live prediction markets, see each card's rarity from its odds, bet YES or NO with USDC from your own wallet, then cash out early or claim when it settles.
 
-[Live demo](#) · [Judge Mode](#) · [Demo video](#) · Tests: 157 passing
+[Live demo](#) · [Judge Mode](#) · [Demo video](#) · Tests: 158 passing
 
 > Built for the Solana Foundation **Perps and Prediction Markets** hackathon. Requirements: [`PRD.md`](PRD.md). Progress: [`PROJECT_STATE.md`](PROJECT_STATE.md).
 
@@ -149,7 +149,7 @@ Open http://localhost:5173. The banner says `DEMO MODE`: markets come from a rec
 **Real mode:** copy the variable names from `server/.env.example` and `client/.env.example`. The server needs `JUPITER_API_KEY`, `MONGODB_URI`, `JWT_SECRET` (32+ characters), `HELIUS_RPC_URL` and `CLIENT_ORIGIN`; it refuses to start in real mode if any is missing. The client needs `VITE_API_URL` and `VITE_HELIUS_RPC_URL`.
 
 ## Tests
-`npm run verify` runs lint, tests and the client build. Last run: 157 tests passed (server 124, client 33); 5 MongoDB tests skip when the test database can't be reached. Seed 42 always gives the same pack.
+`npm run verify` runs lint, tests and the client build. Last run: 158 tests passed (server 124, client 34); 5 MongoDB tests skip when the test database can't be reached. Seed 42 always gives the same pack.
 
 ## Known limits
 - No real mainnet bet recorded yet; it happens at deploy (Manual Stop 2). Order fixtures are partly docs-shaped.

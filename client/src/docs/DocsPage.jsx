@@ -20,6 +20,17 @@ export function DocsPage() {
             {section.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {section.steps && (
+              <ol className="docs-steps">
+                {section.steps.map((step, index) => (
+                  <li key={step}>
+                    <span className="flow-number">{String(index + 1).padStart(2, "0")}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {section.tips && <p className="docs-tip">{section.tips}</p>}
           </section>
         ))}
         <section id="faq" className="docs-section">

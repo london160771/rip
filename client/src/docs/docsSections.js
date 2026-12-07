@@ -1,5 +1,22 @@
 export const DOCS_SECTIONS = [
   {
+    id: "start",
+    title: "Your first five minutes",
+    paragraphs: [
+      "You need a phone or computer browser. Practice needs nothing else. Real bets later need the Solflare wallet (Phantom works too).",
+    ],
+    steps: [
+      "Read the short guide that opens on your first visit. You can reopen it any time from How it works.",
+      "Try it with no wallet: open Judge Mode, open a practice pack and keep one card. No account, no real money.",
+      "Press Select Wallet, pick Solflare, then Sign in (free). Signing in is a message, not a transaction. It costs nothing.",
+      "Open your first pack. It is always a practice pack with $100 of fake money and real prices. Keep a card or two and watch them in Collection.",
+      "When you're ready, get some USDC and a little SOL (about 0.01) for network fees. See Getting USDC and SOL below.",
+      "Place a real bet: open a pack, pick a card, call YES or NO, choose $5 to $50 and press Keep. Approve in your wallet and you get an explorer link.",
+      "In Collection, cash out early at the current price, or wait for the result and press Claim if you won.",
+    ],
+    tips: "Start with $5. Common cards win often but pay little; Legendary cards rarely win but pay a lot. You get 3 free packs a day, and practice packs are unlimited.",
+  },
+  {
     id: "how-it-works",
     title: "How Rip works",
     paragraphs: [
