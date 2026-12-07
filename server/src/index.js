@@ -12,6 +12,7 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const env = readEnv();
 if (env.mode === "real" && !env.heliusRpcUrl) throw new Error("HELIUS_RPC_URL is required when JUPITER_API_KEY is set.");
+if (env.mode === "real" && !process.env.CLIENT_ORIGIN) throw new Error("CLIENT_ORIGIN is required when JUPITER_API_KEY is set.");
 const store = await connectDatabase(env);
 const jupiter = env.mode === "real" ? createJupiterClient({ apiKey: env.jupiterApiKey }) : null;
 const app = createApp({

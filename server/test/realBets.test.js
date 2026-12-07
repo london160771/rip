@@ -96,10 +96,41 @@ describe("POST /v1/bets/build (FR-BET-001)", () => {
     expect((await build({ cardIndex: 1 })).body.code).toBe("upstream_unavailable");
   });
 
-  it("refuses a second bet on the same card", async () => {
+  it("refuses a second bet on the same card while the first order is on Jupiter", async () => {
     const { build } = await realSetup();
     await build({});
     expect((await build({})).body.code).toBe("illegal_transition");
+  });
+
+  it("lets the user retry a card whose order was never signed or sent", async () => {
+    const { harness, jupiter, pack, build } = await realSetup();
+    await build({});
+    jupiter.behaviour.getOrderStatus = () => {
+      throw recordedFailure("error-order-history-not-found");
+    };
+    const retry = await build({ side: "no" });
+    expect(retry.status).toBe(200);
+    expect((await harness.store.packs.get(pack.id)).cards[0].state).toBe("bet_pending");
+    expect((await harness.store.realBets.latestForCard(pack.id, 0)).side).toBe("no");
+  });
+
+  it("never rebuilds a card whose order was sent", async () => {
+    const { harness, jupiter, token, build } = await realSetup();
+    await build({});
+    await call(harness, "post", `/v1/bets/${ORDER}/submitted`, token).send({ txSignature: SIGNATURE });
+    jupiter.behaviour.getOrderStatus = () => {
+      throw recordedFailure("error-order-history-not-found");
+    };
+    expect((await build({})).body.code).toBe("illegal_transition");
+  });
+
+  it("fails closed when Jupiter can't say whether the first order exists", async () => {
+    const { jupiter, build } = await realSetup();
+    await build({});
+    jupiter.behaviour.getOrderStatus = () => {
+      throw upstreamFailure();
+    };
+    expect((await build({})).body.code).toBe("upstream_unavailable");
   });
 });
 

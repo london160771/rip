@@ -99,6 +99,11 @@ function createRealBetRepository(bets) {
     async getByOrder(orderPubkey) {
       return copy(bets.get(orderPubkey));
     },
+    async latestForCard(packId, cardIndex) {
+      const matches = [...bets.values()].filter((bet) => bet.packId === packId && bet.cardIndex === cardIndex);
+      matches.sort((left, right) => right.createdAt - left.createdAt);
+      return copy(matches[0]);
+    },
     async update(orderPubkey, changes) {
       const bet = bets.get(orderPubkey);
       if (!bet) return null;

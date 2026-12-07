@@ -25,8 +25,16 @@ export function useRealBet(token) {
       onProgress("Building your order…");
       const built = await apiRequest("/v1/bets/build", { method: "POST", token, body: { packId, cardIndex, side, amountMicro } });
       onProgress("Sign in your wallet…");
-      const txSignature = await send(built);
-      await apiRequest(`/v1/bets/${built.orderPubkey}/submitted`, { method: "POST", token, body: { txSignature } });
+      const markSubmitted = (txSignature) =>
+        apiRequest(`/v1/bets/${built.orderPubkey}/submitted`, { method: "POST", token, body: { txSignature } });
+      let txSignature;
+      try {
+        txSignature = await send(built);
+      } catch (failure) {
+        if (failure.maybeLanded) await markSubmitted(failure.signature);
+        throw failure;
+      }
+      await markSubmitted(txSignature);
       onProgress("Waiting for the order to fill…");
       const status = await pollOrderStatus({ token, orderPubkey: built.orderPubkey });
       return { real: true, side, amountMicro, status, txSignature, orderPubkey: built.orderPubkey };

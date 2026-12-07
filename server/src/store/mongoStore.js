@@ -72,6 +72,7 @@ function createRealBetRepository(RealBet) {
       return bet;
     },
     getByOrder: (orderPubkey) => RealBet.findOne({ orderPubkey }, LEAN).lean(),
+    latestForCard: (packId, cardIndex) => RealBet.findOne({ packId, cardIndex }, LEAN).sort({ createdAt: -1 }).lean(),
     update: (orderPubkey, changes) => RealBet.findOneAndUpdate({ orderPubkey }, { $set: changes }, AFTER).lean(),
   };
 }

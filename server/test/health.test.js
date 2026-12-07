@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createHarness } from "./appHarness.js";
+import { API_RATE_LIMIT } from "../src/config.js";
 
 describe("GET /health", () => {
   it("reports demo mode without a Jupiter key", async () => {
@@ -17,5 +18,16 @@ describe("GET /health", () => {
     const response = await createHarness().api().get("/nope");
     expect(response.status).toBe(404);
     expect(response.body).toEqual({ code: "not_found", message: "Not found.", retryable: false, nextAction: "Go back." });
+  });
+});
+
+describe("API rate limit", () => {
+  it("answers rate_limited after too many requests from one IP", async () => {
+    const harness = createHarness();
+    let last;
+    for (let index = 0; index <= API_RATE_LIMIT.limit; index += 1) {
+      last = await harness.api().get("/v1/leaderboard-missing").set("x-forwarded-for", "41.58.0.9");
+    }
+    expect(last.body.code).toBe("rate_limited");
   });
 });

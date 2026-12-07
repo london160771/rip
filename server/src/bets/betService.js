@@ -35,6 +35,29 @@ export function createBetService({ env, store, jupiter, markets, packs, usdcBala
     return { transaction: built.transaction, txMeta: built.txMeta };
   }
 
+  async function orderKnownToJupiter(orderPubkey) {
+    try {
+      await jupiter.getOrderStatus(orderPubkey);
+      return true;
+    } catch (error) {
+      if (error.upstream?.status === NOT_FOUND_STATUS) return false;
+      throw error;
+    }
+  }
+
+  async function assertCardOpenForBet(wallet, packId, cardIndex, card) {
+    if (card.state !== CARD_STATE.BET_PENDING) {
+      if (!canTransition(card.state, CARD_STATE.BET_PENDING)) throw new AppError("illegal_transition");
+      return null;
+    }
+    const previous = await store.realBets.latestForCard(packId, cardIndex);
+    if (!previous || previous.wallet !== wallet || previous.txSignature) throw new AppError("illegal_transition");
+    if (await orderKnownToJupiter(previous.orderPubkey)) {
+      throw new AppError("illegal_transition", "Your earlier order for this card reached Jupiter. Check your Collection.");
+    }
+    return previous;
+  }
+
   async function settleCard(bet, to) {
     const pack = await store.packs.get(bet.packId);
     const card = pack?.cards[bet.cardIndex];
@@ -49,7 +72,7 @@ export function createBetService({ env, store, jupiter, markets, packs, usdcBala
       if (pack.kind !== "real") throw new AppError("invalid_request", "Practice packs use practice bets.");
       const card = pack.cards[cardIndex];
       if (!card) throw new AppError("not_found", "Card not found.");
-      if (!canTransition(card.state, CARD_STATE.BET_PENDING)) throw new AppError("illegal_transition");
+      const unsentBet = await assertCardOpenForBet(wallet, packId, cardIndex, card);
       const market = await markets.getFreshMarket(card.marketId);
       if (!isBettable(market, clock())) throw new AppError("market_closed");
       if ((await usdcBalanceMicro(wallet)) < amountMicro) throw new AppError("insufficient_usdc");
@@ -70,7 +93,8 @@ export function createBetService({ env, store, jupiter, markets, packs, usdcBala
       const orderPubkey = built.order?.orderPubkey;
       const positionPubkey = built.order?.positionPubkey;
       if (!orderPubkey) throw new AppError("upstream_unavailable", "Jupiter did not return an order.");
-      await packs.moveCard(pack, cardIndex, CARD_STATE.BET_PENDING);
+      if (unsentBet) await store.realBets.update(unsentBet.orderPubkey, { status: "replaced" });
+      else await packs.moveCard(pack, cardIndex, CARD_STATE.BET_PENDING);
       await store.realBets.create({
         wallet,
         packId,

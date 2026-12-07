@@ -5,7 +5,9 @@ import { createBetService } from "./bets/betService.js";
 import { requireAuth } from "./auth/requireAuth.js";
 import { createTokenService } from "./auth/tokens.js";
 import { regionGuard } from "./geo/regionGuard.js";
+import { API_RATE_LIMIT } from "./config.js";
 import { errorHandler, notFoundHandler } from "./http/errorHandler.js";
+import { createRateLimiter } from "./http/rateLimiter.js";
 import { createMarketService } from "./markets/marketService.js";
 import { createPackService } from "./packs/packService.js";
 import { createPracticeService } from "./practice/practiceService.js";
@@ -46,6 +48,7 @@ export function createApp({
   app.set("trust proxy", env.trustProxyHops);
   app.use(cors({ origin: env.clientOrigin }));
   app.use(express.json({ limit: "16kb" }));
+  app.use("/v1", createRateLimiter(API_RATE_LIMIT));
 
   app.get("/health", (_request, response) => {
     response.json({ ok: true, mode: env.mode });

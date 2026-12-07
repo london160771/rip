@@ -17,6 +17,8 @@ describe("startup safety", () => {
   it("refuses real mode without JWT_SECRET and makes a random demo secret", () => {
     expect(() => resolveJwtSecret(readEnv({ JUPITER_API_KEY: "x" }))).toThrow("JWT_SECRET");
     expect(resolveJwtSecret(readEnv({}))).toMatch(/^[0-9a-f]{64}$/);
+    expect(() => resolveJwtSecret(readEnv({ JUPITER_API_KEY: "x", JWT_SECRET: "short" }))).toThrow("32");
+    expect(resolveJwtSecret(readEnv({ JUPITER_API_KEY: "x", JWT_SECRET: "a".repeat(32) }))).toBe("a".repeat(32));
     expect(resolveJwtSecret(readEnv({ JWT_SECRET: "set" }))).toBe("set");
   });
 });

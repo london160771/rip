@@ -333,6 +333,8 @@ No extra MVP endpoints beyond this table. `/v1/leaderboard` is the one P1 endpoi
 | 2026-12-06 | Phase 5 (share a pull, leaderboard) built before Manual Stop 2, ahead of deploy and recording. | Adesope asked for docs, polish and extras first, then a design check, then deploy. Overrides §26/§27 order. |
 | 2026-12-06 | Leaderboard ranks practice profit only; real profit is left out. Adds a 7th screen (`/leaderboard`) and one endpoint (`GET /v1/leaderboard`). | Real P&L would publish wallets' real money results and needs a Jupiter positions scan per user. Practice profit is fair and private. |
 | 2026-12-06 | Share a pull: PNG drawn in the browser (canvas) + X post intent linking to `/judge`. | No server, no storage, no image hosting. |
+| 2026-12-07 | A `bet_pending` card may be rebuilt only when its last order was never sent and Jupiter has no record of it (404); anything else refuses or fails closed. Only a blockhash expiry counts as "did not land". | Pre-deploy review: a cancelled signature left the card stuck forever. Evidence: `docs/reviews/pre-deploy-review-2026-12-07.md`. |
+| 2026-12-07 | All `/v1` routes share a 300/min per-IP rate limit; real mode requires `CLIENT_ORIGIN` and a `JWT_SECRET` of at least 32 characters. | Security review. |
 
 ---
 

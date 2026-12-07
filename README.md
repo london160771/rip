@@ -56,7 +56,7 @@ npm run dev
 Add keys from `server/.env.example` and `client/.env.example` for real mode.
 
 ## Tests
-`npm run verify` runs lint, tests and the client build. Last run: 152 tests passed (server 120, client 32); 5 MongoDB tests skip when the test database can't be reached.
+`npm run verify` runs lint, tests and the client build. Last run: 157 tests passed (server 124, client 33); 5 MongoDB tests skip when the test database can't be reached.
 
 ## Known limits
 - No real mainnet bet recorded yet; it happens at deploy (Manual Stop 2). Order fixtures are partly docs-shaped.

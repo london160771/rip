@@ -10,10 +10,10 @@
 
 ## 1. Right now
 
-- **Active phase:** Design check by Adesope, then review, then MANUAL STOP 2 (deploy + one real $5 bet + cash out)
+- **Active phase:** MANUAL STOP 2 (deploy + one real $5 bet + cash out); design approved and pre-deploy review done 2026-12-07
 - **Status:** Phases 0–5 done in code and tests (Phase 5 built early at Adesope's request, PRD §16). Real orders are tested against Jupiter responses (some live-recorded, some docs-shaped); the live order check is Manual Stop 2.
-- **Next step:** Adesope checks the frontend design; then review; then deploy (Render Frankfurt + Vercel), $5 bet and cash out
-- **Blocked by:** Adesope's design check
+- **Next step:** Adesope deploys (Render Frankfurt + Vercel), places a $5 bet and cashes out
+- **Blocked by:** MANUAL STOP 2
 
 ## 2. Phase tracker
 
@@ -31,7 +31,7 @@
 | Check | Command | Result | Date |
 |---|---|---|---|
 | Full gate | `npm run verify` | pass (exit 0) | 2026-12-06 |
-| Tests | `npm test` | 152 passed (server 120, client 32); 5 Mongo tests skipped (`MONGODB_URI_TEST` is set but Atlas SRV can't be resolved from the cloud container) | 2026-12-06 |
+| Tests | `npm test` | 157 passed (server 124, client 33); 5 Mongo tests skipped (`MONGODB_URI_TEST` is set but Atlas SRV can't be resolved from the cloud container) | 2026-12-06 |
 | Lint | `npm run lint` | 0 errors, 0 warnings | 2026-12-06 |
 | Build | `npm run build` | pass | 2026-12-06 |
 | UI at 390px + 1280px | screenshot | `docs/screenshots/design-*.png` | 2026-12-06 |
@@ -105,6 +105,7 @@ See `REAL_VS_MOCKED.md`. Short version: DEMO MODE only so far (fixture markets r
 
 Newest first.
 
+- **2026-12-07 — Pre-deploy review (code + security + checklist).** Report: `docs/reviews/pre-deploy-review-2026-12-07.md`. Fixed: stuck card after a cancelled or expired signature (safe rebuild rule), unconfirmed sends now reported instead of retried, `/v1` rate limit, real mode requires `CLIENT_ORIGIN` and a 32+ character `JWT_SECRET`. Tests: 157 passed (server 124, client 33), 5 Mongo skipped. Accepted risks listed in the report.
 - **2026-12-06 — Frontend redesign (Adesope asked: unslop + frontend skills, sidebar on mobile).** Direction: tactile trading cards on a quiet graphite counter; one accent (brand vermilion); signature = the perforated tear line. Top navbar on desktop, slide-in sidebar drawer under 960px (`components/{Header,MobileNav,Brand,navItems}`). Home: split hero with a sealed pack drawn in CSS that tears open while a pack opens; flow and rarity bands. Cards: chance meter, YES/NO price tiles, mono figures, legendary foil frame. Collection: positions list with summary stats. Leaderboard table, docs with sticky contents. CSS split into `client/src/styles/*`. New deps: `lucide-react`, `@fontsource-variable/bricolage-grotesque`, `@fontsource/jetbrains-mono`. No feature or text-contract changes; banner labels unchanged. Tests: 152 passed, 5 skipped. Screenshots: `docs/screenshots/design-*.png`.
 - **2026-12-06 — Phase 5 done (early, PRD §16).** Share a pull: `client/src/share/*` (canvas PNG + X intent link) on Pack and Judge pages. Leaderboard: `server/src/core/leaderboard.js`, `server/src/routes/leaderboardRoutes.js`, `practiceBets.listSettledSince` (memory + Mongo, `settledAt` index), `client/src/leaderboard/LeaderboardPage.jsx`. Practice profit only, judge sessions excluded. Browser check: download gives a 1200×675 PNG; leaderboard lists 3 test wallets with signed profit. Commit: see git log `feat: phases 4 and 5`.
 - **2026-12-06 — Phase 4 done (video link pending).** Docs page `/docs` (FR-DOCS-001 sections + FAQ), footer, header grid for 390px, error help links. Live fixtures recorded (`positions.json`, `error-*.json`); real card title joins event + market. Mongo tests skip with a reason when Atlas is unreachable. README: judge path, extras, sponsor table, test count, known limits. Tests: 152 passed, 5 skipped. Screenshots replaced by the redesign set. Commit: see git log `feat: phases 4 and 5`.
