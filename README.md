@@ -27,6 +27,19 @@ You can't make markets simpler, but you can make *choosing* simpler. A pack pick
 - **Real bets on mainnet:** $5 to $50 USDC, signed in your wallet.
 - **Cash out or claim** from your collection, with live values every 15 seconds.
 
+## New here? Your first five minutes
+You need a phone or computer browser and, for real bets later, the Solflare wallet. Practice needs nothing.
+
+1. **Look around first.** Open the site. A short guide pops up on your first visit and explains odds, rarity and payouts in four steps. You can reopen it any time from **How it works**.
+2. **Try it with no wallet.** Open **Judge Mode**, open a practice pack and keep one card. No account, no real money.
+3. **Connect your wallet.** Press **Select Wallet**, pick Solflare (or Phantom), then **Sign in (free)**. Signing in is a message, not a transaction. It costs nothing.
+4. **Open your first pack.** It is always a practice pack with $100 of fake money and real prices. Keep a card or two, then watch them in **Collection**.
+5. **Get some USDC when you're ready.** Real bets use USDC, plus a little SOL (about 0.01) for network fees. You can buy both inside Solflare. The **Docs** page has a "Getting USDC and SOL" section.
+6. **Place a real bet.** Open a pack, pick a card, call YES or NO, choose $5 to $50 and press **Keep**. Approve in your wallet and you get an explorer link.
+7. **Cash out or wait.** In **Collection**, sell early at the current price, or wait for the result and press **Claim** if you won.
+
+Tips: start with $5. Common cards win often but pay little; Legendary cards rarely win but pay a lot. You get 3 free packs a day, and practice packs are unlimited.
+
 ## How a pack works
 1. **Open.** Rip draws five markets from Jupiter's live pool. It prefers different events, so one pack is never five versions of the same question, and every pack has at least one Rare or Legendary.
 2. **Read the card.** Each card shows the question, a chance bar, the YES and NO prices, and what $5 pays on each side, in plain words.

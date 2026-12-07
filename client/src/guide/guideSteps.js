@@ -1,7 +1,7 @@
 export const GUIDE_STEPS = [
   {
     title: "What's a prediction market?",
-    body: "A yes/no question about the future, like “Will Bitcoin be above $100k on Friday?”. A YES price of $0.23 means people think there's about a 23% chance. Put $5 on YES and, if it happens, you get about $21.70.",
+    body: "A yes/no question about the future, like “Will Bitcoin be above $100k on Friday?”. A YES price of $0.23 means people think there's about a 23% chance. Put $5 on YES and, if it happens, you get about $21.73.",
   },
   {
     title: "Rarity tells you the odds",
