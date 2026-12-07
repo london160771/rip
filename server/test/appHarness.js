@@ -49,7 +49,7 @@ export async function signIn(harness, wallet = newWallet()) {
 export function overridableMarketSource(base = createFixtureClient()) {
   const overrides = new Map();
   return {
-    listEvents: () => base.listEvents(),
+    listEvents: (theme) => base.listEvents(theme),
     getMarket: async (marketId) => ({ ...(await base.getMarket(marketId)), ...overrides.get(marketId) }),
     override: (marketId, changes) => overrides.set(marketId, changes),
   };

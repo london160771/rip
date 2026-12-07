@@ -14,8 +14,8 @@ export function packRoutes({ packService, authenticate }) {
   router.use(authenticate);
 
   router.post("/open", createRateLimiter(PACK_RATE_LIMIT), async (request, response) => {
-    const { kind } = parseBody(openPackSchema, request.body);
-    response.json(presentPack(await packService.openForWallet(request.wallet, kind)));
+    const { kind, theme } = parseBody(openPackSchema, request.body);
+    response.json(presentPack(await packService.openForWallet(request.wallet, kind, { theme })));
   });
 
   router.post("/:id/cards/:index/burn", async (request, response) => {

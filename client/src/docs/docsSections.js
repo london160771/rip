@@ -14,7 +14,7 @@ export const DOCS_SECTIONS = [
       "Place a real bet: open a pack, pick a card, call YES or NO, choose $5 to $50 and press Keep. Approve in your wallet and you get an explorer link.",
       "In Collection, cash out early at the current price, or wait for the result and press Claim if you won.",
     ],
-    tips: "Start with $5. Common cards win often but pay little; Legendary cards rarely win but pay a lot. You get 3 free packs a day, and practice packs are unlimited.",
+    tips: "Start with $5. Common cards win often but pay little; Legendary cards rarely win but pay a lot. You get 10 free packs a day, and practice packs are unlimited. Use the pack picker to choose Mixed, Sports, Crypto or Politics.",
   },
   {
     id: "how-it-works",
@@ -22,7 +22,9 @@ export const DOCS_SECTIONS = [
     paragraphs: [
       "Rip turns real prediction markets into card packs. Each pack has 5 cards. Each card is one real yes/no question from Polymarket, served through Jupiter's Prediction API on Solana.",
       "Open a pack, look at the cards, then keep the ones you like by calling YES or NO, and burn the rest. Later you can cash out early or wait for the result.",
-      "You get 3 free packs every day (the count resets at 00:00 UTC). You only pay when you bet.",
+      "Packs are always free. You get 10 free packs every day (the count resets at 00:00 UTC) and you only pay when you bet.",
+      "Pick a theme before you open: Mixed (what's trending), Sports, Crypto or Politics. The pack draws its 5 cards from that category's live markets.",
+      "The Leaderboard has two tabs. Practice ranks this week's practice profit. Real ranks real profit from bets placed through Rip, after Jupiter fees. Your real results stay private unless you switch on Show me on the leaderboard.",
     ],
   },
   {
@@ -39,7 +41,7 @@ export const DOCS_SECTIONS = [
     id: "practice",
     title: "Practice vs real",
     paragraphs: [
-      "Your first pack is a practice pack with $100 of fake money. Practice cards use real live prices but no real money moves. They show a PRACTICE tag. You can open more practice packs any time; they don't use your 3 free packs.",
+      "Your first pack is a practice pack with $100 of fake money. Practice cards use real live prices but no real money moves. They show a PRACTICE tag. You can open more practice packs any time; they don't use your 10 free packs.",
       "Real packs use real USDC from your own wallet. Each bet is between $5 and $50. Your wallet signs every bet, cash-out and claim. Rip never holds your money and never has your keys.",
       "The banner at the top always tells you which mode you are in: REAL · SOLANA MAINNET, PRACTICE, or DEMO MODE (sample data, real bets off).",
     ],

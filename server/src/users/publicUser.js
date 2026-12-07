@@ -6,6 +6,7 @@ export function publicUser(user, now) {
     guideDone: user.guideDone,
     practiceDone: user.practiceDone,
     practiceBalanceMicro: user.practiceBalanceMicro,
+    showOnLeaderboard: Boolean(user.showOnLeaderboard),
     packsLeftToday: packsLeftToday(user, now),
   };
 }

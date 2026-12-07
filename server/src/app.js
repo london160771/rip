@@ -8,6 +8,7 @@ import { regionGuard } from "./geo/regionGuard.js";
 import { API_RATE_LIMIT } from "./config.js";
 import { errorHandler, notFoundHandler } from "./http/errorHandler.js";
 import { createRateLimiter } from "./http/rateLimiter.js";
+import { createRealLeaderboardService } from "./leaderboard/realLeaderboardService.js";
 import { createMarketService } from "./markets/marketService.js";
 import { createPackService } from "./packs/packService.js";
 import { createPracticeService } from "./practice/practiceService.js";
@@ -41,6 +42,7 @@ export function createApp({
   const packService = createPackService({ store, markets, clock });
   const practiceService = createPracticeService({ store, markets, packs: packService, clock });
   const betService = createBetService({ env, store, jupiter, markets, packs: packService, usdcBalanceMicro, clock });
+  const realLeaderboard = createRealLeaderboardService({ env, store, jupiter, clock });
   const region = regionGuard({ lookup: lookupCountry, logger });
 
   const app = express();
@@ -54,13 +56,13 @@ export function createApp({
     response.json({ ok: true, mode: env.mode });
   });
   app.use("/v1/auth", authRoutes({ authService }));
-  app.use("/v1/me", meRoutes({ store, clock, authenticate }));
+  app.use("/v1/me", meRoutes({ store, clock, authenticate, realLeaderboard }));
   app.use("/v1/packs", packRoutes({ packService, authenticate }));
   app.use("/v1/practice", practiceRoutes({ practiceService, authenticate }));
   app.use("/v1/judge", judgeRoutes({ env, packService, practiceService }));
   app.use("/v1/bets", betRoutes({ betService, authenticate, region }));
   app.use("/v1/positions", positionRoutes({ betService, authenticate, region }));
-  app.use("/v1/leaderboard", leaderboardRoutes({ store, clock }));
+  app.use("/v1/leaderboard", leaderboardRoutes({ store, realLeaderboard, clock }));
   app.use("/v1/collection", collectionRoutes({ practiceService, betService, authenticate }));
 
   app.use(notFoundHandler);

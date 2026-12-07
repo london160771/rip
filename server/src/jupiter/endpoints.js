@@ -4,6 +4,7 @@ export const ALLOWED_JUPITER_ROUTES = [
   { method: "POST", pattern: /^\/orders$/ },
   { method: "GET", pattern: /^\/orders\/status\/[^/]+$/ },
   { method: "GET", pattern: /^\/positions$/ },
+  { method: "GET", pattern: /^\/history$/ },
   { method: "DELETE", pattern: /^\/positions\/[^/]+$/ },
   { method: "POST", pattern: /^\/positions\/[^/]+\/claim$/ },
 ];

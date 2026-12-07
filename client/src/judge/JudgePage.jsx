@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { apiRequest } from "../api/apiClient.js";
 import { ErrorNotice } from "../components/ErrorNotice.jsx";
+import { ThemePicker } from "../components/ThemePicker.jsx";
+import { DEFAULT_PACK_THEME } from "../config.js";
 import { PackBoard } from "../packs/PackBoard.jsx";
 import { PackHeader } from "../packs/PackHeader.jsx";
 
@@ -13,13 +15,14 @@ const JUDGE_STEPS = [
 export function JudgePage() {
   const [view, setView] = useState(null);
   const [opening, setOpening] = useState(false);
+  const [theme, setTheme] = useState(DEFAULT_PACK_THEME);
   const [error, setError] = useState(null);
 
   async function openPack() {
     setOpening(true);
     setError(null);
     try {
-      const { sessionId, pack } = await apiRequest("/v1/judge/pack", { method: "POST", body: {} });
+      const { sessionId, pack } = await apiRequest("/v1/judge/pack", { method: "POST", body: { theme } });
       setView({ sessionId, pack, bets: {} });
     } catch (failure) {
       setError(failure);
@@ -45,7 +48,8 @@ export function JudgePage() {
             </li>
           ))}
         </ol>
-        <button type="button" className="button button--big" onClick={openPack} disabled={opening}>
+        <ThemePicker value={theme} onChange={setTheme} disabled={opening} />
+        <button type="button" className="button button--big judge-open" onClick={openPack} disabled={opening}>
           {opening ? "Opening…" : view ? "Open another practice pack" : "Open practice pack"}
         </button>
       </PackHeader>

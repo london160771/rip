@@ -1,0 +1,9 @@
+{
+  "_source": "docs-shape: built from the GET /history schema in Jupiter's docs (2026-12-07). Not a live response. Replace after Manual Stop 2.",
+  "data": [
+    { "id": 3, "eventType": "order_filled", "isBuy": false, "isYes": true, "positionPubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU", "ownerPubkey": "OWNER", "realizedPnl": "-310000", "netProceedsUsd": "4690000", "timestamp": 1796570000 },
+    { "id": 2, "eventType": "order_filled", "isBuy": true, "isYes": true, "positionPubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU", "ownerPubkey": "OWNER", "realizedPnl": "0", "totalCostUsd": "5000000", "timestamp": 1796566224 },
+    { "id": 1, "eventType": "payout_claimed", "isBuy": false, "isYes": false, "positionPubkey": "3Kz8NotPlacedThroughRip111111111111111111111", "ownerPubkey": "OWNER", "realizedPnl": "9000000", "payoutAmountUsd": "14000000", "timestamp": 1796500000 }
+  ],
+  "pagination": { "start": 0, "end": 3, "total": 3, "hasNext": false }
+}

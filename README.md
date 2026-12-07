@@ -4,7 +4,7 @@
 
 Rip is a pack-opening game on Solana mainnet. Open free packs of live prediction markets, see each card's rarity from its odds, bet YES or NO with USDC from your own wallet, then cash out early or claim when it settles.
 
-[Live demo](#) · [Judge Mode](#) · [Demo video](#) · Tests: 158 passing
+[Live demo](#) · [Judge Mode](#) · [Demo video](#) · Tests: 165 passing
 
 > Built for the Solana Foundation **Perps and Prediction Markets** hackathon. Requirements: [`PRD.md`](PRD.md). Progress: [`PROJECT_STATE.md`](PROJECT_STATE.md).
 
@@ -21,7 +21,8 @@ You can't make markets simpler, but you can make *choosing* simpler. A pack pick
 ## What it does
 `OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM`
 
-- **Free packs:** 3 per day, 5 real markets each. You only pay when you bet.
+- **Free packs:** 10 per day, 5 real markets each. Packs are always free. You only pay when you bet.
+- **Pick a theme:** Mixed (trending), Sports, Crypto or Politics.
 - **Rarity from odds:** Common (likely), Rare (could go either way), Legendary (long shot, big win).
 - **Practice first:** your first pack uses $100 of fake money with real prices.
 - **Real bets on mainnet:** $5 to $50 USDC, signed in your wallet.
@@ -35,13 +36,13 @@ You need a phone or computer browser and, for real bets later, the Solflare wall
 3. **Connect your wallet.** Press **Select Wallet**, pick Solflare (or Phantom), then **Sign in (free)**. Signing in is a message, not a transaction. It costs nothing.
 4. **Open your first pack.** It is always a practice pack with $100 of fake money and real prices. Keep a card or two, then watch them in **Collection**.
 5. **Get some USDC when you're ready.** Real bets use USDC, plus a little SOL (about 0.01) for network fees. You can buy both inside Solflare. The **Docs** page has a "Getting USDC and SOL" section.
-6. **Place a real bet.** Open a pack, pick a card, call YES or NO, choose $5 to $50 and press **Keep**. Approve in your wallet and you get an explorer link.
+6. **Place a real bet.** Pick a theme, open a pack, pick a card, call YES or NO, choose $5 to $50 and press **Keep**. Approve in your wallet and you get an explorer link.
 7. **Cash out or wait.** In **Collection**, sell early at the current price, or wait for the result and press **Claim** if you won.
 
-Tips: start with $5. Common cards win often but pay little; Legendary cards rarely win but pay a lot. You get 3 free packs a day, and practice packs are unlimited.
+Tips: start with $5. Common cards win often but pay little; Legendary cards rarely win but pay a lot. You get 10 free packs a day, and practice packs are unlimited. Pick Sports, Crypto or Politics if you only want one kind of market.
 
 ## How a pack works
-1. **Open.** Rip draws five markets from Jupiter's live pool. It prefers different events, so one pack is never five versions of the same question, and every pack has at least one Rare or Legendary.
+1. **Open.** Pick Mixed, Sports, Crypto or Politics. Rip draws five markets from that live Jupiter pool. It prefers different events, so one pack is never five versions of the same question, and every pack has at least one Rare or Legendary.
 2. **Read the card.** Each card shows the question, a chance bar, the YES and NO prices, and what $5 pays on each side, in plain words.
 3. **Keep or burn.** Keep a card by calling YES or NO and choosing an amount. Burn the ones you don't want.
 4. **Wait or cash out.** A kept card is live. Sell it early at the current price, or wait for the result.
@@ -83,7 +84,7 @@ Every one of these is blocked through the real code, with a clear reason and an 
 | Attempt | What Rip says |
 |---|---|
 | Reuse a sign-in message | Sign-in failed, no token |
-| Open a 4th free pack today (even two at once) | No free packs left, new packs at 00:00 UTC |
+| Open an 11th free pack today (even two at once) | No free packs left, new packs at 00:00 UTC |
 | Bet $4.99 | Minimum bet is $5 |
 | Bet on a market that is closed or closes within an hour | This market is closed |
 | Real bet from the US, South Korea or Australia | Real betting is not available in your region; use practice mode |
@@ -102,7 +103,7 @@ If Jupiter is down in real mode, Rip says so. It never quietly swaps in sample d
 
 ## Extras
 - **Share a pull:** download a PNG of your pack or post it to X (Pack and Judge pages).
-- **Leaderboard:** this week's practice profit at `/leaderboard`. Real bets stay private.
+- **Leaderboard:** two tabs at `/leaderboard`. **Practice** ranks this week's practice profit. **Real** ranks real profit from bets placed through Rip, after Jupiter fees, read from Jupiter's trade history. It is opt-in: your real results stay private until you press **Show me on the leaderboard**. Profit from trades outside Rip never counts.
 - **Docs:** `/docs` explains rarity, practice vs real, settling, getting USDC, fees and risks.
 
 ## What's real
@@ -149,7 +150,7 @@ Open http://localhost:5173. The banner says `DEMO MODE`: markets come from a rec
 **Real mode:** copy the variable names from `server/.env.example` and `client/.env.example`. The server needs `JUPITER_API_KEY`, `MONGODB_URI`, `JWT_SECRET` (32+ characters), `HELIUS_RPC_URL` and `CLIENT_ORIGIN`; it refuses to start in real mode if any is missing. The client needs `VITE_API_URL` and `VITE_HELIUS_RPC_URL`.
 
 ## Tests
-`npm run verify` runs lint, tests and the client build. Last run: 158 tests passed (server 124, client 34); 5 MongoDB tests skip when the test database can't be reached. Seed 42 always gives the same pack.
+`npm run verify` runs lint, tests and the client build. Last run: 165 tests passed (server 129, client 36); 5 MongoDB tests skip when the test database can't be reached. Seed 42 always gives the same pack.
 
 ## Known limits
 - No real mainnet bet recorded yet; it happens at deploy (Manual Stop 2). Order fixtures are partly docs-shaped.

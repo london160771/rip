@@ -1,4 +1,4 @@
-import { JUPITER_BASE_URL, JUPITER_POOL_EVENT_COUNT, JUPITER_POSITIONS_PAGE_END, JUPITER_TIMEOUT_MS } from "../config.js";
+import { DEFAULT_PACK_THEME, JUPITER_BASE_URL, JUPITER_HISTORY_PAGE_END, JUPITER_POOL_EVENT_COUNT, JUPITER_POSITIONS_PAGE_END, JUPITER_TIMEOUT_MS } from "../config.js";
 import { AppError } from "../errors.js";
 import { isAllowedRoute } from "./endpoints.js";
 
@@ -56,15 +56,21 @@ export function createJupiterClient({
   }
 
   return {
-    listEvents: () =>
+    listEvents: (theme = DEFAULT_PACK_THEME) =>
       request("GET", "/events", {
-        query: { includeMarkets: true, filter: "trending", start: 0, end: JUPITER_POOL_EVENT_COUNT },
+        query: {
+          includeMarkets: true,
+          start: 0,
+          end: JUPITER_POOL_EVENT_COUNT,
+          ...(theme === DEFAULT_PACK_THEME ? { filter: "trending" } : { category: theme }),
+        },
       }),
     getMarket: (marketId) => request("GET", `/markets/${encodeURIComponent(marketId)}`),
     createOrder: (order) => request("POST", "/orders", { body: order }),
     getOrderStatus: (orderPubkey) => request("GET", `/orders/status/${encodeURIComponent(orderPubkey)}`),
     getPositions: (ownerPubkey) =>
       request("GET", "/positions", { query: { ownerPubkey, start: 0, end: JUPITER_POSITIONS_PAGE_END } }),
+    getHistory: (ownerPubkey) => request("GET", "/history", { query: { ownerPubkey, start: 0, end: JUPITER_HISTORY_PAGE_END } }),
     closePosition: (positionPubkey, ownerPubkey) =>
       request("DELETE", `/positions/${encodeURIComponent(positionPubkey)}`, { body: { ownerPubkey } }),
     claimPosition: (positionPubkey, ownerPubkey) =>

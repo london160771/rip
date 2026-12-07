@@ -1,4 +1,5 @@
 import { useAuth } from "../auth/authContext.js";
+import { FREE_PACKS_PER_DAY } from "../config.js";
 import { formatUsd } from "../format.js";
 import { SignInButton } from "./SignInButton.jsx";
 
@@ -11,7 +12,7 @@ export function AccountStatus() {
       </p>
     );
   }
-  if (!wallet) return <p className="notice">Connect Solflare or Phantom to get 3 free packs a day.</p>;
+  if (!wallet) return <p className="notice">Connect Solflare or Phantom to get {FREE_PACKS_PER_DAY} free packs a day.</p>;
   if (!user) {
     return (
       <div className="notice notice--action">

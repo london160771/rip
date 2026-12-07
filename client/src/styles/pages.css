@@ -425,3 +425,20 @@
   background: var(--surface);
   color: var(--text);
 }
+
+.board-tabs {
+  margin: 16px 0 0;
+}
+
+.page-lede.board-lede {
+  margin: 16px 0 24px;
+}
+
+.page .notice + .leaderboard,
+.page .notice--action + .notice {
+  margin-top: 16px;
+}
+
+.leaderboard {
+  margin-top: 24px;
+}

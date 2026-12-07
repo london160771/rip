@@ -14,6 +14,14 @@ export const EXAMPLE_BET_MICRO = 5_000_000;
 
 export const RARITY_LABELS = { common: "Common", rare: "Rare", legendary: "Legendary" };
 export const RARITY_HINTS = { common: "Likely", rare: "Could go either way", legendary: "Long shot, big win" };
+export const FREE_PACKS_PER_DAY = 10;
+export const PACK_THEMES = [
+  { id: "mixed", label: "Mixed" },
+  { id: "sports", label: "Sports" },
+  { id: "crypto", label: "Crypto" },
+  { id: "politics", label: "Politics" },
+];
+export const DEFAULT_PACK_THEME = "mixed";
 export const RARITY_PRICE_RANGES = { common: "YES 70¢ and up", rare: "YES 30–69¢", legendary: "YES under 30¢" };
 export const RARITIES = ["common", "rare", "legendary"];
 export const PROVIDER_LABELS = { polymarket: "Polymarket", kalshi: "Kalshi" };

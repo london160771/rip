@@ -23,6 +23,14 @@ function createUserRepository(users) {
       if (user) user.practiceDone = true;
       return copy(user);
     },
+    async setShowOnLeaderboard(wallet, show) {
+      const user = users.get(wallet);
+      if (user) user.showOnLeaderboard = show;
+      return copy(user);
+    },
+    async listLeaderboardPlayers(limit) {
+      return [...users.values()].filter((user) => user.showOnLeaderboard).slice(0, limit).map(copy);
+    },
     async useFreePack(wallet, day, limit) {
       const user = users.get(wallet);
       if (!user) return null;
@@ -98,6 +106,9 @@ function createRealBetRepository(bets) {
     },
     async getByOrder(orderPubkey) {
       return copy(bets.get(orderPubkey));
+    },
+    async positionsByWallet(wallet) {
+      return [...bets.values()].filter((bet) => bet.wallet === wallet && bet.positionPubkey).map((bet) => bet.positionPubkey);
     },
     async latestForCard(packId, cardIndex) {
       const matches = [...bets.values()].filter((bet) => bet.packId === packId && bet.cardIndex === cardIndex);

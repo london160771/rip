@@ -26,7 +26,7 @@ One source of truth for requirements: **`PRD.md`**. Read in this order before an
 
 ## 3. Resolved decisions
 
-Settled in **PRD §16**: Jupiter mainnet only (no pm-AMM), free packs (3/day), pay only to bet, $5 min / $50 max, API server in Frankfurt, US/KR real betting blocked, no Rip fees. Reopen only with new evidence.
+Settled in **PRD §16**: Jupiter mainnet only (no pm-AMM), free packs (10/day), pay only to bet, $5 min / $50 max, API server in Frankfurt, US/KR real betting blocked, no Rip fees. Reopen only with new evidence.
 
 ## 4. Commands
 

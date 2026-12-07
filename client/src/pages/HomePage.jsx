@@ -19,6 +19,7 @@ export function HomePage() {
           </p>
           <AccountStatus />
           <OpenPackButtons onOpeningChange={(kind) => setRipping(Boolean(kind))} />
+          <p className="free-note">Packs are always free. You only pay when you bet.</p>
         </div>
         <div className="hero-visual">
           <SealedPack ripping={ripping} />

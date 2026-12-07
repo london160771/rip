@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { NONCE_TTL_MS, PRACTICE_START_BALANCE_MICRO } from "../config.js";
+import { DEFAULT_PACK_THEME, NONCE_TTL_MS, PACK_THEMES, PRACTICE_START_BALANCE_MICRO } from "../config.js";
 
 const MS_PER_SECOND = 1000;
 const { Mixed } = mongoose.Schema.Types;
@@ -14,6 +14,7 @@ const userSchema = new mongoose.Schema(
     packsUsedToday: { type: Number, default: 0 },
     practiceBalanceMicro: { type: Number, default: PRACTICE_START_BALANCE_MICRO },
     practiceDone: { type: Boolean, default: false },
+    showOnLeaderboard: { type: Boolean, default: false, index: true },
   },
   OPTIONS,
 );
@@ -32,6 +33,7 @@ const packSchema = new mongoose.Schema(
     id: { type: String, required: true, unique: true },
     owner: { type: String, required: true, index: true },
     kind: { type: String, enum: ["real", "practice", "judge"], required: true },
+    theme: { type: String, enum: PACK_THEMES, default: DEFAULT_PACK_THEME },
     seed: { type: Number, required: true },
     cards: { type: [Mixed], required: true },
     createdAt: { type: Date, required: true },

@@ -1,0 +1,1317 @@
+{
+ "sports": {
+  "data": [
+   {
+    "eventId": "POLY-478277",
+    "isActive": true,
+    "category": "sports",
+    "subcategory": "nba",
+    "metadata": {
+     "title": "NBA: 2027 Champion",
+     "closeTime": "2027-07-01T00:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2243324",
+      "status": "open",
+      "result": null,
+      "title": "San Antonio Spurs",
+      "openTime": 1778703046,
+      "closeTime": 1814414340,
+      "pricing": {
+       "buyYesPriceUsd": 260000,
+       "sellYesPriceUsd": 250000,
+       "sellNoPriceUsd": 740000,
+       "buyNoPriceUsd": 750000,
+       "volume": 1461375
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2243318",
+      "status": "open",
+      "result": null,
+      "title": "Minnesota Timberwolves",
+      "openTime": 1778703014,
+      "closeTime": 1814414340,
+      "pricing": {
+       "buyYesPriceUsd": 107000,
+       "sellYesPriceUsd": 106000,
+       "sellNoPriceUsd": 893000,
+       "buyNoPriceUsd": 894000,
+       "volume": 1773790
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2243320",
+      "status": "open",
+      "result": null,
+      "title": "Oklahoma City Thunder",
+      "openTime": 1778703014,
+      "closeTime": 1814414340,
+      "pricing": {
+       "buyYesPriceUsd": 100000,
+       "sellYesPriceUsd": 90000,
+       "sellNoPriceUsd": 900000,
+       "buyNoPriceUsd": 910000,
+       "volume": 1645851
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2243308",
+      "status": "open",
+      "result": null,
+      "title": "Philadelphia 76ers",
+      "openTime": 1778702943,
+      "closeTime": 1814414340,
+      "pricing": {
+       "buyYesPriceUsd": 99000,
+       "sellYesPriceUsd": 98000,
+       "sellNoPriceUsd": 901000,
+       "buyNoPriceUsd": 902000,
+       "volume": 2409011
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-202857",
+    "isActive": true,
+    "category": "sports",
+    "subcategory": "nfl",
+    "metadata": {
+     "title": "NFL Champion 2027",
+     "closeTime": "2027-02-14T23:55:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1357398",
+      "status": "open",
+      "result": null,
+      "title": "San Francisco 49ers",
+      "openTime": 1770597872,
+      "closeTime": 1806551940,
+      "pricing": {
+       "buyYesPriceUsd": 242000,
+       "sellYesPriceUsd": 241000,
+       "sellNoPriceUsd": 758000,
+       "buyNoPriceUsd": 759000,
+       "volume": 2152522
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1357374",
+      "status": "open",
+      "result": null,
+      "title": "Buffalo Bills",
+      "openTime": 1770597728,
+      "closeTime": 1806551940,
+      "pricing": {
+       "buyYesPriceUsd": 150000,
+       "sellYesPriceUsd": 140000,
+       "sellNoPriceUsd": 850000,
+       "buyNoPriceUsd": 860000,
+       "volume": 1499128
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1357376",
+      "status": "open",
+      "result": null,
+      "title": "Chicago Bears",
+      "openTime": 1770597738,
+      "closeTime": 1806551940,
+      "pricing": {
+       "buyYesPriceUsd": 113000,
+       "sellYesPriceUsd": 112000,
+       "sellNoPriceUsd": 887000,
+       "buyNoPriceUsd": 888000,
+       "volume": 2171995
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1357386",
+      "status": "open",
+      "result": null,
+      "title": "Kansas City Chiefs",
+      "openTime": 1770597800,
+      "closeTime": 1806551940,
+      "pricing": {
+       "buyYesPriceUsd": 104000,
+       "sellYesPriceUsd": 102000,
+       "sellNoPriceUsd": 896000,
+       "buyNoPriceUsd": 898000,
+       "volume": 2147723
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-989016",
+    "isActive": true,
+    "category": "sports",
+    "subcategory": "uel",
+    "metadata": {
+     "title": "UEFA Europa League: League Phase Winner",
+     "closeTime": "2027-02-28T23:59:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-4370952",
+      "status": "open",
+      "result": null,
+      "title": "Bournemouth",
+      "openTime": 1788886499,
+      "closeTime": 1803859140,
+      "pricing": {
+       "buyYesPriceUsd": 780000,
+       "sellYesPriceUsd": 670000,
+       "sellNoPriceUsd": 220000,
+       "buyNoPriceUsd": 330000,
+       "volume": 10225
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-4370933",
+      "status": "open",
+      "result": null,
+      "title": "Juventus",
+      "openTime": 1788886499,
+      "closeTime": 1803859140,
+      "pricing": {
+       "buyYesPriceUsd": 226000,
+       "sellYesPriceUsd": 90000,
+       "sellNoPriceUsd": 774000,
+       "buyNoPriceUsd": 910000,
+       "volume": 9403
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-4370932",
+      "status": "open",
+      "result": null,
+      "title": "Benfica",
+      "openTime": 1788886499,
+      "closeTime": 1803859140,
+      "pricing": {
+       "buyYesPriceUsd": 120000,
+       "sellYesPriceUsd": 80000,
+       "sellNoPriceUsd": 880000,
+       "buyNoPriceUsd": 920000,
+       "volume": 63224
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-4370940",
+      "status": "open",
+      "result": null,
+      "title": "Ferencvaros",
+      "openTime": 1788886499,
+      "closeTime": 1803859140,
+      "pricing": {
+       "buyYesPriceUsd": 90000,
+       "sellYesPriceUsd": 17000,
+       "sellNoPriceUsd": 910000,
+       "buyNoPriceUsd": 983000,
+       "volume": 9089
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-659671",
+    "isActive": true,
+    "category": "sports",
+    "subcategory": "ucl",
+    "metadata": {
+     "title": "UEFA Champions League: 2027 Champion",
+     "closeTime": "2027-05-30T23:59:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2772168",
+      "status": "open",
+      "result": null,
+      "title": "Arsenal",
+      "openTime": 1783018996,
+      "closeTime": 1813463940,
+      "pricing": {
+       "buyYesPriceUsd": 150000,
+       "sellYesPriceUsd": 140000,
+       "sellNoPriceUsd": 850000,
+       "buyNoPriceUsd": 860000,
+       "volume": 1053434
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-315364",
+    "isActive": true,
+    "category": "sports",
+    "subcategory": "nfl",
+    "metadata": {
+     "title": "Pro Football: 2026 MVP Winner",
+     "closeTime": "2027-02-15T00:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1747735",
+      "status": "open",
+      "result": null,
+      "title": "Brock Purdy",
+      "openTime": 1774647323,
+      "closeTime": 1802649600,
+      "pricing": {
+       "buyYesPriceUsd": 639000,
+       "sellYesPriceUsd": 624000,
+       "sellNoPriceUsd": 361000,
+       "buyNoPriceUsd": 376000,
+       "volume": 96589
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1747717",
+      "status": "open",
+      "result": null,
+      "title": "Joe Burrow",
+      "openTime": 1774647218,
+      "closeTime": 1803877140,
+      "pricing": {
+       "buyYesPriceUsd": 199000,
+       "sellYesPriceUsd": 176000,
+       "sellNoPriceUsd": 801000,
+       "buyNoPriceUsd": 824000,
+       "volume": 122120
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1747724",
+      "status": "open",
+      "result": null,
+      "title": "Patrick Mahomes",
+      "openTime": 1774647255,
+      "closeTime": 1803877140,
+      "pricing": {
+       "buyYesPriceUsd": 59000,
+       "sellYesPriceUsd": 34000,
+       "sellNoPriceUsd": 941000,
+       "buyNoPriceUsd": 966000,
+       "volume": 64019
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1747723",
+      "status": "open",
+      "result": null,
+      "title": "Jahmyr Gibbs",
+      "openTime": 1774647249,
+      "closeTime": 1803877140,
+      "pricing": {
+       "buyYesPriceUsd": 38000,
+       "sellYesPriceUsd": 24000,
+       "sellNoPriceUsd": 962000,
+       "buyNoPriceUsd": 976000,
+       "volume": 48681
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-659518",
+    "isActive": true,
+    "category": "sports",
+    "subcategory": "epl",
+    "metadata": {
+     "title": "EPL: 2027 Champion",
+     "closeTime": "2027-05-30T23:59:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2771324",
+      "status": "open",
+      "result": null,
+      "title": "Arsenal",
+      "openTime": 1783015988,
+      "closeTime": 1811721540,
+      "pricing": {
+       "buyYesPriceUsd": 700000,
+       "sellYesPriceUsd": 690000,
+       "sellNoPriceUsd": 300000,
+       "buyNoPriceUsd": 310000,
+       "volume": 1536702
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2771334",
+      "status": "open",
+      "result": null,
+      "title": "Liverpool",
+      "openTime": 1783016016,
+      "closeTime": 1811721540,
+      "pricing": {
+       "buyYesPriceUsd": 128000,
+       "sellYesPriceUsd": 127000,
+       "sellNoPriceUsd": 872000,
+       "buyNoPriceUsd": 873000,
+       "volume": 1424297
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2771335",
+      "status": "open",
+      "result": null,
+      "title": "Manchester City",
+      "openTime": 1783016043,
+      "closeTime": 1811721540,
+      "pricing": {
+       "buyYesPriceUsd": 86000,
+       "sellYesPriceUsd": 81000,
+       "sellNoPriceUsd": 914000,
+       "buyNoPriceUsd": 919000,
+       "volume": 3722541
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2771328",
+      "status": "open",
+      "result": null,
+      "title": "Brighton",
+      "openTime": 1783016034,
+      "closeTime": 1811721540,
+      "pricing": {
+       "buyYesPriceUsd": 33000,
+       "sellYesPriceUsd": 30000,
+       "sellNoPriceUsd": 967000,
+       "buyNoPriceUsd": 970000,
+       "volume": 1390370
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-659548",
+    "isActive": true,
+    "category": "sports",
+    "subcategory": "lal",
+    "metadata": {
+     "title": "LALIGA: 2027 Champion",
+     "closeTime": "2027-06-15T03:59:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2771492",
+      "status": "open",
+      "result": null,
+      "title": "Barcelona",
+      "openTime": 1783016215,
+      "closeTime": 1813031940,
+      "pricing": {
+       "buyYesPriceUsd": 840000,
+       "sellYesPriceUsd": 830000,
+       "sellNoPriceUsd": 160000,
+       "buyNoPriceUsd": 170000,
+       "volume": 847527
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2771499",
+      "status": "open",
+      "result": null,
+      "title": "Real Madrid",
+      "openTime": 1783016238,
+      "closeTime": 1813031940,
+      "pricing": {
+       "buyYesPriceUsd": 130000,
+       "sellYesPriceUsd": 120000,
+       "sellNoPriceUsd": 870000,
+       "buyNoPriceUsd": 880000,
+       "volume": 943564
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-801515",
+    "isActive": true,
+    "category": "sports",
+    "subcategory": "cfb",
+    "metadata": {
+     "title": "NCAA Football: Team to Make National Championship",
+     "closeTime": "2027-02-09T04:59:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-3361046",
+      "status": "open",
+      "result": null,
+      "title": "Georgia",
+      "openTime": 1785944278,
+      "closeTime": 1802149140,
+      "pricing": {
+       "buyYesPriceUsd": 660000,
+       "sellYesPriceUsd": 620000,
+       "sellNoPriceUsd": 340000,
+       "buyNoPriceUsd": 380000,
+       "volume": 8216
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-3361041",
+      "status": "open",
+      "result": null,
+      "title": "Notre Dame",
+      "openTime": 1785944253,
+      "closeTime": 1802149140,
+      "pricing": {
+       "buyYesPriceUsd": 500000,
+       "sellYesPriceUsd": 420000,
+       "sellNoPriceUsd": 500000,
+       "buyNoPriceUsd": 580000,
+       "volume": 9912
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-3361044",
+      "status": "open",
+      "result": null,
+      "title": "Miami (FL)",
+      "openTime": 1785944244,
+      "closeTime": 1802149140,
+      "pricing": {
+       "buyYesPriceUsd": 200000,
+       "sellYesPriceUsd": 170000,
+       "sellNoPriceUsd": 800000,
+       "buyNoPriceUsd": 830000,
+       "volume": 10409
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-3361048",
+      "status": "open",
+      "result": null,
+      "title": "Texas",
+      "openTime": 1785944370,
+      "closeTime": 1802149140,
+      "pricing": {
+       "buyYesPriceUsd": 200000,
+       "sellYesPriceUsd": 150000,
+       "sellNoPriceUsd": 800000,
+       "buyNoPriceUsd": 850000,
+       "volume": 4252
+      }
+     }
+    ]
+   }
+  ],
+  "pagination": {
+   "start": 0,
+   "end": 8,
+   "hasNext": false
+  }
+ },
+ "crypto": {
+  "data": [
+   {
+    "eventId": "POLY-333814",
+    "isActive": true,
+    "category": "crypto",
+    "subcategory": "btc",
+    "metadata": {
+     "title": "Bitcoin quantum-resistant upgrade implemented in 2026?",
+     "closeTime": "2027-01-01T05:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-7560556",
+      "status": "open",
+      "result": null,
+      "title": "December 31, 2028",
+      "openTime": 1796311045,
+      "closeTime": 1861937940,
+      "pricing": {
+       "buyYesPriceUsd": 680000,
+       "sellYesPriceUsd": 670000,
+       "sellNoPriceUsd": 320000,
+       "buyNoPriceUsd": 330000,
+       "volume": 8671
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-7560557",
+      "status": "open",
+      "result": null,
+      "title": "December 31, 2027",
+      "openTime": 1796311045,
+      "closeTime": 1830315540,
+      "pricing": {
+       "buyYesPriceUsd": 370000,
+       "sellYesPriceUsd": 360000,
+       "sellNoPriceUsd": 630000,
+       "buyNoPriceUsd": 640000,
+       "volume": 58621
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-7560559",
+      "status": "open",
+      "result": null,
+      "title": "June 30, 2027",
+      "openTime": 1796311045,
+      "closeTime": 1814414340,
+      "pricing": {
+       "buyYesPriceUsd": 200000,
+       "sellYesPriceUsd": 190000,
+       "sellNoPriceUsd": 800000,
+       "buyNoPriceUsd": 810000,
+       "volume": 54101
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-7560555",
+      "status": "open",
+      "result": null,
+      "title": "March 31, 2027",
+      "openTime": 1796311043,
+      "closeTime": 1806551940,
+      "pricing": {
+       "buyYesPriceUsd": 154000,
+       "sellYesPriceUsd": 148000,
+       "sellNoPriceUsd": 846000,
+       "buyNoPriceUsd": 852000,
+       "volume": 108613
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-103469",
+    "isActive": true,
+    "category": "crypto",
+    "subcategory": "crypto",
+    "metadata": {
+     "title": "Variational FDV above ___ one day after launch?",
+     "closeTime": "2028-01-01T05:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1861361",
+      "status": "open",
+      "result": null,
+      "title": "$200M",
+      "openTime": 1775311851,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 980000,
+       "sellYesPriceUsd": 975000,
+       "sellNoPriceUsd": 20000,
+       "buyNoPriceUsd": 25000,
+       "volume": 99728
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1356656",
+      "status": "open",
+      "result": null,
+      "title": "$300M",
+      "openTime": 1770578080,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 957000,
+       "sellYesPriceUsd": 940000,
+       "sellNoPriceUsd": 43000,
+       "buyNoPriceUsd": 60000,
+       "volume": 308532
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1028586",
+      "status": "open",
+      "result": null,
+      "title": "$500M",
+      "openTime": 1766763267,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 860000,
+       "sellYesPriceUsd": 850000,
+       "sellNoPriceUsd": 140000,
+       "buyNoPriceUsd": 150000,
+       "volume": 1200244
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-920402",
+      "status": "open",
+      "result": null,
+      "title": "$800M",
+      "openTime": 1765558004,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 630000,
+       "sellYesPriceUsd": 610000,
+       "sellNoPriceUsd": 370000,
+       "buyNoPriceUsd": 390000,
+       "volume": 938404
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-264031",
+    "isActive": true,
+    "category": "crypto",
+    "subcategory": "",
+    "metadata": {
+     "title": "Will Predict.fun launch a token by ___?",
+     "closeTime": "2028-01-01T05:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1571986",
+      "status": "open",
+      "result": null,
+      "title": "March 31, 2027",
+      "openTime": 1773353859,
+      "closeTime": 1806551940,
+      "pricing": {
+       "buyYesPriceUsd": 838000,
+       "sellYesPriceUsd": 811000,
+       "sellNoPriceUsd": 162000,
+       "buyNoPriceUsd": 189000,
+       "volume": 196091
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-214405",
+    "isActive": true,
+    "category": "crypto",
+    "subcategory": "",
+    "metadata": {
+     "title": "Predict.fun FDV above ___ one day after launch?",
+     "closeTime": "2028-01-01T05:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1393316",
+      "status": "open",
+      "result": null,
+      "title": "$50M",
+      "openTime": 1771439283,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 961000,
+       "sellYesPriceUsd": 932000,
+       "sellNoPriceUsd": 39000,
+       "buyNoPriceUsd": 68000,
+       "volume": 965651
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1393317",
+      "status": "open",
+      "result": null,
+      "title": "$100M",
+      "openTime": 1771439281,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 934000,
+       "sellYesPriceUsd": 902000,
+       "sellNoPriceUsd": 66000,
+       "buyNoPriceUsd": 98000,
+       "volume": 668083
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1393318",
+      "status": "open",
+      "result": null,
+      "title": "$200M",
+      "openTime": 1771439280,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 916000,
+       "sellYesPriceUsd": 908000,
+       "sellNoPriceUsd": 84000,
+       "buyNoPriceUsd": 92000,
+       "volume": 1288891
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1393319",
+      "status": "open",
+      "result": null,
+      "title": "$300M",
+      "openTime": 1771439285,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 868000,
+       "sellYesPriceUsd": 858000,
+       "sellNoPriceUsd": 132000,
+       "buyNoPriceUsd": 142000,
+       "volume": 1371645
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-881583",
+    "isActive": true,
+    "category": "crypto",
+    "subcategory": "btc",
+    "metadata": {
+     "title": "When will Bitcoin hit $100k?",
+     "closeTime": "2028-01-01T05:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-3748067",
+      "status": "open",
+      "result": null,
+      "title": "by December 31, 2027",
+      "openTime": 1787248241,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 290000,
+       "sellYesPriceUsd": 280000,
+       "sellNoPriceUsd": 710000,
+       "buyNoPriceUsd": 720000,
+       "volume": 26867
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-3748066",
+      "status": "open",
+      "result": null,
+      "title": "by September 30, 2027",
+      "openTime": 1787248239,
+      "closeTime": 1822363200,
+      "pricing": {
+       "buyYesPriceUsd": 220000,
+       "sellYesPriceUsd": 210000,
+       "sellNoPriceUsd": 780000,
+       "buyNoPriceUsd": 790000,
+       "volume": 32640
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-3748065",
+      "status": "open",
+      "result": null,
+      "title": "by June 30, 2027",
+      "openTime": 1787248240,
+      "closeTime": 1814414400,
+      "pricing": {
+       "buyYesPriceUsd": 190000,
+       "sellYesPriceUsd": 140000,
+       "sellNoPriceUsd": 810000,
+       "buyNoPriceUsd": 860000,
+       "volume": 25711
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-3748064",
+      "status": "open",
+      "result": null,
+      "title": "by March 31, 2027",
+      "openTime": 1787248240,
+      "closeTime": 1806552000,
+      "pricing": {
+       "buyYesPriceUsd": 90000,
+       "sellYesPriceUsd": 80000,
+       "sellNoPriceUsd": 910000,
+       "buyNoPriceUsd": 920000,
+       "volume": 45691
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-133684",
+    "isActive": true,
+    "category": "crypto",
+    "subcategory": "crypto",
+    "metadata": {
+     "title": "Base FDV above ___ one day after launch?",
+     "closeTime": "2028-01-01T05:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-1068307",
+      "status": "open",
+      "result": null,
+      "title": "$2B",
+      "openTime": 1767126899,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 370000,
+       "sellYesPriceUsd": 360000,
+       "sellNoPriceUsd": 630000,
+       "buyNoPriceUsd": 640000,
+       "volume": 313356
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2491284",
+      "status": "open",
+      "result": null,
+      "title": "$500M",
+      "openTime": 1781104777,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 370000,
+       "sellYesPriceUsd": 360000,
+       "sellNoPriceUsd": 630000,
+       "buyNoPriceUsd": 640000,
+       "volume": 63052
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2491285",
+      "status": "open",
+      "result": null,
+      "title": "$1B",
+      "openTime": 1781104757,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 370000,
+       "sellYesPriceUsd": 350000,
+       "sellNoPriceUsd": 630000,
+       "buyNoPriceUsd": 650000,
+       "volume": 22620
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2491286",
+      "status": "open",
+      "result": null,
+      "title": "$3B",
+      "openTime": 1781104736,
+      "closeTime": 1830315600,
+      "pricing": {
+       "buyYesPriceUsd": 310000,
+       "sellYesPriceUsd": 290000,
+       "sellNoPriceUsd": 690000,
+       "buyNoPriceUsd": 710000,
+       "volume": 2571
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-1484686",
+    "isActive": true,
+    "category": "crypto",
+    "subcategory": "",
+    "metadata": {
+     "title": "Will RSA-1024 be factored by...?",
+     "closeTime": "2029-01-01T04:59:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-7477577",
+      "status": "open",
+      "result": null,
+      "title": "December 31, 2028",
+      "openTime": 1796057419,
+      "closeTime": 1861937940,
+      "pricing": {
+       "buyYesPriceUsd": 570000,
+       "sellYesPriceUsd": 560000,
+       "sellNoPriceUsd": 430000,
+       "buyNoPriceUsd": 440000,
+       "volume": 9697
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-7477575",
+      "status": "open",
+      "result": null,
+      "title": "December 31, 2027",
+      "openTime": 1796057419,
+      "closeTime": 1830315540,
+      "pricing": {
+       "buyYesPriceUsd": 460000,
+       "sellYesPriceUsd": 410000,
+       "sellNoPriceUsd": 540000,
+       "buyNoPriceUsd": 590000,
+       "volume": 17946
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-7477573",
+      "status": "open",
+      "result": null,
+      "title": "March 31, 2027",
+      "openTime": 1796057419,
+      "closeTime": 1806551940,
+      "pricing": {
+       "buyYesPriceUsd": 200000,
+       "sellYesPriceUsd": 190000,
+       "sellNoPriceUsd": 800000,
+       "buyNoPriceUsd": 810000,
+       "volume": 14471
+      }
+     }
+    ]
+   }
+  ],
+  "pagination": {
+   "start": 0,
+   "end": 7,
+   "hasNext": false
+  }
+ },
+ "politics": {
+  "data": [
+   {
+    "eventId": "POLY-79987",
+    "isActive": true,
+    "category": "politics",
+    "subcategory": "election",
+    "metadata": {
+     "title": "Next French Presidential Election",
+     "closeTime": "2027-04-30T00:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-679028",
+      "status": "open",
+      "result": null,
+      "title": "Fran\u00e7ois Hollande",
+      "openTime": 1763075381,
+      "closeTime": 1808107140,
+      "pricing": {
+       "buyYesPriceUsd": 60000,
+       "sellYesPriceUsd": 49000,
+       "sellNoPriceUsd": 940000,
+       "buyNoPriceUsd": 951000,
+       "volume": 4918596
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-31552",
+    "isActive": true,
+    "category": "politics",
+    "subcategory": "election",
+    "metadata": {
+     "title": "Presidential Election Winner 2028",
+     "closeTime": "2028-11-07T00:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-561234",
+      "status": "open",
+      "result": null,
+      "title": "Marco Rubio",
+      "openTime": 1752260754,
+      "closeTime": 1857272340,
+      "pricing": {
+       "buyYesPriceUsd": 93000,
+       "sellYesPriceUsd": 86000,
+       "sellNoPriceUsd": 907000,
+       "buyNoPriceUsd": 914000,
+       "volume": 14094162
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-30829",
+    "isActive": true,
+    "category": "politics",
+    "subcategory": "politics",
+    "metadata": {
+     "title": "Democratic Presidential Nominee 2028",
+     "closeTime": "2028-11-07T00:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-559654",
+      "status": "open",
+      "result": null,
+      "title": "Pete Buttigieg",
+      "openTime": 1752258958,
+      "closeTime": 1857272340,
+      "pricing": {
+       "buyYesPriceUsd": 58000,
+       "sellYesPriceUsd": 56000,
+       "sellNoPriceUsd": 942000,
+       "buyNoPriceUsd": 944000,
+       "volume": 12971407
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-1470179",
+    "isActive": true,
+    "category": "politics",
+    "subcategory": "",
+    "metadata": {
+     "title": "Next General Secretary of the Chinese Communist Party?",
+     "closeTime": "2028-01-01T04:59:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-7404199",
+      "status": "open",
+      "result": null,
+      "title": "Xi Jinping",
+      "openTime": 1795817048,
+      "closeTime": 1830315540,
+      "pricing": {
+       "buyYesPriceUsd": 895000,
+       "sellYesPriceUsd": 890000,
+       "sellNoPriceUsd": 105000,
+       "buyNoPriceUsd": 110000,
+       "volume": 270889
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-7404200",
+      "status": "open",
+      "result": null,
+      "title": "Li Qiang",
+      "openTime": 1795817048,
+      "closeTime": 1830315540,
+      "pricing": {
+       "buyYesPriceUsd": 98000,
+       "sellYesPriceUsd": 96000,
+       "sellNoPriceUsd": 902000,
+       "buyNoPriceUsd": 904000,
+       "volume": 187910
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-1266253",
+    "isActive": true,
+    "category": "politics",
+    "subcategory": "",
+    "metadata": {
+     "title": "Next Israeli government formed by...?",
+     "closeTime": "2027-07-01T03:59:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-6299701",
+      "status": "open",
+      "result": null,
+      "title": "June 30, 2027",
+      "openTime": 1793110024,
+      "closeTime": 1814414340,
+      "pricing": {
+       "buyYesPriceUsd": 971000,
+       "sellYesPriceUsd": 950000,
+       "sellNoPriceUsd": 29000,
+       "buyNoPriceUsd": 50000,
+       "volume": 115768
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-6299700",
+      "status": "open",
+      "result": null,
+      "title": "February 28, 2027",
+      "openTime": 1793110024,
+      "closeTime": 1803877140,
+      "pricing": {
+       "buyYesPriceUsd": 950000,
+       "sellYesPriceUsd": 940000,
+       "sellNoPriceUsd": 50000,
+       "buyNoPriceUsd": 60000,
+       "volume": 146712
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-6299699",
+      "status": "open",
+      "result": null,
+      "title": "December 31, 2026",
+      "openTime": 1793110021,
+      "closeTime": 1814414340,
+      "pricing": {
+       "buyYesPriceUsd": 930000,
+       "sellYesPriceUsd": 920000,
+       "sellNoPriceUsd": 70000,
+       "buyNoPriceUsd": 80000,
+       "volume": 382036
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-655483",
+    "isActive": true,
+    "category": "politics",
+    "subcategory": "",
+    "metadata": {
+     "title": "Next Prime Minister of Serbia?",
+     "closeTime": "2028-06-30T23:59:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2757901",
+      "status": "open",
+      "result": null,
+      "title": "Dejan \u0160o\u0161ki\u0107",
+      "openTime": 1782921471,
+      "closeTime": 1846036740,
+      "pricing": {
+       "buyYesPriceUsd": 299000,
+       "sellYesPriceUsd": 272000,
+       "sellNoPriceUsd": 701000,
+       "buyNoPriceUsd": 728000,
+       "volume": 628871
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2757907",
+      "status": "open",
+      "result": null,
+      "title": "Vesna Spasojevi\u0107 Brki\u0107",
+      "openTime": 1782921515,
+      "closeTime": 1846036740,
+      "pricing": {
+       "buyYesPriceUsd": 161000,
+       "sellYesPriceUsd": 150000,
+       "sellNoPriceUsd": 839000,
+       "buyNoPriceUsd": 850000,
+       "volume": 176715
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2757911",
+      "status": "open",
+      "result": null,
+      "title": "Jugoslav Ga\u0161i\u0107",
+      "openTime": 1782921558,
+      "closeTime": 1846036740,
+      "pricing": {
+       "buyYesPriceUsd": 146000,
+       "sellYesPriceUsd": 122000,
+       "sellNoPriceUsd": 854000,
+       "buyNoPriceUsd": 878000,
+       "volume": 212785
+      }
+     },
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-2757917",
+      "status": "open",
+      "result": null,
+      "title": "Milica Vasiljevi\u0107 Blagojevi\u0107",
+      "openTime": 1782921581,
+      "closeTime": 1846036740,
+      "pricing": {
+       "buyYesPriceUsd": 140000,
+       "sellYesPriceUsd": 113000,
+       "sellNoPriceUsd": 860000,
+       "buyNoPriceUsd": 887000,
+       "volume": 111363
+      }
+     }
+    ]
+   },
+   {
+    "eventId": "POLY-31875",
+    "isActive": true,
+    "category": "politics",
+    "subcategory": "politics",
+    "metadata": {
+     "title": "Republican Presidential Nominee 2028",
+     "closeTime": "2028-11-07T00:00:00Z"
+    },
+    "markets": [
+     {
+      "provider": "polymarket",
+      "marketId": "POLY-561996",
+      "status": "open",
+      "result": null,
+      "title": "Tucker Carlson",
+      "openTime": 1752262946,
+      "closeTime": 1857272340,
+      "pricing": {
+       "buyYesPriceUsd": 36000,
+       "sellYesPriceUsd": 35000,
+       "sellNoPriceUsd": 964000,
+       "buyNoPriceUsd": 965000,
+       "volume": 14317691
+      }
+     }
+    ]
+   }
+  ],
+  "pagination": {
+   "start": 0,
+   "end": 7,
+   "hasNext": false
+  }
+ }
+}

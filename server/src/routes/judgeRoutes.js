@@ -11,8 +11,8 @@ export function judgeRoutes({ env, packService, practiceService }) {
   router.use(createRateLimiter(PACK_RATE_LIMIT));
 
   router.post("/pack", async (request, response) => {
-    const { seed } = parseBody(judgePackSchema, request.body);
-    const { sessionId, pack } = await packService.openForJudge(env.mode === "demo" ? seed : undefined);
+    const { seed, theme } = parseBody(judgePackSchema, request.body);
+    const { sessionId, pack } = await packService.openForJudge({ seed: env.mode === "demo" ? seed : undefined, theme });
     response.json({ sessionId, pack: presentPack(pack) });
   });
 

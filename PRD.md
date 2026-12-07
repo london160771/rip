@@ -35,7 +35,7 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 - **Act 1 — The confusing default.** A beginner opens a prediction market site: hundreds of markets, prices like "0.23", charts, order books. They don't know where to start, so they leave.
 - **Act 2 — The new way.** They open a free Rip pack. Five cards flip over. Each card is one real yes/no question, with a rarity: Common, Rare or Legendary.
 - **Act 3 — The real action.** They call YES on a card. They sign one transaction in Solflare. A real mainnet bet goes through, and the explorer link is shown.
-- **Act 4 — Safety.** The app blocks a 4th free pack, a bet under $5, a bet on a closed market, and betting from a blocked country. Each block shows a clear reason.
+- **Act 4 — Safety.** The app blocks an 11th free pack, a bet under $5, a bet on a closed market, and betting from a blocked country. Each block shows a clear reason.
 - **Act 5 — Control returns.** They cash out early from their collection, or claim winnings after the card settles.
 - **Close.** "Solana already has real prediction markets. What it lacked was a fun front door for beginners. Rip is that front door."
 
@@ -126,7 +126,7 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 
 **Journey A — happy path:** Land → guide → connect Solflare → sign log-in → open practice pack → keep 1 card (YES, $10 fake) → open real pack → keep a Rare card, YES, $5 → sign → "Bet placed ✓" + explorer link → Collection shows it with live value.
 
-**Journey B — blocked paths:** 4th pack today → "No free packs left. New packs at 00:00 UTC." · $3 bet → "Minimum bet is $5." · market closed → "This market is closed." · US/South Korea IP → real betting off, practice still works · wallet has under $5 USDC → "Not enough USDC" + how to get some (docs link).
+**Journey B — blocked paths:** 11th pack today → "No free packs left. New packs at 00:00 UTC." · $3 bet → "Minimum bet is $5." · market closed → "This market is closed." · US/South Korea IP → real betting off, practice still works · wallet has under $5 USDC → "Not enough USDC" + how to get some (docs link).
 
 **Journey C — control returns:** Collection → Cash out → sign → card shows "Cashed out $X". Settled WON card → Claim → sign → "Claimed $X". Settled LOST card → shows "Lost", no action.
 
@@ -140,13 +140,14 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 | FR-AUTH-002 | P0 | Sign-in with Solana: server issues a one-time nonce, wallet signs a message, server verifies the ed25519 signature and returns a JWT. | Valid signature → token. Wrong signature, reused nonce or nonce older than 5 min → `auth_failed`. |
 | FR-AUTH-003 | P0 | One user record per wallet address. | Signing in twice with the same wallet does not create a second user. |
 | FR-GUIDE-001 | P0 | First-visit guide: 4 screens (what a prediction market is; rarity; keep or burn; cash out or claim). Skip on every screen. | Shows on first visit only; Skip closes it; "How it works" link reopens it; choice saved per browser and per user. |
-| FR-PACK-001 | P0 | 3 free packs per wallet per UTC day. | 4th open the same UTC day → `pack_limit_reached`. Count resets at 00:00 UTC. |
+| FR-PACK-001 | P0 | 10 free packs per wallet per UTC day. Packs are always free; you only pay when you bet. | 11th open the same UTC day → `pack_limit_reached`. Count resets at 00:00 UTC. |
 | FR-PACK-002 | P0 | A pack has 5 different open markets from the market pool (§11). | No duplicates in a pack; all markets `status=open` and closing more than 1 hour from now. |
 | FR-PACK-003 | P0 | Rarity from YES price: Common ≥ $0.70, Rare $0.30–$0.69, Legendary < $0.30. | Unit tests cover the boundaries 0.30 and 0.70. |
 | FR-PACK-004 | P0 | Pack odds: each pack has at least 1 Rare or Legendary when the pool has one. | Seeded test (§19) proves it. |
 | FR-PACK-005 | P0 | Reveal animation: cards flip one by one; Legendary gets a stronger effect. | Works at 390px; respects `prefers-reduced-motion`. |
+| FR-PACK-007 | P1 | Pack picker: Mixed (Jupiter trending), Sports, Crypto or Politics. Draws from that category's live pool (§16). | Theme saved on the pack; Mixed is the default; seed 42 + Mixed gives the same pack as before. |
 | FR-PACK-006 | P0 | Each card shows: question, rarity, YES and NO price, plain-English chance, payout example for $5, close time, category, and source (Polymarket or Kalshi). | All fields visible on a 390px screen. |
-| FR-PRAC-001 | P0 | A user's first pack is a practice pack with a fake $100 balance. A "Practice pack" button also allows more practice packs that don't count toward the daily 3. | Practice bets never call Jupiter order endpoints; UI shows `PRACTICE` on every practice card. |
+| FR-PRAC-001 | P0 | A user's first pack is a practice pack with a fake $100 balance. A "Practice pack" button also allows more practice packs that don't count toward the daily 10. | Practice bets never call Jupiter order endpoints; UI shows `PRACTICE` on every practice card. |
 | FR-PRAC-002 | P0 | Practice cards track value with live sell prices, and settle WON/LOST when the market result appears. | Value changes when prices change; result updates the card. |
 | FR-BET-001 | P0 | Real bet: server calls Jupiter `POST /orders` (USDC, min $5), returns the base64 transaction; client has the wallet sign it and sends it through Helius RPC. | A real mainnet bet completes and shows its explorer link. |
 | FR-BET-002 | P0 | Order status polling via `GET /orders/status/{orderPubkey}` until `filled` or `failed` (max 60 s). | Status shown in UI; unknown status after 60 s shows "Still processing — check Collection", never "filled". |
@@ -160,7 +161,8 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 | FR-JDG-001 | P0 | Judge Mode `/judge`: no wallet needed, opens a practice pack with live markets (or fixtures in DEMO MODE), and walks the full loop. | Works from a US IP, with no signup or payment. |
 | FR-UI-001 | P0 | Persistent banner: `REAL · SOLANA MAINNET`, `PRACTICE`, or `DEMO MODE`. | Banner always matches the data source. |
 | FR-SHARE-001 | P1 | Share a pull: download a PNG of the revealed pack + "Share on X" link with text. | Image shows the 5 cards and rarity. |
-| FR-LB-001 | P1 | Weekly leaderboard by practice profit (Monday 00:00 UTC week). | Only settled or cashed-out practice cards count; judge sessions excluded. Real profit left out (§16). |
+| FR-LB-001 | P1 | Weekly leaderboard by practice profit (Monday 00:00 UTC week). | Only settled or cashed-out practice cards count; judge sessions excluded. |
+| FR-LB-002 | P1 | Real tab: all-time realized profit from bets placed through Rip, after Jupiter fees, from Jupiter `GET /history`. Opt-in per wallet, off by default. | Counts only positions in Rip's `realBets`; settled = sold, claimed or lost; needs at least 1 settled bet; empty in DEMO MODE; never reads a wallet that has not opted in. |
 
 ---
 
@@ -183,7 +185,7 @@ OPEN PACK → SEE RARITY → CALL YES / NO → CASH OUT OR WAIT → CLAIM
 |---|---|---|---|
 | `auth_failed` | Bad signature, reused or expired nonce | yes | Sign in again |
 | `auth_required` | No or invalid JWT | yes | Connect wallet |
-| `pack_limit_reached` | 4th free pack in a UTC day | no | Come back after 00:00 UTC or open a practice pack |
+| `pack_limit_reached` | 11th free pack in a UTC day | no | Come back after 00:00 UTC or open a practice pack |
 | `pool_empty` | Not enough open markets to make a pack | yes | Try again in a minute |
 | `bet_too_small` | Amount < $5 | no | Raise to $5 |
 | `bet_too_large` | Amount > $50 | no | Lower to $50 |
@@ -237,9 +239,9 @@ React client (Vercel) ──► Express API (Render, Frankfurt) ──► Jupite
 ## 14. Data model and API contract
 
 **Collections:**
-- `users` — `wallet` (unique), `createdAt`, `guideDone` (bool), `packDay` (YYYY-MM-DD UTC), `packsUsedToday` (int), `practiceBalanceMicro` (int, starts 100,000,000), `practiceDone` (bool).
+- `users` — `wallet` (unique), `createdAt`, `guideDone` (bool), `packDay` (YYYY-MM-DD UTC), `packsUsedToday` (int), `practiceBalanceMicro` (int, starts 100,000,000), `practiceDone` (bool), `showOnLeaderboard` (bool, default false).
 - `nonces` — `nonce` (unique), `wallet`, `createdAt` (TTL 5 min).
-- `packs` — `wallet`, `kind` (`real` | `practice` | `judge`), `seed`, `cards[]` (marketId, title, category, provider, yesPriceMicro, noPriceMicro, rarity, closeTime, state), `createdAt`.
+- `packs` — `wallet`, `kind` (`real` | `practice` | `judge`), `theme` (`mixed` | `sports` | `crypto` | `politics`), `seed`, `cards[]` (marketId, title, category, provider, yesPriceMicro, noPriceMicro, rarity, closeTime, state), `createdAt`.
 - `practiceBets` — `wallet` (or judge session id), `packId`, `marketId`, `side` (yes/no), `amountMicro`, `entryPriceMicro`, `contractsMicro`, `state`, `createdAt`, `settledAt`.
 - `realBets` — `wallet`, `packId`, `marketId`, `side`, `amountMicro`, `orderPubkey`, `positionPubkey`, `txSignature`, `status`, `createdAt`. (A record of what Rip started; Jupiter is the truth for positions.)
 
@@ -252,7 +254,8 @@ React client (Vercel) ──► Express API (Render, Frankfurt) ──► Jupite
 | POST | `/v1/auth/verify` | `{ wallet, signature, nonce }` | `{ token, user }` | `auth_failed` |
 | GET | `/v1/me` | JWT | user + packs left today | `auth_required` |
 | POST | `/v1/me/guide-done` | JWT | `{ ok }` | `auth_required` |
-| POST | `/v1/packs/open` | JWT, `{ kind: "real" \| "practice" }` | pack | `pack_limit_reached`, `pool_empty` |
+| POST | `/v1/me/leaderboard` | JWT, `{ show }` | user (P1, FR-LB-002) | `auth_required` |
+| POST | `/v1/packs/open` | JWT, `{ kind: "real" \| "practice", theme? }` | pack | `pack_limit_reached`, `pool_empty` |
 | POST | `/v1/packs/:id/cards/:i/burn` | JWT | card | `illegal_transition` |
 | POST | `/v1/practice/bets` | JWT, `{ packId, cardIndex, side, amountMicro }` | practice bet | `bet_too_small`, `bet_too_large`, `market_closed` |
 | POST | `/v1/practice/bets/:id/cashout` | JWT | practice bet | `illegal_transition` |
@@ -262,11 +265,11 @@ React client (Vercel) ──► Express API (Render, Frankfurt) ──► Jupite
 | GET | `/v1/collection` | JWT | real positions + practice bets | `upstream_unavailable` |
 | POST | `/v1/positions/:pubkey/cashout` | JWT | `{ transaction }` | `region_blocked`, `upstream_unavailable` |
 | POST | `/v1/positions/:pubkey/claim` | JWT | `{ transaction }` | `region_blocked`, `upstream_unavailable` |
-| POST | `/v1/judge/pack` | — | practice pack (session id) | `pool_empty` |
+| POST | `/v1/judge/pack` | `{ theme? }` | practice pack (session id) | `pool_empty` |
 | POST | `/v1/judge/bets` | `{ sessionId, cardIndex, side, amountMicro }` | practice bet | `bet_too_small`, `market_closed` |
-| GET | `/v1/leaderboard` | — | `{ weekStart, entries[] }` (P1, FR-LB-001) | `rate_limited` |
+| GET | `/v1/leaderboard?board=practice\|real` | — | practice: `{ board, weekStart, entries[] }`; real: `{ board, entries[], minSettled }` (P1, FR-LB-001/002) | `rate_limited`, `upstream_unavailable` |
 
-No extra MVP endpoints beyond this table. `/v1/leaderboard` is the one P1 endpoint (§16).
+No extra MVP endpoints beyond this table. The P1 endpoints are `/v1/leaderboard` and `POST /v1/me/leaderboard` (§16).
 
 **Jupiter facts (from docs, 2026-12-06):** base `https://api.jup.ag/prediction/v1`, header `x-api-key`. `POST /orders` body: `ownerPubkey`, `marketId`, `isYes`, `isBuy`, `depositAmount` (micro-units string), `depositMint`. Min $5 (`5000000`). Response: base64 `transaction`, `txMeta` (`blockhash`, `lastValidBlockHeight`), `order.orderPubkey`, `order.positionPubkey`. Market `pricing`: `buyYesPriceUsd`, `sellYesPriceUsd`, `buyNoPriceUsd`, `sellNoPriceUsd` in micro-units. Market `status`: open / closed / cancelled; `result`: null / yes / no. USDC mint: `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`. API is in beta — verify against live responses at Gate 0 and fix this section if anything differs.
 
@@ -334,6 +337,9 @@ No extra MVP endpoints beyond this table. `/v1/leaderboard` is the one P1 endpoi
 | 2026-12-06 | Leaderboard ranks practice profit only; real profit is left out. Adds a 7th screen (`/leaderboard`) and one endpoint (`GET /v1/leaderboard`). | Real P&L would publish wallets' real money results and needs a Jupiter positions scan per user. Practice profit is fair and private. |
 | 2026-12-06 | Share a pull: PNG drawn in the browser (canvas) + X post intent linking to `/judge`. | No server, no storage, no image hosting. |
 | 2026-12-07 | A `bet_pending` card may be rebuilt only when its last order was never sent and Jupiter has no record of it (404); anything else refuses or fails closed. Only a blockhash expiry counts as "did not land". | Pre-deploy review: a cancelled signature left the card stuck forever. Evidence: `docs/reviews/pre-deploy-review-2026-12-07.md`. |
+| 2026-12-07 | Free packs raised from 3 to 10 per wallet per UTC day; copy says "Packs are always free. You only pay when you bet." Overrides the 2026-12-05 row. | Adesope: a low cap could drive beginners away; packs cost Rip nothing. |
+| 2026-12-07 | Pack picker: Mixed / Sports / Crypto / Politics (FR-PACK-007). Mixed uses `filter=trending`; the others use `GET /events?category=<id>&includeMarkets=true`. | Live check 2026-12-07 without a key: sports 8 events / 27 open markets, crypto 7 / 24, politics 7 / 13 in the first page. Recorded to `server/fixtures/markets-by-category.json` for DEMO MODE. Evidence: `docs/evidence/jupiter-categories-2026-12-07.md`. |
+| 2026-12-07 | Real leaderboard tab (FR-LB-002), opt-in, Rip bets only. Overrides the 2026-12-06 "practice only" row. Profit = sum of `realizedPnl` from Jupiter `GET /history?ownerPubkey=` for positions in Rip's `realBets`; settled = `payout_claimed`, `position_lost` or a sell `order_filled`. Cached 60 s, top 50. | Adesope wants competition. Closed positions vanish from `/positions`, so history is the only source; opt-in keeps real money results private by default. `/history` shape is docs-based until a live bet is recorded (Manual Stop 2). |
 | 2026-12-07 | All `/v1` routes share a 300/min per-IP rate limit; real mode requires `CLIENT_ORIGIN` and a `JWT_SECRET` of at least 32 characters. | Security review. |
 
 ---
@@ -347,7 +353,9 @@ No extra MVP endpoints beyond this table. `/v1/leaderboard` is the one P1 endpoi
 | Practice pack bets | Simulated with real prices | `PRACTICE` tag on cards + banner |
 | Judge Mode | Simulated bets with real prices | `PRACTICE` banner |
 | No API key (local/CI) | Fixture markets | `DEMO MODE` banner, real bets disabled |
-| Leaderboard (P1) | Real practice results, simulated money | Page says "practice profit" |
+| Leaderboard, Practice tab (P1) | Real practice results, simulated money | Page says "practice profit" |
+| Leaderboard, Real tab (P1) | Real profit from Jupiter history, opt-in wallets only; empty in DEMO MODE | Tab says "Real profit from bets placed through Rip" |
+| Pack picker themes in DEMO MODE | Recorded live category pools | `DEMO MODE` banner |
 | Share image (P1) | Drawn in the browser from the pack as opened | Caption on the image |
 
 Fixtures are never silently swapped in when the real API fails. If Jupiter is down in real mode, show `upstream_unavailable`. `REAL_VS_MOCKED.md` copies this table.
@@ -361,7 +369,7 @@ Real requests through the real code, each blocked with its code:
 | # | Attempt | Expected response |
 |---|---|---|
 | 1 | Reuse a sign-in nonce | `auth_failed`; no token issued |
-| 2 | Open a 4th free pack in one UTC day (also: 2 parallel requests for the 3rd) | `pack_limit_reached`; packs used stays 3 |
+| 2 | Open an 11th free pack in one UTC day (also: 2 parallel requests for the 10th) | `pack_limit_reached`; packs used stays 10 |
 | 3 | Bet $4.99 | `bet_too_small` |
 | 4 | Bet on a market closing in < 1 h or closed | `market_closed` |
 | 5 | Real bet request with a US IP (`X-Forwarded-For` test in dev only) | `region_blocked` |
@@ -404,7 +412,7 @@ Each row has an automated test.
 4. **Docs `/docs`** — FR-DOCS-001 sections.
 5. **Judge `/judge`** — no wallet; practice pack with real prices; 3-step guide on screen.
 6. **Header + banner** on every page: wallet button, mode banner, links.
-7. **Leaderboard `/leaderboard`** (P1, FR-LB-001, added §16) — this week's practice profit ranking.
+7. **Leaderboard `/leaderboard`** (P1, FR-LB-001/002, added §16) — Practice tab (this week's practice profit) and Real tab (opt-in real profit from Rip bets).
 
 ---
 
@@ -415,7 +423,7 @@ Each row has an automated test.
 | 0:00–0:20 | Confusing default | A crowded market list | "This is what beginners see. Most leave." |
 | 0:20–0:50 | New way | Guide → connect Solflare → open pack → cards flip | "Rip picks five real markets for you. Rarity tells you the odds." |
 | 0:50–1:40 | Real action | Keep a Rare card, YES $5 → sign → explorer link | "That's a real mainnet bet, signed in my wallet." |
-| 1:40–2:10 | Safety | 4th pack blocked, $3 bet blocked | "Rules are enforced, with plain reasons." |
+| 1:40–2:10 | Safety | 11th pack blocked, $3 bet blocked | "Rules are enforced, with plain reasons." |
 | 2:10–2:40 | Control returns | Collection → Cash out → sign | "Cash out any time, or claim when it settles." |
 | 2:40–3:00 | Close | Home + docs | "Solana has real prediction markets. Rip is the fun front door." |
 
@@ -492,7 +500,7 @@ The agent builds phases in order without waiting for approval, **as long as each
 ### Phase 2 — Packs, rarity, practice, Judge Mode
 - **Goal:** Open packs with reveal animation; practice bets; Judge Mode.
 - **Scope:** FR-PACK-*, FR-PRAC-*, FR-JDG-001, pack + practice endpoints, judge endpoints, Pack and Judge screens.
-- **Acceptance:** 3/day limit enforced atomically (safety lab #2); practice bet + cash out works; `/judge` works with no wallet; seed 42 stable.
+- **Acceptance:** 10/day limit enforced atomically (safety lab #2); practice bet + cash out works; `/judge` works with no wallet; seed 42 stable.
 - **Tests:** pack API tests, concurrency test (when test DB set), practice bet tests, safety lab #3, #4.
 
 ### Phase 3 — Real bets, collection, cash out, claim

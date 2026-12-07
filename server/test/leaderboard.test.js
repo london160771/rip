@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { profitMicro, rankLeaderboard, weekStart } from "../src/core/leaderboard.js";
+import { rankRealLeaderboard, realProfitFromHistory } from "../src/core/realLeaderboard.js";
+import { createJupiterFake } from "./jupiterFake.js";
 import { bearer, createHarness, overridableMarketSource, signIn } from "./appHarness.js";
 
 describe("weekly leaderboard (FR-LB-001)", () => {
@@ -41,5 +43,52 @@ describe("weekly leaderboard (FR-LB-001)", () => {
     const { body } = await harness.api().get("/v1/leaderboard");
     expect(body.weekStart).toBe("2026-11-30T00:00:00.000Z");
     expect(body.entries).toEqual([{ rank: 1, wallet: wallet.address, profitMicro: cashed.cashoutMicro - 10_000_000, settledBets: 1 }]);
+  });
+});
+
+describe("real leaderboard (FR-LB-002)", () => {
+  it("counts only positions placed through Rip, after Jupiter fees", () => {
+    const events = [
+      { positionPubkey: "RIP1", eventType: "order_filled", isBuy: true, realizedPnl: "0" },
+      { positionPubkey: "RIP1", eventType: "order_filled", isBuy: false, realizedPnl: "-310000" },
+      { positionPubkey: "RIP2", eventType: "payout_claimed", realizedPnl: "4000000" },
+      { positionPubkey: "OTHER", eventType: "payout_claimed", realizedPnl: "9000000" },
+      { positionPubkey: "RIP3", eventType: "order_filled", isBuy: true, realizedPnl: "bad" },
+    ];
+    expect(realProfitFromHistory(events, ["RIP1", "RIP2", "RIP3"])).toEqual({ profitMicro: 3_690_000, settledBets: 2 });
+  });
+
+  it("ranks by profit and hides players under the settled minimum", () => {
+    const entries = [
+      { wallet: "A", profitMicro: 1, settledBets: 0 },
+      { wallet: "B", profitMicro: -5, settledBets: 2 },
+      { wallet: "C", profitMicro: 7, settledBets: 1 },
+    ];
+    expect(rankRealLeaderboard(entries, { size: 20, minSettled: 1 })).toEqual([
+      { rank: 1, wallet: "C", profitMicro: 7, settledBets: 1 },
+      { rank: 2, wallet: "B", profitMicro: -5, settledBets: 2 },
+    ]);
+  });
+
+  it("shows only opted-in players, with profit from their Rip bets", async () => {
+    const marketSource = overridableMarketSource();
+    const jupiter = createJupiterFake(marketSource);
+    const harness = createHarness({ envSource: { JUPITER_API_KEY: "test" }, marketSource, jupiter, usdcBalanceMicro: async () => 100_000_000 });
+    const { token, wallet } = await signIn(harness);
+    jupiter.owner = wallet.address;
+    const open = (kind) => harness.api().post("/v1/packs/open").set(bearer(token)).send({ kind });
+    await open("practice");
+    const pack = (await open("real")).body;
+    await harness
+      .api()
+      .post("/v1/bets/build")
+      .set(bearer(token))
+      .set("x-forwarded-for", "41.58.0.1")
+      .send({ packId: pack.id, cardIndex: 0, side: "yes", amountMicro: 5_000_000 });
+    const real = () => harness.api().get("/v1/leaderboard?board=real");
+    expect((await real()).body.entries).toEqual([]);
+    const optIn = await harness.api().post("/v1/me/leaderboard").set(bearer(token)).send({ show: true });
+    expect(optIn.body.showOnLeaderboard).toBe(true);
+    expect((await real()).body.entries).toEqual([{ rank: 1, wallet: wallet.address, profitMicro: -310_000, settledBets: 1 }]);
   });
 });

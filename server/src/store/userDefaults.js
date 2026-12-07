@@ -9,5 +9,6 @@ export function newUser(wallet, now) {
     packsUsedToday: 0,
     practiceBalanceMicro: PRACTICE_START_BALANCE_MICRO,
     practiceDone: false,
+    showOnLeaderboard: false,
   };
 }

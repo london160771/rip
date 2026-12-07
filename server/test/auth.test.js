@@ -1,3 +1,4 @@
+import { FREE_PACKS_PER_DAY } from "../src/config.js";
 import { describe, expect, it } from "vitest";
 import { createHarness, newWallet, signIn } from "./appHarness.js";
 
@@ -89,7 +90,7 @@ describe("users (FR-AUTH-003) and /v1/me", () => {
     expect((await harness.store.users.get(wallet.address)).createdAt).toEqual(createdAt);
   });
 
-  it("returns the user with 3 packs left and the $100 practice balance", async () => {
+  it("returns the user with all free packs left, the $100 practice balance and off the real leaderboard", async () => {
     const harness = createHarness();
     const { token, wallet } = await signIn(harness);
     const response = await harness.api().get("/v1/me").set("authorization", `Bearer ${token}`);
@@ -98,7 +99,8 @@ describe("users (FR-AUTH-003) and /v1/me", () => {
       guideDone: false,
       practiceDone: false,
       practiceBalanceMicro: 100_000_000,
-      packsLeftToday: 3,
+      showOnLeaderboard: false,
+      packsLeftToday: FREE_PACKS_PER_DAY,
     });
   });
 

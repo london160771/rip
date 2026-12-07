@@ -18,6 +18,9 @@ function createUserRepository(User) {
     get: (wallet) => User.findOne({ wallet }, LEAN).lean(),
     setGuideDone: (wallet) => User.findOneAndUpdate({ wallet }, { $set: { guideDone: true } }, AFTER).lean(),
     setPracticeDone: (wallet) => User.findOneAndUpdate({ wallet }, { $set: { practiceDone: true } }, AFTER).lean(),
+    setShowOnLeaderboard: (wallet, show) =>
+      User.findOneAndUpdate({ wallet }, { $set: { showOnLeaderboard: show } }, AFTER).lean(),
+    listLeaderboardPlayers: (limit) => User.find({ showOnLeaderboard: true }, LEAN).limit(limit).lean(),
     useFreePack: (wallet, day, limit) =>
       User.findOneAndUpdate(
         { wallet, $or: [{ packDay: { $ne: day } }, { packsUsedToday: { $lt: limit } }] },
@@ -72,6 +75,7 @@ function createRealBetRepository(RealBet) {
       return bet;
     },
     getByOrder: (orderPubkey) => RealBet.findOne({ orderPubkey }, LEAN).lean(),
+    positionsByWallet: (wallet) => RealBet.distinct("positionPubkey", { wallet, positionPubkey: { $ne: null } }),
     latestForCard: (packId, cardIndex) => RealBet.findOne({ packId, cardIndex }, LEAN).sort({ createdAt: -1 }).lean(),
     update: (orderPubkey, changes) => RealBet.findOneAndUpdate({ orderPubkey }, { $set: changes }, AFTER).lean(),
   };
