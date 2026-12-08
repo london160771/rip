@@ -11,7 +11,7 @@ import { useCollection } from "./useCollection.js";
 export function CollectionPage() {
   const { token, refreshUser } = useAuth();
   const { data, error, refresh } = useCollection(token);
-  const send = useSignedSend();
+  const send = useSignedSend(token);
   const [busyKey, setBusyKey] = useState(null);
   const [cardErrors, setCardErrors] = useState({});
   const [signatures, setSignatures] = useState({});

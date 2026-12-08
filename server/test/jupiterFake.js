@@ -24,6 +24,7 @@ export function createJupiterFake(marketSource = createFixtureClient()) {
   const behaviour = {
     createOrder: () => recorded("create-order", fake.owner),
     getOrderStatus: () => ({ status: "created" }),
+    execute: () => ({ status: "Success", signature: "SIG" }),
     getPositions: () => recorded("positions", fake.owner),
     getHistory: () => recorded("history", fake.owner),
     closePosition: () => recorded("create-order", fake.owner),

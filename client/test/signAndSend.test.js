@@ -67,6 +67,49 @@ describe("signAndSend (Helius path)", () => {
     ).rejects.toMatchObject({ code: "order_unknown", maybeLanded: true });
   });
 
+  it("also hands the signed transaction to Jupiter's relay and keeps resending until it settles", async () => {
+    vi.useFakeTimers();
+    const payer = Keypair.generate();
+    let settle;
+    const connection = {
+      sendRawTransaction: vi.fn(async () => "SIG"),
+      confirmTransaction: vi.fn(() => new Promise((resolve) => (settle = resolve))),
+    };
+    const relay = vi.fn(async () => ({ status: "Success" }));
+    const signTransaction = async (tx) => {
+      tx.sign([payer]);
+      return tx;
+    };
+    const pending = signAndSend({ connection, signTransaction, transaction: unsignedBase64(payer), txMeta: { blockhash: BLOCKHASH, lastValidBlockHeight: 1 }, relay });
+    await vi.advanceTimersByTimeAsync(4500);
+    expect(connection.sendRawTransaction.mock.calls.length).toBe(3);
+    expect(relay).toHaveBeenCalledOnce();
+    settle({ value: { err: null } });
+    const signature = await pending;
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(connection.sendRawTransaction.mock.calls.length).toBe(3);
+    expect(relay.mock.calls[0][0]).toEqual(expect.any(String));
+    expect(bs58.decode(signature)).toHaveLength(64);
+    vi.useRealTimers();
+  });
+
+  it("treats an expired wait as success when the chain already has the transaction", async () => {
+    const payer = Keypair.generate();
+    const connection = {
+      sendRawTransaction: async () => "SIG",
+      confirmTransaction: async () => {
+        throw new TransactionExpiredBlockheightExceededError("SIG");
+      },
+      getSignatureStatuses: async () => ({ value: [{ err: null, confirmationStatus: "confirmed" }] }),
+    };
+    const signTransaction = async (tx) => {
+      tx.sign([payer]);
+      return tx;
+    };
+    const signature = await signAndSend({ connection, signTransaction, transaction: unsignedBase64(payer), txMeta: { blockhash: BLOCKHASH, lastValidBlockHeight: 1 } });
+    expect(bs58.decode(signature)).toHaveLength(64);
+  });
+
   it("says so when the user cancels signing", async () => {
     const payer = Keypair.generate();
     const signTransaction = async () => {

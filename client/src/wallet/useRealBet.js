@@ -6,20 +6,21 @@ import { signAndSend } from "./send.js";
 
 const NO_SIGNER = { code: "auth_required", message: "Your wallet can't sign transactions.", retryable: true, nextAction: "Connect wallet." };
 
-export function useSignedSend() {
+export function useSignedSend(token) {
   const { connection } = useConnection();
   const { signTransaction } = useWallet();
   return useCallback(
     (built) => {
       if (!signTransaction) throw NO_SIGNER;
-      return signAndSend({ connection, signTransaction, transaction: built.transaction, txMeta: built.txMeta });
+      const relay = (signedTransaction) => apiRequest("/v1/bets/relay", { method: "POST", token, body: { signedTransaction } });
+      return signAndSend({ connection, signTransaction, transaction: built.transaction, txMeta: built.txMeta, relay });
     },
-    [connection, signTransaction],
+    [connection, signTransaction, token],
   );
 }
 
 export function useRealBet(token) {
-  const send = useSignedSend();
+  const send = useSignedSend(token);
   return useCallback(
     async ({ packId, cardIndex, side, amountMicro, onProgress }) => {
       onProgress("Building your order…");

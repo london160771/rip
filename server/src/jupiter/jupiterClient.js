@@ -67,6 +67,7 @@ export function createJupiterClient({
       }),
     getMarket: (marketId) => request("GET", `/markets/${encodeURIComponent(marketId)}`),
     createOrder: (order) => request("POST", "/orders", { body: order }),
+    execute: (signedTransaction) => request("POST", "/execute", { body: { signedTransaction } }),
     getOrderStatus: (orderPubkey) => request("GET", `/orders/status/${encodeURIComponent(orderPubkey)}`),
     getPositions: (ownerPubkey) =>
       request("GET", "/positions", { query: { ownerPubkey, start: 0, end: JUPITER_POSITIONS_PAGE_END } }),

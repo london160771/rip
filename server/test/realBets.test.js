@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { USDC_MINT } from "../src/config.js";
 import { bearer, createHarness, overridableMarketSource, signIn } from "./appHarness.js";
 import { createJupiterFake, recordedFailure, upstreamFailure } from "./jupiterFake.js";
+import { signedTransactionFor } from "./signedTransaction.js";
 
 const NIGERIA_IP = "41.58.0.1";
 const US_IP = "8.8.8.8";
@@ -131,6 +132,25 @@ describe("POST /v1/bets/build (FR-BET-001)", () => {
       throw upstreamFailure();
     };
     expect((await build({})).body.code).toBe("upstream_unavailable");
+  });
+});
+
+describe("POST /v1/bets/relay (Jupiter /execute)", () => {
+  it("forwards a transaction signed by the user's wallet to Jupiter", async () => {
+    const { harness, jupiter, token, wallet } = await realSetup();
+    const signedTransaction = signedTransactionFor(wallet.address);
+    const response = await call(harness, "post", "/v1/bets/relay", token).send({ signedTransaction });
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ status: "Success", signature: "SIG" });
+    expect(jupiter.calls.at(-1)).toEqual({ name: "execute", args: [signedTransaction] });
+  });
+
+  it("refuses a transaction paid by another wallet", async () => {
+    const { harness, jupiter, token } = await realSetup();
+    const other = signedTransactionFor("7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU");
+    const response = await call(harness, "post", "/v1/bets/relay", token).send({ signedTransaction: other });
+    expect(response.body.code).toBe("invalid_request");
+    expect(jupiter.calls.some((item) => item.name === "execute")).toBe(false);
   });
 });
 

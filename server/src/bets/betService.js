@@ -1,6 +1,7 @@
 import { ORDER_UNKNOWN_AFTER_MS, USDC_MINT } from "../config.js";
 import { CARD_STATE, canTransition } from "../core/cardState.js";
 import { isBettable } from "../core/marketPool.js";
+import { feePayerOf } from "../core/transactionPayer.js";
 import { assertBetAmount } from "../core/practiceBet.js";
 import { ORDER_STATUS, orderStatusFrom, toRealCard } from "../core/realPosition.js";
 import { AppError } from "../errors.js";
@@ -137,6 +138,13 @@ export function createBetService({ env, store, jupiter, markets, packs, usdcBala
       const since = bet.submittedAt ?? bet.createdAt;
       if (clock().getTime() - new Date(since).getTime() > ORDER_UNKNOWN_AFTER_MS) throw new AppError("order_unknown");
       return { status };
+    },
+
+    async relaySigned({ wallet, signedTransaction }) {
+      assertRealMode();
+      if (feePayerOf(signedTransaction) !== wallet) throw new AppError("invalid_request", "This transaction is not from your wallet.");
+      const result = await jupiter.execute(signedTransaction);
+      return { status: result?.status ?? null, signature: result?.signature ?? null };
     },
 
     async realCards(wallet) {
