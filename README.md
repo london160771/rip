@@ -4,7 +4,7 @@
 
 Rip is a pack-opening game on Solana mainnet. Open free packs of live prediction markets, see each card's rarity from its odds, bet YES or NO with USDC from your own wallet, then cash out early or claim when it settles.
 
-[Live demo](https://rip-vert.vercel.app) · [Judge Mode](https://rip-vert.vercel.app/judge) · [Demo video](#) · Tests: 173 passing
+[Live demo](https://rip-vert.vercel.app) · [Judge Mode](https://rip-vert.vercel.app/judge) · [Demo video](https://youtu.be/VPxvbw9RRW8) · Tests: 173 passing
 
 > Built for the Solana Foundation **Perps and Prediction Markets** hackathon. Requirements: [`PRD.md`](PRD.md). Progress: [`PROJECT_STATE.md`](PROJECT_STATE.md).
 
@@ -61,8 +61,18 @@ Example: YES at 23¢ is a Legendary. $5 on YES buys about 21.7 contracts, so it 
 ## Judge path, 60 seconds
 1. Open `/judge` → **Open practice pack** (no wallet, no signup).
 2. Keep one card, YES or NO → see what it pays.
-3. Watch the demo video at 0:50 for a real mainnet bet: _video link added after recording_.
+3. Watch the [demo video](https://youtu.be/VPxvbw9RRW8) for a real mainnet bet and cash-out, then check the proof below.
 4. Read [`REAL_VS_MOCKED.md`](REAL_VS_MOCKED.md).
+
+## Proof: a real bet on mainnet
+On 2026-12-08 we placed a real $5 bet through the live site with Solflare, then cashed it out. Both transactions are on Solana mainnet:
+
+| Step | What happened | Transaction |
+|---|---|---|
+| Bet | $5 USDC on NO (market `POLY-7431431`). Wallet USDC went from $6.00 to $1.00. Jupiter filled 6 contracts for $4.81. | [Solscan: 5bdYvy…UC8](https://solscan.io/tx/5bdYvyVA2qTUWYokP5mxRpQMfxcZSCeci5WVDybrDyvxkAkSwEJj3HTr8hXBCgsKoKfmECtW4MhARuPUhPSAZUC8) |
+| Cash-out | Sold the position. The sell filled 5 seconds later, realized result −$0.40 (spread and fees). | [Solscan: 2gVmse…qAc](https://solscan.io/tx/2gVmseCCJJLTFKX8MfU89i4T8WBbAPiRQQC1CVhk5QyKx4xL1MmA3TbAF3SG19RAhkmtndeRg9xnEL4j6rE7DqAc) |
+
+Both were signed by the user's own wallet; Rip never held the money. Checked on-chain and against Jupiter's `/history`: [`docs/evidence/live-bet-2026-12-08.md`](docs/evidence/live-bet-2026-12-08.md).
 
 ## How a real bet works
 ```
@@ -153,7 +163,7 @@ Open http://localhost:5173. The banner says `DEMO MODE`: markets come from a rec
 `npm run verify` runs lint, tests and the client build. Last run: 173 tests passed (server 135, client 38); 5 MongoDB tests skip when the test database can't be reached. Seed 42 always gives the same pack.
 
 ## Known limits
-- First real mainnet bet and cash-out done on 2026-12-08: [bet](https://solscan.io/tx/5bdYvyVA2qTUWYokP5mxRpQMfxcZSCeci5WVDybrDyvxkAkSwEJj3HTr8hXBCgsKoKfmECtW4MhARuPUhPSAZUC8), [cash-out](https://solscan.io/tx/2gVmseCCJJLTFKX8MfU89i4T8WBbAPiRQQC1CVhk5QyKx4xL1MmA3TbAF3SG19RAhkmtndeRg9xnEL4j6rE7DqAc) ([evidence](docs/evidence/live-bet-2026-12-08.md)). The create-order and claim fixtures are still docs-shaped; no card has settled for a claim yet.
+- One real bet and cash-out so far (see [Proof](#proof-a-real-bet-on-mainnet)). No card has settled yet, so claim is tested only against Jupiter's documented response shape.
 - Only Polymarket markets (Jupiter has turned off Kalshi buys).
 - Real betting is off for the US, South Korea and Australia (Jupiter's rule). Practice and Judge Mode work everywhere.
 - Min bet $5 (Jupiter), max $50 (Rip).
