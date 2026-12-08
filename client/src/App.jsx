@@ -33,7 +33,7 @@ export function App() {
   return (
     <ServerModeContext.Provider value={server}>
       <div className="app">
-        <ModeBanner mode={bannerMode(server.mode, isPracticeView(pathname))} error={server.error} />
+        <ModeBanner mode={bannerMode(server.mode, isPracticeView(pathname))} error={server.error} waking={server.waking} />
         <Header onOpenGuide={guide.open} />
         <Routes>
           <Route path="/" element={<HomePage />} />

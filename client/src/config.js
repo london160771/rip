@@ -38,3 +38,5 @@ export const EXPLORER_TX_URL = "https://solscan.io/tx/";
 export const ORDER_POLL_INTERVAL_MS = 2000;
 export const ORDER_POLL_LIMIT_MS = 60_000;
 export const COLLECTION_REFRESH_MS = 15_000;
+export const HEALTH_RETRY_MS = 5000;
+export const HEALTH_MAX_ATTEMPTS = 24;
