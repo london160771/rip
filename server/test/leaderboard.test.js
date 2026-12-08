@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { profitMicro, rankLeaderboard, weekStart } from "../src/core/leaderboard.js";
 import { rankRealLeaderboard, realProfitFromHistory } from "../src/core/realLeaderboard.js";
@@ -90,5 +91,12 @@ describe("real leaderboard (FR-LB-002)", () => {
     const optIn = await harness.api().post("/v1/me/leaderboard").set(bearer(token)).send({ show: true });
     expect(optIn.body.showOnLeaderboard).toBe(true);
     expect((await real()).body.entries).toEqual([{ rank: 1, wallet: wallet.address, profitMicro: -310_000, settledBets: 1 }]);
+  });
+});
+
+describe("real leaderboard on the live history recording (2026-12-08)", () => {
+  it("counts the first live bet and cash-out as one settled bet at -$0.40", () => {
+    const live = JSON.parse(readFileSync(new URL("../fixtures/jupiter/history-live-2026-12-08.json", import.meta.url), "utf8"));
+    expect(realProfitFromHistory(live.data, new Set([live.data[0].positionPubkey]))).toEqual({ profitMicro: -400_179, settledBets: 1 });
   });
 });

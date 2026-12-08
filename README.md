@@ -4,7 +4,7 @@
 
 Rip is a pack-opening game on Solana mainnet. Open free packs of live prediction markets, see each card's rarity from its odds, bet YES or NO with USDC from your own wallet, then cash out early or claim when it settles.
 
-[Live demo](#) · [Judge Mode](#) · [Demo video](#) · Tests: 172 passing
+[Live demo](https://rip-vert.vercel.app) · [Judge Mode](https://rip-vert.vercel.app/judge) · [Demo video](#) · Tests: 173 passing
 
 > Built for the Solana Foundation **Perps and Prediction Markets** hackathon. Requirements: [`PRD.md`](PRD.md). Progress: [`PROJECT_STATE.md`](PROJECT_STATE.md).
 
@@ -150,10 +150,10 @@ Open http://localhost:5173. The banner says `DEMO MODE`: markets come from a rec
 **Real mode:** copy the variable names from `server/.env.example` and `client/.env.example`. The server needs `JUPITER_API_KEY`, `MONGODB_URI`, `JWT_SECRET` (32+ characters), `HELIUS_RPC_URL` and `CLIENT_ORIGIN`; it refuses to start in real mode if any is missing. The client needs `VITE_API_URL` and `VITE_HELIUS_RPC_URL`.
 
 ## Tests
-`npm run verify` runs lint, tests and the client build. Last run: 172 tests passed (server 134, client 38); 5 MongoDB tests skip when the test database can't be reached. Seed 42 always gives the same pack.
+`npm run verify` runs lint, tests and the client build. Last run: 173 tests passed (server 135, client 38); 5 MongoDB tests skip when the test database can't be reached. Seed 42 always gives the same pack.
 
 ## Known limits
-- No real mainnet bet recorded yet; it happens at deploy (Manual Stop 2). Order fixtures are partly docs-shaped.
+- First real mainnet bet and cash-out done on 2026-12-08: [bet](https://solscan.io/tx/5bdYvyVA2qTUWYokP5mxRpQMfxcZSCeci5WVDybrDyvxkAkSwEJj3HTr8hXBCgsKoKfmECtW4MhARuPUhPSAZUC8), [cash-out](https://solscan.io/tx/2gVmseCCJJLTFKX8MfU89i4T8WBbAPiRQQC1CVhk5QyKx4xL1MmA3TbAF3SG19RAhkmtndeRg9xnEL4j6rE7DqAc) ([evidence](docs/evidence/live-bet-2026-12-08.md)). The create-order and claim fixtures are still docs-shaped; no card has settled for a claim yet.
 - Only Polymarket markets (Jupiter has turned off Kalshi buys).
 - Real betting is off for the US, South Korea and Australia (Jupiter's rule). Practice and Judge Mode work everywhere.
 - Min bet $5 (Jupiter), max $50 (Rip).

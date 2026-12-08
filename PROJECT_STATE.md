@@ -4,16 +4,16 @@
 > Update at the end of every phase, before committing. Only write what was verified.
 > If this file and the repo disagree, the repo wins. Fix this file.
 
-**Last updated:** 2026-12-07 · **By:** Claude (themes, 10 packs, real leaderboard) · **Commit:** see §10
+**Last updated:** 2026-12-08 · **By:** Claude (themes, 10 packs, real leaderboard) · **Commit:** see §10
 
 ---
 
 ## 1. Right now
 
-- **Active phase:** MANUAL STOP 2 (deploy + one real $5 bet + cash out); design approved and pre-deploy review done 2026-12-07
+- **Active phase:** MANUAL STOP 3 (record the demo video, submit). Stop 2 done 2026-12-08: live $5 bet + cash-out.
 - **Status:** Phases 0–5 done in code and tests (Phase 5 built early at Adesope's request, PRD §16). Real orders are tested against Jupiter responses (some live-recorded, some docs-shaped); the live order check is Manual Stop 2.
-- **Next step:** Adesope deploys (Render Frankfurt + Vercel), places a $5 bet and cashes out
-- **Blocked by:** MANUAL STOP 2
+- **Next step:** Adesope records the video (PRD §22) and submits before 10pm WAT
+- **Blocked by:** MANUAL STOP 3
 
 ## 2. Phase tracker
 
@@ -105,6 +105,7 @@ See `REAL_VS_MOCKED.md`. Short version: DEMO MODE only so far (fixture markets r
 
 Newest first.
 
+- **2026-12-08 — MANUAL STOP 2 done: first live $5 bet and cash-out.** Site https://rip-vert.vercel.app, server https://rip-ezaw.onrender.com (Frankfurt, real mode). Bet tx `5bdYvy…UC8` (slot 479012043, USDC 6.00 → 1.00, filled 6 contracts at $4.81) and cash-out tx `2gVmse…qAc` (slot 479013199, sell filled, realized −$0.40), both checked with `getTransaction` and Jupiter `/history`. Live `/history` recorded to `server/fixtures/jupiter/history-live-2026-12-08.json`; Real leaderboard core gives −$0.40, 1 settled on it. Evidence: `docs/evidence/live-bet-2026-12-08.md`. Tests: 173 passed (server 135, client 38), 5 Mongo skipped. Next: MANUAL STOP 3 (video, submit).
 - **2026-12-08 — Fix: real bets "did not land in time" (3 of 3 in the first live test).** Cause: one `sendRawTransaction` with `maxRetries: 0` and no resend, so a dropped transaction just expired. Now: resend through Helius every 2 s until settled, relay the same signed bytes to Jupiter `POST /execute` via `POST /v1/bets/relay` (fee payer checked = signed-in wallet, `server/src/core/transactionPayer.js`), and a last signature-status check before saying it failed (`client/src/wallet/send.js`). Also: real packs no longer blocked when the browser's `/health` check fails (server enforces real mode). Tests: 172 passed (server 134, client 38), 5 Mongo skipped. Live re-test pending.
 - **2026-12-08 — Fix: banner said SERVER OFFLINE after a Render cold start.** The one `/health` check failed while the free server was waking, and never retried. Now it retries every 5 s for up to 2 minutes. Adesope asked for no waking message: a deployed build (with `VITE_API_URL`) shows `REAL · SOLANA MAINNET` while it checks; it still switches to DEMO MODE if the server says demo, and to SERVER OFFLINE only after 2 minutes of failures (`client/src/server/useServerMode.js`, `App.jsx`, `config.js`). Tests: 166 passed (server 130, client 36), 5 Mongo skipped.
 - **2026-12-07 — Server live on Render (real mode).** `https://rip-ezaw.onrender.com/health` → `{"ok":true,"mode":"real"}`; judge packs come from live Jupiter for all four themes. Fix from the live data: the pool drops markets whose NO side has no seller (NO price 0 or $1.00); `server/src/core/marketPool.js`. Tests: 166 passed (server 130, client 36), 5 Mongo skipped.
