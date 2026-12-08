@@ -1,5 +1,6 @@
 export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8787";
 export const SOLANA_RPC_URL = import.meta.env.VITE_HELIUS_RPC_URL || "https://api.mainnet-beta.solana.com";
+export const EXPECTED_SERVER_MODE = import.meta.env.VITE_API_URL ? "real" : null;
 
 export const STORAGE_KEYS = {
   session: "rip.session",

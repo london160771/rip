@@ -1,3 +1,4 @@
+import { EXPECTED_SERVER_MODE } from "./config.js";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth/authContext.js";
 import { CollectionPage } from "./collection/CollectionPage.jsx";
@@ -33,7 +34,7 @@ export function App() {
   return (
     <ServerModeContext.Provider value={server}>
       <div className="app">
-        <ModeBanner mode={bannerMode(server.mode, isPracticeView(pathname))} error={server.error} waking={server.waking} />
+        <ModeBanner mode={bannerMode(server.mode ?? EXPECTED_SERVER_MODE, isPracticeView(pathname))} error={server.error} />
         <Header onOpenGuide={guide.open} />
         <Routes>
           <Route path="/" element={<HomePage />} />

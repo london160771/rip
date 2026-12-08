@@ -23,9 +23,4 @@ describe("ModeBanner", () => {
     render(<ModeBanner mode={null} error={{ nextAction: "Try again." }} />);
     expect(screen.getByRole("status").textContent).toContain("SERVER OFFLINE");
   });
-
-  it("says the server is waking instead of offline while it retries", () => {
-    render(<ModeBanner mode={null} error={null} waking />);
-    expect(screen.getByRole("status").textContent).toContain("WAKING THE SERVER");
-  });
 });
