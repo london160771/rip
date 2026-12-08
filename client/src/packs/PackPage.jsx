@@ -9,9 +9,7 @@ import { PackHeader } from "./PackHeader.jsx";
 import { loadPack, savePack } from "./packStorage.js";
 
 function realKeepReason(mode) {
-  if (mode === "real") return null;
-  if (mode === "demo") return "Real bets are off in DEMO MODE.";
-  return "Connecting to the Rip server. Reload the page if this stays.";
+  return mode === "demo" ? "Real bets are off in DEMO MODE." : null;
 }
 
 export function PackPage() {
